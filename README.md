@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-M1—M3已验收合并。M4已实现六站导览、平滑相机、可中断漫游和六模块桌面工作台，进入完整验收；M5将执行最终集成、干净安装/容器和高清截图交付。实际结果见docs/PROGRESS.md与阶段报告。
+0.6.0提供六模块共享数据库、REST/SSE与可交互三维场景。M5本机、实际Docker生产页面和干净远程安装验收已通过；最终远程CI/合并/发布记录见docs/PROGRESS.md、M5报告和v0.6.0标签。
 
 ## 首次安装
 
@@ -44,7 +44,7 @@ python scripts/manage.py reset
 python scripts/manage.py start
 ```
 
-reset 在同一事务清空并恢复模拟业务数据，保留迁移。默认随机种子 25，固定模拟时钟 `2026-12-02T00:00:00Z`，界面为北京时间 08:00。PowerShell 包装脚本为 `scripts/start.ps1`、`stop.ps1`、`reset.ps1`、`test.ps1`；其他系统用 `sh scripts/start.sh` 等。配置在根目录 `.env`；SQLite 相对路径以 `backend/` 为基准。
+reset 在同一事务清空并恢复模拟业务数据，保留迁移。默认随机种子 25，固定模拟时钟 `2026-12-02T00:00:00Z`，界面为北京时间 08:00。PowerShell 安装入口为 `scripts/setup.ps1`，其他包装脚本为 `scripts/start.ps1`、`stop.ps1`、`reset.ps1`、`test.ps1`；其他系统用 `sh scripts/setup.sh`、`sh scripts/start.sh` 等。配置在根目录 `.env`；SQLite 相对路径以 `backend/` 为基准。
 
 ## 测试
 
@@ -54,15 +54,19 @@ reset 在同一事务清空并恢复模拟业务数据，保留迁移。默认�
 pnpm exec playwright install chromium
 python scripts/manage.py check
 python scripts/manage.py openapi --test
+python scripts/manage.py verify-runtime
+python scripts/manage.py verify-compose
 ```
 
 Linux CI 首次使用 `pnpm exec playwright install --with-deps chromium`。check 依次执行 Ruff、mypy、pytest、ESLint、TypeScript、Vitest、构建、Prettier、Playwright，失败立即退出。浏览器回归验证 API、实际 WebGL 点击、对象联动、D02处置闭环、模拟worker及SSE降级重连；截图在 `test-results/`。
+
+verify-runtime使用独立数据库和自有进程，保留同一浏览器页面停启API，核对SSE消息超时降级、重连、持久化及重置；verify-compose需要Docker，创建随机隔离项目，实际构建并验证生产页面、API/DB、重启和卷持久化，结束后删除该测试项目及其卷。两项拒绝接管已有8000/5173服务，报告在.runtime/。
 
 单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。
 
 ## Docker Compose
 
-需要运行中的 Linux Docker Engine 和 Compose v2：
+需要运行中的 Linux Docker Engine 和现代 Docker Compose 插件（支持 up --wait）：
 
 ```sh
 docker compose up --build -d --wait
@@ -87,4 +91,4 @@ assets/              可替换模型资产契约
 .github/workflows/   CI
 ```
 
-阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示](docs/08-DEMO-PLAYBOOK.md)、[进度](docs/PROGRESS.md) 和 [M0 报告](docs/M0-REPORT.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。
+阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示手册](DEMO-PLAYBOOK.md)、[M5报告](docs/M5-REPORT.md)、[测试证据](docs/TEST-REPORT.md)和[六张高清截图](docs/screenshots/README.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。

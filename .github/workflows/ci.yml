@@ -27,10 +27,16 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: uv run --project backend python scripts/manage.py openapi --test
       - run: uv run --project backend python scripts/manage.py check
+      - run: uv run --project backend python scripts/manage.py verify-runtime
       - run: docker compose config --quiet
+      - run: uv run --project backend python scripts/manage.py verify-compose
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: playwright-results
-          path: test-results/
+          path: |
+            test-results/
+            .runtime/verify-runtime.json
+            .runtime/verify-compose.json
+            .runtime/runtime-*.png
           retention-days: 7

@@ -11,3 +11,6 @@ AAA_文档材料
 **/*.db-*
 test-results
 playwright-report
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache

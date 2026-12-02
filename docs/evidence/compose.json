@@ -1,0 +1,34 @@
+{
+  "version": "0.6.0",
+  "source": "simulator",
+  "project": "campustwin-verify-86964ce6ac7b",
+  "health": {
+    "status": "ok",
+    "database": "ready",
+    "revision": "0004",
+    "source": "simulator"
+  },
+  "openapi_contract": true,
+  "production_assets": true,
+  "baseline": {
+    "counts": {
+      "buildings": 6,
+      "devices": 12,
+      "telemetry": 306,
+      "energy_readings": 288,
+      "navigation_nodes": 17,
+      "navigation_edges": 66,
+      "alerts": 0,
+      "emergency_events": 0,
+      "simulation_runs": 0
+    },
+    "revision": "0004",
+    "foreign_key_errors": []
+  },
+  "restart_persistence": true,
+  "volume_persistence": true,
+  "reset_foreign_keys": true,
+  "production_browser_regression": true,
+  "success": true,
+  "source_commit": "9faf5b59ca5aded13c9bfe2963641f5cd7cdb4a7"
+}

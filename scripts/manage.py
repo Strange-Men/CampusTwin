@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -48,14 +49,20 @@ def initialize(reset: bool = False, env: dict[str, str] | None = None) -> None:
     )
 
 
-def stop() -> None:
+def stop(only: str | None = None, retain: bool = False) -> None:
     import psutil
 
     record = RUNTIME / "processes.json"
     if not record.exists():
         print("No managed development processes.")
         return
+    remaining = []
     for entry in json.loads(record.read_text()):
+        if only and entry.get("name") != only:
+            remaining.append(entry)
+            continue
+        if retain:
+            remaining.append({**entry, "stopped": True})
         try:
             proc = psutil.Process(entry["pid"])
             if abs(proc.create_time() - entry["created"]) > 0.1:
@@ -70,8 +77,11 @@ def stop() -> None:
                 proc.kill()
         except psutil.NoSuchProcess:
             pass
-    record.unlink()
-    print("Managed development processes stopped.")
+    if remaining:
+        record.write_text(json.dumps(remaining), encoding="utf-8")
+    else:
+        record.unlink()
+    print("Managed", only or "development", "processes stopped.")
 
 
 def start() -> None:
@@ -80,8 +90,6 @@ def start() -> None:
     if (RUNTIME / "processes.json").exists():
         raise RuntimeError("Managed processes already recorded. Run stop before start.")
     for port in (8000, 5173):
-        import socket
-
         with socket.socket() as sock:
             if sock.connect_ex(("127.0.0.1", port)) == 0:
                 raise RuntimeError(f"Port {port} is already occupied; no processes started.")
@@ -126,7 +134,9 @@ def start() -> None:
                     creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
                     start_new_session=os.name != "nt",
                 )
-            records.append({"pid": proc.pid, "created": psutil.Process(proc.pid).create_time()})
+            records.append(
+                {"name": name, "pid": proc.pid, "created": psutil.Process(proc.pid).create_time()}
+            )
             (RUNTIME / "processes.json").write_text(json.dumps(records), encoding="utf-8")
         for endpoint in (
             "http://127.0.0.1:8000/api/v1/health",
@@ -147,11 +157,69 @@ def start() -> None:
     print("CampusTwin ready: http://127.0.0.1:5173/overview | API: http://127.0.0.1:8000/docs")
 
 
+def restart_api() -> None:
+    import psutil
+
+    record = RUNTIME / "processes.json"
+    entries = json.loads(record.read_text()) if record.exists() else []
+    if len([entry for entry in entries if entry.get("name") == "backend"]) != 1:
+        raise RuntimeError("Named managed API process missing; use stop/start first.")
+    stop("backend")
+    with socket.socket() as connection:
+        if connection.connect_ex(("127.0.0.1", 8000)) == 0:
+            raise RuntimeError("Port 8000 is occupied; API restart refused.")
+    initialize()
+    with (RUNTIME / "backend.log").open("a", encoding="utf-8") as log:
+        proc = subprocess.Popen(
+            [str(PYTHON), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+            cwd=BACKEND,
+            stdout=log,
+            stderr=log,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+            start_new_session=os.name != "nt",
+        )
+    entries = json.loads(record.read_text()) if record.exists() else []
+    entries.append(
+        {"name": "backend", "pid": proc.pid, "created": psutil.Process(proc.pid).create_time()}
+    )
+    record.write_text(json.dumps(entries), encoding="utf-8")
+    try:
+        for _ in range(100):
+            if proc.poll() is not None:
+                raise RuntimeError("Managed API exited during restart; inspect backend.log")
+            try:
+                with urllib.request.urlopen(
+                    "http://127.0.0.1:8000/api/v1/health", timeout=1
+                ) as response:
+                    if response.status == 200:
+                        break
+            except OSError:
+                time.sleep(0.3)
+        else:
+            raise RuntimeError("API restart failed; inspect .runtime/backend.log")
+    except BaseException:
+        stop("backend")
+        raise
+    print("Managed API restarted; frontend and persisted data retained.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "command",
-        choices=["setup", "start", "stop", "reset", "check", "serve-api", "openapi"],
+        choices=[
+            "setup",
+            "start",
+            "stop",
+            "reset",
+            "check",
+            "serve-api",
+            "openapi",
+            "verify-runtime",
+            "verify-compose",
+            "restart-api",
+            "stop-api",
+        ],
     )
     parser.add_argument("--test", action="store_true")
     args = parser.parse_args()
@@ -185,6 +253,14 @@ def main() -> None:
             BACKEND,
             env,
         )
+    elif args.command == "stop-api":
+        stop("backend", retain=True)
+    elif args.command == "restart-api":
+        restart_api()
+    elif args.command == "verify-runtime":
+        run([shutil.which("node") or "node", str(ROOT / "scripts/verify-runtime.mjs")])
+    elif args.command == "verify-compose":
+        run([str(PYTHON), str(ROOT / "scripts/verify_compose.py")])
     elif args.command == "check":
         for operation in (["check"], ["format", "--check"]):
             run(
@@ -221,7 +297,7 @@ if __name__ == "__main__":
     # Lifecycle commands need psutil from the locked development environment.
     if (
         len(sys.argv) > 1
-        and sys.argv[1] in {"start", "stop"}
+        and sys.argv[1] in {"start", "stop", "restart-api", "stop-api"}
         and Path(sys.executable).resolve() != PYTHON.resolve()
     ):
         raise SystemExit(

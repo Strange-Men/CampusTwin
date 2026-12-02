@@ -39,7 +39,10 @@ describe("API contract", () => {
   });
   it("does not replace a failed backend response with local demo data", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    await expect(loadSnapshot()).rejects.toThrow("offline");
+    await expect(loadSnapshot()).rejects.toMatchObject({
+      code: "NETWORK_UNAVAILABLE",
+      message: "无法连接数据服务，请检查 API 是否运行",
+    });
   });
 });
 
@@ -57,4 +60,30 @@ it("sends an operation ID unchanged so callers can retry the same mutation", asy
   expect(await post("/simulator/actions", payload)).toEqual({ created: false });
   expect(fetcher.mock.calls[0][1].method).toBe("POST");
   expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual(payload);
+});
+
+it("reports a proxy response without JSON as unavailable", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(new Response("Bad Gateway", { status: 502 })),
+  );
+  await expect(loadSnapshot()).rejects.toMatchObject({
+    code: "INVALID_RESPONSE",
+    message: "数据服务响应不可用，请稍后重试",
+  });
+});
+
+it("preserves cancellation instead of showing a network failure", async () => {
+  const cancelled = new DOMException("Cancelled", "AbortError");
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(cancelled));
+  await expect(loadSnapshot()).rejects.toBe(cancelled);
+});
+
+it("preserves cancellation while reading the response body", async () => {
+  const cancelled = new DOMException("Cancelled", "AbortError");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({ json: () => Promise.reject(cancelled) }),
+  );
+  await expect(loadSnapshot()).rejects.toBe(cancelled);
 });

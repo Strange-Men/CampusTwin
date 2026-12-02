@@ -1,0 +1,19 @@
+{
+  "version": "0.6.0",
+  "source": "simulator",
+  "database": ".runtime\\runtime-cd868172-bedb-4f11-a471-54f8807c40cd.db",
+  "nativeStart": true,
+  "apiRestart": true,
+  "sseRecovery": true,
+  "pagePreserved": true,
+  "persistence": true,
+  "reset": true,
+  "nativeStop": true,
+  "snapshotTiming": {
+    "requests": 40,
+    "mode": "serial loopback; demo seed25; not a production load test",
+    "p50Ms": 14.86,
+    "p95Ms": 250.65
+  },
+  "source_commit": "9faf5b59ca5aded13c9bfe2963641f5cd7cdb4a7"
+}

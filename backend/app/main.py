@@ -41,7 +41,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     lifespan=lifespan,
     title="CampusTwin API",
-    version="0.1.0",
+    version="0.6.0",
     description="模拟数据智慧校园原型；M0 契约",
     responses={code: {"model": ErrorEnvelope} for code in (404, 409, 422, 500, 503)},
 )
