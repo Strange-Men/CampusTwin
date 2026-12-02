@@ -142,6 +142,27 @@ test("D04 device faults and archive quality share building and alert state", asy
     path: "test-results/m2-devices.png",
     fullPage: true,
   });
+  expect(
+    (
+      await request.post("/api/v1/telemetry", {
+        data: {
+          source: "simulator",
+          object_id: "dev-library-temperature",
+          metric: "temperature",
+          value: 74.95,
+          unit: "degC",
+          timestamp: "2026-12-02T00:03:00Z",
+          quality: "good",
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  await expect(row.getByText("74.95", { exact: true })).toBeVisible({
+    timeout: 10000,
+  });
+  await expect(
+    row.getByRole("cell", { name: "正常", exact: true }),
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });
 

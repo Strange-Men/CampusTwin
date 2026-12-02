@@ -17,6 +17,7 @@ export function SimulatorBar() {
         operation_id: crypto.randomUUID(),
       });
       update(await loadSnapshot());
+      if (action === "reset") useCampus.getState().setView("overview");
       setNotice(
         action === "reset"
           ? "模拟数据已重置"

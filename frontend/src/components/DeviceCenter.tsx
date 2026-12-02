@@ -146,57 +146,47 @@ export function DeviceCenter({ onOpenSafety }: { onOpenSafety: () => void }) {
         }}
         columns={[
           {
-            title: "设备名称 / ID",
+            title: "设备 / 归属",
             render: (_, d) => (
               <div>
                 <Button type="link" onClick={() => show(d)}>
                   {d.name}
                 </Button>
                 <small className="object-id">{d.id}</small>
+                <small className="object-id">{d.building_name}</small>
               </div>
-            ),
-          },
-          { title: "所属建筑", dataIndex: "building_name" },
-          {
-            title: "类型",
-            dataIndex: "kind",
-            render: (k) => (k === "temperature" ? "温度监测" : "配电功率"),
-          },
-          {
-            title: "运行状态",
-            dataIndex: "status",
-            render: (s: DeviceInfo["status"]) => (
-              <Tag
-                color={
-                  s === "fault" ? "red" : s === "normal" ? "green" : "default"
-                }
-              >
-                {statusText[s]}
-              </Tag>
             ),
           },
           {
             title: "当前有效值",
+            width: 85,
             render: (_, d) => (
-              <strong>
-                {d.value === null ? "—" : d.value.toFixed(2)} {d.unit}
-              </strong>
+              <div>
+                <strong>{d.value === null ? "—" : d.value.toFixed(2)}</strong>
+                <small className="object-id">{d.unit}</small>
+              </div>
             ),
           },
           {
-            title: "采样时间 · 北京",
-            dataIndex: "timestamp",
-            render: (t) => (t ? formatTime(t) : "尚无有效采样"),
-          },
-          {
-            title: "未关闭告警",
-            render: (_, d) =>
-              snapshot.alerts.filter(
-                (a) => a.object_id === d.id && a.status !== "resolved",
-              ).length,
+            title: "状态",
+            width: 58,
+            render: (_, d) => (
+              <Tag
+                color={
+                  d.status === "fault"
+                    ? "red"
+                    : d.status === "normal"
+                      ? "green"
+                      : "default"
+                }
+              >
+                {statusText[d.status]}
+              </Tag>
+            ),
           },
           {
             title: "操作",
+            width: 80,
             render: (_, d) => (
               <Button size="small" onClick={() => show(d)}>
                 设备详情

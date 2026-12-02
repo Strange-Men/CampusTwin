@@ -44,6 +44,7 @@ test("Seed → database → API → interactive 3D object and SSE mapping", asyn
   });
   // Clear by clicking empty space; then a center raycast must select the library mesh.
   const canvas = page.getByTestId("campus-canvas").locator("canvas");
+  await expect(canvas).toHaveAttribute("data-camera-state", "idle");
   const box = (await canvas.boundingBox())!;
   await canvas.click({ position: { x: 15, y: 100 } });
   await expect(page.getByTestId("building-detail")).toHaveCount(0);

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Quaternion, Vector3, type Mesh } from "three";
 import type { NavigationGraph, SimulationRun } from "../api/client";
 import { routePosition } from "../routePlayback";
@@ -15,6 +15,10 @@ function RouteMarker({
   replay: number;
   onProgress: (p: number) => void;
 }) {
+  const { invalidate } = useThree();
+  useEffect(() => {
+    if (playing) invalidate();
+  }, [playing, invalidate]);
   const marker = useRef<Mesh>(null),
     progress = useRef(0),
     reported = useRef(-1);
@@ -23,6 +27,7 @@ function RouteMarker({
     reported.current = -1;
   }, [replay]);
   useFrame((_, delta) => {
+    if (playing) invalidate();
     if (playing)
       progress.current = Math.min(
         1,

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Alert,
   Button,
@@ -25,6 +25,7 @@ export function EmergencyCenter({
   onOpenSafety: () => void;
 }) {
   const { snapshot, runId, selectRun, update, select } = useCampus();
+  const resultRef = useRef<HTMLDivElement>(null);
   const [buildingId, setBuildingId] = useState("bld-library");
   const [radius, setRadius] = useState(20);
   const [start, setStart] = useState("nav-grid-1-0");
@@ -79,6 +80,10 @@ export function EmergencyCenter({
         );
       }
       update(await loadSnapshot());
+      if (action !== "close")
+        requestAnimationFrame(() =>
+          resultRef.current?.scrollIntoView({ block: "start" }),
+        );
     } catch (e) {
       setError(
         e instanceof ApiError
@@ -209,6 +214,7 @@ export function EmergencyCenter({
         <Empty description="尚无推演记录，请选择事件参数后触发模拟" />
       ) : (
         <div
+          ref={resultRef}
           data-testid="emergency-result"
           data-run-id={run.id}
           data-outcome={run.result.outcome}
