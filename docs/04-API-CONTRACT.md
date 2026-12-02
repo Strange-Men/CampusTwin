@@ -45,7 +45,7 @@ SSE的event=snapshot立即发送并每3秒更新，data仍为统一Envelope。�
 
 错误统一含request_id：未知资源404；参数/单位/时间422；采样/操作/状态冲突409；数据库/未初始化503；未预期错误500，不泄露SQL。新增INVALID_ENERGY_WINDOW（422）、DEVICE_NOT_FOUND（404）、ENERGY_BASELINE_MISSING（409）。
 
-M4完整导览尚未交付。M3接口如下。
+M3接口如下；M4只读导览接口见后文。
 
 ## M3 火灾与路径
 
@@ -64,3 +64,11 @@ M4完整导览尚未交付。M3接口如下。
 A\*用欧氏启发并按所有边权/几何长度最小比缩放，兼容旧边舍入且不高估。忽略不可通行边、临时阻断和风险圈穿越/相切边。返回start/exit、请求阻断、风险快照、实际阻断、路径/坐标、距离、原因/建议/边界及astar-v1/outdoor-v1。未找到安全路径为200业务结果、run.status=failed、outcome=unreachable、distance_m=null、points=[]，原因start_blocked/exit_blocked/no_path；安全起终相同集合点返回0米单节点。示意规则不提供实际消防指引。
 
 未知事件/运行/导航节点404；非集合目标或未知阻断边422；同建筑活动事件、上次火灾告警尚未关闭、关闭事件后再推演或重复结束409，失败全部回滚。事件结束后保留历史路径及当时风险快照，UI明确标记；当前建筑聚合状态继续来自统一业务条件。
+
+## M4 共享校园导览
+
+GET /guide在同一读事务返回GuidePlan：source=simulator、simulated_at、stops（order、完整BuildingView、共享node_id）、legs（from_node_id/target_node_id、outcome、reason、distance_m、points）、总distance_m、blocked_legs、assumptions。路线南门出发，经图书馆/教学楼/实验楼/体育中心/餐厅/公寓后返回南门，介绍及状态直接读取buildings，无前端业务副本。
+
+复用M3 A\*，仅导览调用显式允许目标为普通建筑入口；火灾推演仍必须以集合点为目标。当前活动火灾风险同样阻断导览，失败段无点/无距离；有阻断段时总距离为null，不用直线伪造完整路线。缺少建筑入口/校园数据503 GUIDE_UNAVAILABLE；查询不创建采样、告警或操作记录。相机导览是虚拟观察，不作为实际步行或消防疏散指引。
+
+D03触发/恢复现在在目标整点生成全校6×2条good水电采样，仅触发时图书馆电量为2倍参考，其余为正常参考；同一事务走统一接入。sample_ids共12，首条仍为图书馆电量；恢复保留异常历史与人工关闭告警规则。真实缺失/0的查询语义保持不变。

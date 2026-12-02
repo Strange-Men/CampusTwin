@@ -29,3 +29,7 @@ M4继续精细化程序化建筑、道路/绿化、导览、平滑相机、桌�
 python scripts/manage.py check实际退出0：pytest 70通过、Vitest 6通过、Playwright 9通过（含D01—D05、SSE降级重连、模拟worker、503与恢复），Ruff lint/format、mypy33文件、ESLint、TypeScript、Prettier和生产构建均通过。python scripts/manage.py openapi --test退出0。相关日志保留本地.runtime/m3-check.log及m3-openapi-check.log，浏览器截图由本次完整check重新生成。相机/指标修正后重复验证通过，未降低原业务断言或阈值。
 
 代码复核覆盖A\*启发下界/有向边、风险几何阻断、第一事件证据、操作重放/冲突、关闭后的告警状态、读写事务、历史快照及不可达清除路径；未发现阻塞缺陷。生产构建仍提示单包2.45MB，M4按计划拆包；不据此宣称实测性能。没有改动已交付迁移，原始材料与个人信息不入库。
+
+## 远程验收
+
+[PR #4](https://github.com/Strange-Men/CampusTwin/pull/4)，HEAD68eec564024f40979785e4267fb208a5870174c1；[CI46836495379](https://github.com/Strange-Men/CampusTwin/actions/runs/46836495379)完整job143306127566及每一步成功。自主代码复核未发现阻塞，未解决审查线程为空、无请求修改、无冲突。按用户连续阶段合并授权，合并提交0254d0189f16f2be26d0fba721d21c4d290c1631。
