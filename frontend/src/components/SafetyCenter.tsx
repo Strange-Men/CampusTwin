@@ -151,9 +151,12 @@ export function SafetyCenter() {
           },
           {
             title: "级别",
-            width: 50,
+            width: 60,
             render: (_, a) => (
-              <Tag color={a.severity === "critical" ? "red" : "gold"}>
+              <Tag
+                color={a.severity === "critical" ? "red" : "gold"}
+                style={{ whiteSpace: "nowrap" }}
+              >
                 {a.severity === "critical" ? "严重" : "预警"}
               </Tag>
             ),
