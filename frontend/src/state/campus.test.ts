@@ -39,12 +39,10 @@ it("preserves a user-cleared selection when the next server snapshot arrives", (
   useCampus.getState().update(snapshot);
   expect(useCampus.getState().selectedId).toBe("bld-library");
   useCampus.getState().select(null);
-  useCampus
-    .getState()
-    .update({
-      ...snapshot,
-      buildings: snapshot.buildings.map((b) => ({ ...b, occupancy: 377 })),
-    });
+  useCampus.getState().update({
+    ...snapshot,
+    buildings: snapshot.buildings.map((b) => ({ ...b, occupancy: 377 })),
+  });
   expect(useCampus.getState().selectedId).toBeNull();
   expect(useCampus.getState().snapshot?.buildings[0].occupancy).toBe(377);
 });
