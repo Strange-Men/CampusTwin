@@ -61,7 +61,15 @@ export default function App() {
       : "",
   );
   useEffect(() => {
-    const handler = () => setPath(location.pathname);
+    const handler = () => {
+      const state = useCampus.getState();
+      if (
+        location.pathname !== "/guide" &&
+        (state.tour.status === "running" || state.tour.status === "paused")
+      )
+        state.setView("overview");
+      setPath(location.pathname);
+    };
     window.addEventListener("popstate", handler);
     return () => window.removeEventListener("popstate", handler);
   }, []);

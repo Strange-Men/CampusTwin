@@ -164,3 +164,80 @@ test("six modules fit laptop desktop and render actual shared scene", async ({
     });
   }
 });
+
+test("camera transition completes on wall time with a slow render loop", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const originalFrame = window.requestAnimationFrame.bind(window),
+      originalCancel = window.cancelAnimationFrame.bind(window);
+    const pending = new Map<number, { timer: number; frame?: number }>();
+    let nextId = 1;
+    window.requestAnimationFrame = (callback) => {
+      const id = nextId++,
+        entry: { timer: number; frame?: number } = { timer: 0 };
+      entry.timer = window.setTimeout(() => {
+        entry.frame = originalFrame((time) => {
+          pending.delete(id);
+          callback(time);
+        });
+      }, 320);
+      pending.set(id, entry);
+      return id;
+    };
+    window.cancelAnimationFrame = (id) => {
+      const entry = pending.get(id);
+      if (entry) {
+        clearTimeout(entry.timer);
+        if (entry.frame !== undefined) originalCancel(entry.frame);
+        pending.delete(id);
+      }
+    };
+  });
+  await page.goto("/overview");
+  const canvas = page.getByTestId("campus-canvas").locator("canvas");
+  await expect(canvas).toHaveAttribute("data-camera-state", "idle");
+  const before = Number(await canvas.getAttribute("data-frame-count"));
+  await page
+    .locator(".ant-select")
+    .filter({ has: page.getByRole("combobox", { name: "校园预设视角" }) })
+    .click();
+  await page.getByRole("option", { name: "俯瞰视角", exact: true }).click();
+  await expect(canvas).toHaveAttribute("data-camera-state", "moving");
+  const partial = await canvas.getAttribute("data-camera-position");
+  await expect(canvas).toHaveAttribute("data-camera-state", "idle");
+  expect(await canvas.getAttribute("data-camera-position")).not.toBe(partial);
+  expect(
+    Number(await canvas.getAttribute("data-frame-count")) - before,
+  ).toBeGreaterThan(1);
+});
+
+test("resume restores the named tour station and browser back ends roaming", async ({
+  page,
+}) => {
+  await page.goto("/overview");
+  await page.getByRole("button", { name: /虚拟导览/ }).click();
+  await page.getByRole("button", { name: "开始校园漫游 D06" }).click();
+  const status = page.getByTestId("tour-status");
+  await expect(status).toHaveAttribute("data-stop", "bld-library");
+  await page
+    .getByRole("button", { name: "导览定位校园餐厅", exact: true })
+    .click();
+  await expect(status).toHaveAttribute("data-state", "paused");
+  await expect(page.getByTestId("building-detail")).toHaveAttribute(
+    "data-object-id",
+    "bld-canteen",
+  );
+  await page.getByRole("button", { name: "继续漫游", exact: true }).click();
+  await expect(status).toHaveAttribute("data-state", "running");
+  await expect(page.getByTestId("building-detail")).toHaveAttribute(
+    "data-object-id",
+    "bld-library",
+  );
+  await page.goBack();
+  await expect(page).toHaveURL("http://127.0.0.1:5173/overview");
+  await expect(
+    page.getByTestId("campus-canvas").locator("canvas"),
+  ).toHaveAttribute("data-camera-view", "overview");
+  await expect(page.locator(".scene-tour-badge")).toHaveCount(0);
+});

@@ -10,7 +10,7 @@ interface Motion {
   to: Vector3;
   fromTarget: Vector3;
   toTarget: Vector3;
-  elapsed: number;
+  startedAt: number;
 }
 export function CameraRig({
   buildings,
@@ -30,7 +30,7 @@ export function CameraRig({
     nextTour = useCampus((s) => s.nextTour);
   const controls = useRef<OrbitControls | null>(null),
     motion = useRef<Motion | null>(null),
-    hold = useRef(0),
+    hold = useRef<number | null>(null),
     frameCount = useRef(0);
   const lastCommand = useRef(-1),
     lastAspect = useRef(0);
@@ -44,7 +44,7 @@ export function CameraRig({
     orbit.maxPolarAngle = Math.PI / 2.08;
     const interrupt = () => {
       motion.current = null;
-      hold.current = 0;
+      hold.current = null;
       pauseTour();
     };
     const key = (e: KeyboardEvent) => {
@@ -80,7 +80,7 @@ export function CameraRig({
     const initial = lastCommand.current < 0;
     lastCommand.current = focusVersion;
     lastAspect.current = aspect;
-    hold.current = 0;
+    hold.current = null;
     const xs = graph.nodes.map((n) => n.x),
       zs = graph.nodes.map((n) => n.z);
     buildings.forEach((b) => {
@@ -127,7 +127,7 @@ export function CameraRig({
         to: position,
         fromTarget: controls.current.target.clone(),
         toTarget: target,
-        elapsed: 0,
+        startedAt: performance.now(),
       };
     invalidate();
   }, [
@@ -140,14 +140,13 @@ export function CameraRig({
     camera,
     invalidate,
   ]);
-  useFrame((_, rawDelta) => {
-    const delta = Math.min(rawDelta, 0.1),
-      orbit = controls.current;
+  useFrame(() => {
+    const now = performance.now();
+    const orbit = controls.current;
     if (!orbit) return;
     const moving = motion.current;
     if (moving && !(view === "tour" && tourStatus === "paused")) {
-      moving.elapsed = Math.min(1.7, moving.elapsed + delta);
-      const t = moving.elapsed / 1.7,
+      const t = Math.min(1, Math.max(0, (now - moving.startedAt) / 1700)),
         ease = t * t * (3 - 2 * t);
       camera.position.lerpVectors(moving.from, moving.to, ease);
       orbit.target.lerpVectors(moving.fromTarget, moving.toTarget, ease);
@@ -156,10 +155,10 @@ export function CameraRig({
     }
     orbit.update();
     if (view === "tour" && tourStatus === "running" && !motion.current) {
-      hold.current += delta;
+      hold.current ??= now;
       invalidate();
-      if (hold.current >= 3.5) {
-        hold.current = 0;
+      if (now - hold.current >= 3500) {
+        hold.current = null;
         nextTour();
       }
     }

@@ -16,23 +16,28 @@ function RouteMarker({
   onProgress: (p: number) => void;
 }) {
   const { invalidate } = useThree();
-  useEffect(() => {
-    if (playing) invalidate();
-  }, [playing, invalidate]);
   const marker = useRef<Mesh>(null),
     progress = useRef(0),
-    reported = useRef(-1);
+    reported = useRef(-1),
+    lastFrame = useRef(0);
+  useEffect(() => {
+    lastFrame.current = performance.now();
+    if (playing) invalidate();
+  }, [playing, replay, invalidate]);
   useEffect(() => {
     progress.current = 0;
     reported.current = -1;
   }, [replay]);
-  useFrame((_, delta) => {
-    if (playing) invalidate();
-    if (playing)
+  useFrame(() => {
+    const now = performance.now();
+    if (playing) {
       progress.current = Math.min(
         1,
-        progress.current + Math.min(delta, 0.1) / 12,
+        progress.current + Math.max(0, now - lastFrame.current) / 12000,
       );
+      invalidate();
+    }
+    lastFrame.current = now;
     const position = routePosition(run.result.points, progress.current);
     if (marker.current && position) marker.current.position.set(...position);
     if (

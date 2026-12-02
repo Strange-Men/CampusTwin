@@ -89,6 +89,7 @@ export const useCampus = create<CampusState>((set) => ({
       state.tour.status === "paused"
         ? {
             tour: { ...state.tour, status: "running" },
+            selectedId: state.tour.ids[state.tour.index],
             view: "tour",
             focusVersion: state.focusVersion + 1,
           }
