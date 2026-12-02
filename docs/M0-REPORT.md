@@ -60,6 +60,8 @@ Smoke实际检查：Seed建筑API值 → 页面档案同ID → 真正WebGL上下
 
 审查还发现本机Node26不适配旧Playwright安装器，已限定Node22并在该版本成功安装/运行标准Chromium；测试曾误取ECharts的2D画布，已改为精确定位三维canvas，保持真实WebGL断言。
 
+远程CI首次在浏览器安装阶段失败：ubuntu-latest已指向Ubuntu26.04，超出Playwright1.56.1支持范围。已固定runner为Ubuntu24.04后重新运行整套门禁，保留全部业务和Smoke断言；最终结果以PR检查记录为准。
+
 ## 九项验收结论
 
 1. 新目录安装启动通过；Windows原生与Linux容器均执行。

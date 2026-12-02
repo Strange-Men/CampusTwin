@@ -35,6 +35,8 @@ API 管协议、状态码与请求 ID；Service 管事务、幂等和状态映�
 
 同步 Session 路由由 FastAPI 线程池执行；SSE 每轮在线程中开短 Session，序列化后关闭，不持有长事务。SSE 是完整状态快照，没有事件恢复游标，重连读取当前状态。多进程、大吞吐和事件顺序不在 M0 目标内。
 
+CI固定Ubuntu24.04，避免ubuntu-latest升级到26.04后超出Playwright1.56.1支持范围；Node与浏览器版本仍按锁定组合运行，不跳过Smoke。
+
 ## 决策
 
 1. SQLite 默认启用外键与忙等待。模型不使用数据库专用业务 SQL。迁往 PostgreSQL 要增加 psycopg、适配原生带时区时间类型并重跑迁移和约束测试；当前不声称已支持生产 PostgreSQL。
