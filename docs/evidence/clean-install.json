@@ -1,0 +1,15 @@
+{
+  "source_commit": "9faf5b59ca5aded13c9bfe2963641f5cd7cdb4a7",
+  "origin": "https://github.com/Strange-Men/CampusTwin.git",
+  "fresh_venv": true,
+  "fresh_node_modules": true,
+  "setup": true,
+  "start": true,
+  "stop": true,
+  "reset": true,
+  "restart_persistence": true,
+  "api_database": true,
+  "openapi": true,
+  "full_check": true,
+  "clean_worktree": true
+}

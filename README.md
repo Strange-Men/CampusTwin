@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-M1—M4已验收合并，六模块共享数据库、REST/SSE和三维场景。当前0.6.0执行M5最终集成验收；实际门禁与交付结果见docs/PROGRESS.md和阶段报告。
+0.6.0提供六模块共享数据库、REST/SSE与可交互三维场景。M5本机、实际Docker生产页面和干净远程安装验收已通过；最终远程CI/合并/发布记录见docs/PROGRESS.md、M5报告和v0.6.0标签。
 
 ## 首次安装
 
@@ -66,7 +66,7 @@ verify-runtime使用独立数据库和自有进程，保留同一浏览器页面
 
 ## Docker Compose
 
-需要运行中的 Linux Docker Engine 和 Compose v2：
+需要运行中的 Linux Docker Engine 和现代 Docker Compose 插件（支持 up --wait）：
 
 ```sh
 docker compose up --build -d --wait
@@ -91,4 +91,4 @@ assets/              可替换模型资产契约
 .github/workflows/   CI
 ```
 
-阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示](docs/08-DEMO-PLAYBOOK.md)、[进度](docs/PROGRESS.md) 和 [M0 报告](docs/M0-REPORT.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。
+阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示手册](DEMO-PLAYBOOK.md)、[M5报告](docs/M5-REPORT.md)、[测试证据](docs/TEST-REPORT.md)和[六张高清截图](docs/screenshots/README.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。

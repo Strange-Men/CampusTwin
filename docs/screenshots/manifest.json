@@ -1,0 +1,50 @@
+{
+  "version": "0.6.0",
+  "source_commit": "9faf5b59ca5aded13c9bfe2963641f5cd7cdb4a7",
+  "source": "actual Docker Compose production preview / simulator seed25",
+  "note": "Original Playwright PNG bytes. Capture timestamps are real UTC; the page displays simulated Asia/Shanghai time.",
+  "screenshots": [
+    {
+      "file": "D01-overview.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "70e623d511aef8534a9185b60abfb7be9e215cd5a2e89388e86681ad9eab8274",
+      "captured_at": "2026-12-02T09:44:38.971617+00:00"
+    },
+    {
+      "file": "D02-safety.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f09e7f43d530933dfcd64713b6293e7758a0a5a7d38e1efcc0f1e3c2fa25d069",
+      "captured_at": "2026-12-02T09:44:47.409028+00:00"
+    },
+    {
+      "file": "D03-energy.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2580ef84f8f6994381525adb9cbdcc226a27986bb9c1a73d5ed965a27573bdf4",
+      "captured_at": "2026-12-02T09:44:51.633893+00:00"
+    },
+    {
+      "file": "D04-devices.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "9b301dd604cb2cd2071b172b269e43df9638e7c0ed96f0b619ef940475fe94ae",
+      "captured_at": "2026-12-02T09:44:55.722477+00:00"
+    },
+    {
+      "file": "D05-emergency.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "fa3973275b34e8d13fae845834aee9f8a9a963fe5b7bdfafb307503554377f9f",
+      "captured_at": "2026-12-02T09:45:01.124663+00:00"
+    },
+    {
+      "file": "D06-guide.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5002acda1b859ddedbb239e38624fb07ad787a69ef69f8025d8742da45ef51f2",
+      "captured_at": "2026-12-02T09:45:08.219788+00:00"
+    }
+  ]
+}
