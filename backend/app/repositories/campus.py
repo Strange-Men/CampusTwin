@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.domain.models import Alert, Building, Campus, Device, EnergyReading
+from app.domain.models import Alert, Building, Campus, Device, EnergyReading, SimulatorState
 
 
 class CampusRepository:
@@ -35,3 +35,6 @@ class CampusRepository:
             )
             or 0
         )
+
+    def simulator(self) -> SimulatorState | None:
+        return self.session.get(SimulatorState, "main")

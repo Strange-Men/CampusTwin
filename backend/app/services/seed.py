@@ -15,6 +15,7 @@ from app.domain.models import (
     EnergyReading,
     NavigationEdge,
     NavigationNode,
+    SimulatorState,
 )
 from app.infrastructure.config import get_settings
 from app.infrastructure.database import Base, SessionLocal
@@ -49,11 +50,15 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
         for table in reversed(Base.metadata.sorted_tables):
             session.execute(delete(table))
         session.flush()
+        session.expunge_all()
     if session.scalar(select(Campus.id)):
         return False
     rng = random.Random(seed_number)
     session.add(Campus(id="campus-demo", name="CampusTwin 示范校园", timezone="Asia/Shanghai"))
     session.flush()
+    session.add(
+        SimulatorState(id="main", seed=seed_number, clock=BASE_TIME, paused=True, step_index=0)
+    )
     for bid, name, category, x, z, width, depth, height, floors, capacity, description in BUILDINGS:
         session.add(DigitalObject(id=bid, kind="building"))
         session.flush()

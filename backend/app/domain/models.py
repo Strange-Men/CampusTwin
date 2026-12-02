@@ -9,6 +9,7 @@ from sqlalchemy import (
     Integer,
     String,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -115,6 +116,13 @@ class Alert(Base):
         CheckConstraint("severity IN ('warning','critical')", name="ck_alert_severity"),
         CheckConstraint("status IN ('open','acknowledged','resolved')", name="ck_alert_status"),
         Index("ix_alert_status_created", "status", "created_at"),
+        Index(
+            "uq_alert_active_rule",
+            "object_id",
+            "rule_code",
+            unique=True,
+            sqlite_where=text("status != 'resolved'"),
+        ),
     )
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     object_id: Mapped[str] = mapped_column(ForeignKey("digital_objects.id"), index=True)
@@ -125,6 +133,10 @@ class Alert(Base):
     suggestion: Mapped[str] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime())
     resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    rule_version: Mapped[str] = mapped_column(String(32), default="v1")
+    trigger_sample_id: Mapped[int | None] = mapped_column(ForeignKey("telemetry.id"))
+    last_seen_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    condition_active: Mapped[bool] = mapped_column(default=True)
 
 
 class AlertAction(Base):
@@ -190,3 +202,24 @@ class NavigationEdge(Base):
     to_node_id: Mapped[str] = mapped_column(ForeignKey("navigation_nodes.id"), index=True)
     distance: Mapped[float] = mapped_column(Float)
     accessible: Mapped[bool] = mapped_column(default=True)
+
+
+class SimulatorState(Base):
+    __tablename__ = "simulator_state"
+    __table_args__ = (
+        CheckConstraint("id = 'main' AND step_index >= 0", name="ck_simulator_singleton"),
+    )
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    seed: Mapped[int] = mapped_column(Integer)
+    clock: Mapped[datetime] = mapped_column(UTCDateTime())
+    paused: Mapped[bool] = mapped_column(default=True)
+    step_index: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class DemoOperation(Base):
+    __tablename__ = "demo_operations"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    operation: Mapped[str] = mapped_column(String(40))
+    payload: Mapped[dict[str, object]] = mapped_column(JSON)
+    result: Mapped[dict[str, object]] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())

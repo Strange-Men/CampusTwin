@@ -1,8 +1,9 @@
 from sqlalchemy.orm import Session
 
 from app.domain.contracts import TelemetryInput
+from app.domain.errors import DomainError
 from app.repositories.telemetry import TelemetryRepository
-from app.services.campus import DomainError
+from app.services.alerts import crowd_severity, evaluate_rule, refresh_building_status
 
 
 def ingest(session: Session, sample: TelemetryInput) -> tuple[int, bool]:
@@ -26,5 +27,20 @@ def ingest(session: Session, sample: TelemetryInput) -> tuple[int, bool]:
     if building and sample.quality == "good" and sample.timestamp >= building.updated_at:
         building.occupancy = int(sample.value)
         building.updated_at = sample.timestamp
+        repository.flush()
+        evaluate_rule(
+            session,
+            object_id=building.id,
+            rule_code="crowd_capacity",
+            severity=crowd_severity(building.occupancy, building.capacity),
+            timestamp=sample.timestamp,
+            sample_id=reading.id,
+            message=(
+                f"{building.name}人数 {building.occupancy}/{building.capacity}，"
+                f"容量占比 {building.occupancy / building.capacity:.1%}"
+            ),
+            suggestion="限制继续进入，疏导人员分流，复核现场人数；恢复至容量80%以下后人工关闭告警",
+        )
+        refresh_building_status(session, building)
     repository.flush()
     return reading.id, True

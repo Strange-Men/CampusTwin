@@ -1,10 +1,6 @@
 from app.domain.contracts import BuildingView, Overview
+from app.domain.errors import DomainError as DomainError
 from app.repositories.campus import CampusRepository
-
-
-class DomainError(Exception):
-    def __init__(self, code: str, message: str, status: int = 400):
-        self.code, self.message, self.status = code, message, status
 
 
 class CampusService:
@@ -25,6 +21,7 @@ class CampusService:
         campus = self.repository.campus()
         if campus is None or not buildings:
             raise DomainError("DATA_NOT_INITIALIZED", "请先执行数据库迁移和 Seed 初始化", 503)
+        simulator = self.repository.simulator()
         return Overview(
             campus_name=campus.name,
             building_count=len(buildings),
@@ -33,5 +30,7 @@ class CampusService:
             open_alerts=self.repository.open_alerts(),
             electricity_kwh=round(self.repository.energy_sum("electricity"), 2),
             water_m3=round(self.repository.energy_sum("water"), 2),
-            simulated_at=max(b.updated_at for b in buildings),
+            simulated_at=max(
+                [b.updated_at for b in buildings] + ([simulator.clock] if simulator else [])
+            ),
         )

@@ -1,7 +1,9 @@
+import asyncio
 import logging
 import time
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -12,15 +14,31 @@ from starlette.exceptions import HTTPException
 
 from app.api.routes import router
 from app.domain.contracts import ErrorEnvelope
+from app.domain.errors import DomainError
 from app.infrastructure.config import get_settings
-from app.services.campus import DomainError
 
 settings = get_settings()
 logging.basicConfig(
     level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s %(message)s"
 )
 logger = logging.getLogger("campustwin")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    from app.infrastructure.simulator_worker import run_simulator
+
+    task = asyncio.create_task(run_simulator())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="CampusTwin API",
     version="0.1.0",
     description="模拟数据智慧校园原型；M0 契约",
