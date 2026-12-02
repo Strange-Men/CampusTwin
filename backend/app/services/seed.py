@@ -51,7 +51,7 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
         session.flush()
         session.expunge_all()
     if session.scalar(select(Campus.id)):
-        return False
+        return ensure_navigation(session)
     rng = random.Random(seed_number)
     session.add(Campus(id="campus-demo", name="CampusTwin 示范校园", timezone="Asia/Shanghai"))
     session.flush()
@@ -172,7 +172,120 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
             )
         )
     session.flush()
+    ensure_navigation(session)
     return True
+
+
+def crosses_building(ax: float, az: float, bx: float, bz: float, building: Building) -> bool:
+    low, high = 0.0, 1.0
+    for origin, delta, minimum, maximum in (
+        (ax, bx - ax, building.x - building.width / 2 - 0.7, building.x + building.width / 2 + 0.7),
+        (az, bz - az, building.z - building.depth / 2 - 0.7, building.z + building.depth / 2 + 0.7),
+    ):
+        if not delta:
+            if not minimum <= origin <= maximum:
+                return False
+        else:
+            enter, leave = sorted(((minimum - origin) / delta, (maximum - origin) / delta))
+            low, high = max(low, enter), min(high, leave)
+            if low > high:
+                return False
+    return True
+
+
+def ensure_navigation(session: Session) -> bool:
+    """Append the M3 outdoor graph; preserve IDs and disable unsafe M0 placeholder edges."""
+    if session.get(Campus, "campus-demo") is None:
+        return False
+    changed = False
+    nodes = {n.id: n for n in session.scalars(select(NavigationNode))}
+    for ix, x in enumerate((-60.0, -13.0, 65.0)):
+        for iz, z in enumerate((-40.0, 5.0, 50.0)):
+            node_id = f"nav-grid-{ix}-{iz}"
+            if node_id not in nodes:
+                node = NavigationNode(
+                    id=node_id,
+                    campus_id="campus-demo",
+                    building_id=None,
+                    name=f"{('西侧', '中轴', '东侧')[ix]}{('北路口', '中庭路口', '南路口')[iz]}",
+                    x=x,
+                    z=z,
+                    is_exit=False,
+                )
+                session.add(node)
+                nodes[node_id] = node
+                changed = True
+    if "nav-west-assembly" not in nodes:
+        node = NavigationNode(
+            id="nav-west-assembly",
+            campus_id="campus-demo",
+            building_id=None,
+            name="西门集合点",
+            x=-65,
+            z=65,
+            is_exit=True,
+        )
+        session.add(node)
+        nodes[node.id] = node
+        changed = True
+    session.flush()
+    buildings = list(session.scalars(select(Building).order_by(Building.id)))
+    edges = list(session.scalars(select(NavigationEdge)))
+    pairs = {(e.from_node_id, e.to_node_id) for e in edges}
+    edge_ids = {e.id for e in edges}
+
+    def connect(aid: str, bid: str) -> None:
+        nonlocal changed
+        for start, end in ((aid, bid), (bid, aid)):
+            if (start, end) in pairs:
+                continue
+            a, b = nodes[start], nodes[end]
+            edge_id = f"edge-{start}-{end}"
+            if edge_id in edge_ids:
+                raise ValueError("navigation seed edge ID conflicts with an existing edge")
+            edge = NavigationEdge(
+                id=edge_id,
+                from_node_id=start,
+                to_node_id=end,
+                distance=math.hypot(a.x - b.x, a.z - b.z),
+                accessible=True,
+            )
+            session.add(edge)
+            edges.append(edge)
+            pairs.add((start, end))
+            edge_ids.add(edge_id)
+            changed = True
+
+    for ix in range(3):
+        for iz in range(3):
+            if ix < 2:
+                connect(f"nav-grid-{ix}-{iz}", f"nav-grid-{ix + 1}-{iz}")
+            if iz < 2:
+                connect(f"nav-grid-{ix}-{iz}", f"nav-grid-{ix}-{iz + 1}")
+    grid = [n for n in nodes.values() if n.id.startswith("nav-grid-")]
+    for entrance in sorted((n for n in nodes.values() if n.building_id), key=lambda n: n.id):
+        candidates = [
+            n
+            for n in grid
+            if n.z >= entrance.z
+            and not any(crosses_building(entrance.x, entrance.z, n.x, n.z, b) for b in buildings)
+        ]
+        for node in sorted(
+            candidates, key=lambda n: (math.hypot(n.x - entrance.x, n.z - entrance.z), n.id)
+        )[:2]:
+            connect(entrance.id, node.id)
+    for exit_id in ("nav-assembly", "nav-west-assembly"):
+        for ix in range(3):
+            connect(exit_id, f"nav-grid-{ix}-2")
+    for edge in edges:
+        a, b = nodes[edge.from_node_id], nodes[edge.to_node_id]
+        if edge.accessible and any(
+            crosses_building(a.x, a.z, b.x, b.z, building) for building in buildings
+        ):
+            edge.accessible = False
+            changed = True
+    session.flush()
+    return changed
 
 
 def main() -> None:

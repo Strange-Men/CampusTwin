@@ -30,7 +30,9 @@ from app.repositories.campus import CampusRepository
 from app.services.alerts import AlertService
 from app.services.campus import CampusService, DomainError
 from app.services.devices import DeviceService
+from app.services.emergencies import EmergencyService
 from app.services.energy import EnergyService
+from app.services.navigation import NavigationService
 from app.services.simulator import SimulatorService
 from app.services.telemetry import ingest
 
@@ -95,6 +97,9 @@ def snapshot_data(session: Session) -> CampusSnapshot:
         overview=svc.overview(),
         alerts=AlertService(session).list(),
         devices=DeviceService(session).devices(),
+        navigation=NavigationService(session).graph(),
+        emergencies=EmergencyService(session).events(),
+        simulation_runs=EmergencyService(session).runs(),
         simulator=SimulatorService(session).view(),
     )
 

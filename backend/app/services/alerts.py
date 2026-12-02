@@ -42,6 +42,7 @@ def evaluate_rule(
     sample_id: int | None,
     message: str,
     suggestion: str,
+    event_id: str | None = None,
 ) -> Alert | None:
     repository = AlertRepository(session)
     alert = repository.active(object_id, rule_code)
@@ -63,6 +64,7 @@ def evaluate_rule(
             resolved_at=None,
             rule_version=RULE_VERSION,
             trigger_sample_id=sample_id,
+            trigger_event_id=event_id,
             last_seen_at=timestamp,
             condition_active=True,
         )

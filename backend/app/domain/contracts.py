@@ -115,6 +115,7 @@ class AlertView(BaseModel):
     suggestion: str
     condition_active: bool
     trigger_sample_id: int | None
+    trigger_event_id: str | None
     created_at: datetime
     last_seen_at: datetime
     resolved_at: datetime | None
@@ -238,9 +239,134 @@ class EnergyView(BaseModel):
     baseline_method: str
 
 
+class NavigationNodeView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    campus_id: str
+    building_id: str | None
+    name: str
+    x: float = Field(allow_inf_nan=False)
+    z: float = Field(allow_inf_nan=False)
+    is_exit: bool
+
+
+class NavigationEdgeView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    from_node_id: str
+    to_node_id: str
+    distance: float = Field(gt=0, allow_inf_nan=False)
+    accessible: bool
+
+
+class NavigationGraph(BaseModel):
+    nodes: list[NavigationNodeView]
+    edges: list[NavigationEdgeView]
+    version: str = "outdoor-v1"
+    unit: Literal["m"] = "m"
+    source: Literal["simulator"] = "simulator"
+
+
+class RiskCircle(BaseModel):
+    event_id: str
+    building_id: str
+    x: float
+    z: float
+    radius: float = Field(gt=0, allow_inf_nan=False)
+
+
+class RoutePoint(BaseModel):
+    node_id: str
+    x: float
+    z: float
+
+
+class RouteResult(BaseModel):
+    start_node_id: str
+    exit_node_id: str
+    requested_blocked_edge_ids: list[str]
+    outcome: Literal["reachable", "unreachable"]
+    reason: Literal["route_found", "already_at_exit", "start_blocked", "exit_blocked", "no_path"]
+    message: str
+    distance_m: float | None
+    node_ids: list[str]
+    points: list[RoutePoint]
+    blocked_node_ids: list[str]
+    blocked_edge_ids: list[str]
+    visited_nodes: int
+    hazards: list[RiskCircle]
+    recommendations: list[str]
+    assumptions: list[str]
+    algorithm: str = "astar-v1"
+    graph_version: str = "outdoor-v1"
+
+
+class EmergencyView(BaseModel):
+    id: str
+    building_id: str
+    building_name: str
+    x: float
+    z: float
+    kind: Literal["fire"]
+    status: Literal["active", "closed"]
+    risk_radius: float
+    created_at: datetime
+    closed_at: datetime | None
+    alert_id: str | None
+    source: Literal["simulator"] = "simulator"
+
+
+class SimulationView(BaseModel):
+    id: str
+    event_id: str
+    seed: int
+    status: Literal["completed", "failed"]
+    created_at: datetime
+    result: RouteResult
+
+
+class EmergencyBundle(BaseModel):
+    event: EmergencyView
+    run: SimulationView
+    alert_ids: list[str]
+
+
+class EmergencyCreateInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    operation_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
+    building_id: str = Field(default="bld-library", min_length=1, max_length=64)
+    risk_radius: float = Field(default=20, gt=0, le=40, allow_inf_nan=False)
+
+
+class EmergencyRunInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    operation_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
+    start_node_id: str = Field(default="nav-grid-1-0", min_length=1, max_length=64)
+    exit_node_id: str = Field(default="nav-assembly", min_length=1, max_length=64)
+    blocked_edge_ids: list[str] = Field(default_factory=list, max_length=200)
+
+
+class DemoFireInput(EmergencyCreateInput):
+    start_node_id: str = Field(default="nav-grid-1-0", min_length=1, max_length=64)
+    exit_node_id: str = Field(default="nav-assembly", min_length=1, max_length=64)
+    blocked_edge_ids: list[str] = Field(default_factory=list, max_length=200)
+
+
+class EmergencyCloseInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    operation_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
+    note: str = Field(
+        default="结束本次模拟火灾事件，保留推演与处置记录", min_length=1, max_length=500
+    )
+
+
 class CampusSnapshot(BaseModel):
     buildings: list[BuildingView]
     overview: Overview
     alerts: list[AlertView]
     simulator: SimulatorView
     devices: list[DeviceView]
+
+    navigation: NavigationGraph
+    emergencies: list[EmergencyView]
+    simulation_runs: list[SimulationView]
