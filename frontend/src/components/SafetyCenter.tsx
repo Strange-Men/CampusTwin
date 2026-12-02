@@ -1,3 +1,4 @@
+import { OccupancyChart } from "./OccupancyChart";
 import { useState } from "react";
 import {
   Alert,
@@ -75,9 +76,7 @@ export function SafetyCenter() {
       <div className="business-heading">
         <div>
           <h2>统一告警与处置</h2>
-          <p>
-            统一规则 v1 · 人流 / 水电能耗 / 设备 · 仅有效最新采样改变当前风险
-          </p>
+          <p>人流、水电、设备与模拟火灾共享告警，解除风险后人工关闭</p>
         </div>
         <Space wrap>
           <Button
@@ -140,57 +139,55 @@ export function SafetyCenter() {
         }}
         columns={[
           {
-            title: "严重度",
-            dataIndex: "severity",
-            render: (s: CampusAlert["severity"]) => (
-              <Tag color={s === "critical" ? "red" : "orange"}>
-                {s === "critical" ? "严重" : "预警"}
+            title: "数字对象",
+            render: (_, a) => (
+              <div>
+                <Button type="link" onClick={() => show(a)}>
+                  {a.object_name}
+                </Button>
+                <small className="alert-cause">{a.message}</small>
+              </div>
+            ),
+          },
+          {
+            title: "级别",
+            width: 50,
+            render: (_, a) => (
+              <Tag color={a.severity === "critical" ? "red" : "gold"}>
+                {a.severity === "critical" ? "严重" : "预警"}
               </Tag>
             ),
-            width: 85,
           },
-          {
-            title: "数字对象",
-            dataIndex: "object_name",
-            render: (_, a) => (
-              <Button type="link" onClick={() => show(a)}>
-                {a.object_name}
-              </Button>
-            ),
-            width: 140,
-          },
-          { title: "规则与原因", dataIndex: "message" },
           {
             title: "风险条件",
+            width: 76,
             dataIndex: "condition_active",
             render: (v: boolean) => (
               <Tag color={v ? "red" : "green"}>{v ? "持续触发" : "已解除"}</Tag>
             ),
-            width: 110,
           },
           {
             title: "处置状态",
+            width: 62,
             dataIndex: "status",
             render: (s: CampusAlert["status"]) => statusText[s],
-            width: 100,
-          },
-          {
-            title: "发生时间 · 北京",
-            dataIndex: "created_at",
-            render: formatTime,
-            width: 185,
           },
           {
             title: "操作",
+            width: 78,
             render: (_, a) => (
               <Button size="small" onClick={() => show(a)}>
                 查看 / 处置
               </Button>
             ),
-            width: 120,
           },
         ]}
       />
+      <div className="panel-heading subheading">
+        <h2>人流容量占比</h2>
+        <span>当前模拟采样</span>
+      </div>
+      <OccupancyChart buildings={snapshot.buildings} />
       <Drawer
         title="告警详情与处置"
         open={Boolean(current)}
@@ -229,8 +226,13 @@ export function SafetyCenter() {
                 </dd>
               </div>
               <div>
-                <dt>触发样本</dt>
-                <dd>#{current.trigger_sample_id}</dd>
+                <dt>首次触发证据</dt>
+                <dd>
+                  {current.trigger_event_id ||
+                    (current.trigger_sample_id === null
+                      ? "无遥测样本"
+                      : "#" + current.trigger_sample_id)}
+                </dd>
               </div>
               <div>
                 <dt>最近判定</dt>

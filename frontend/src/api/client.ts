@@ -289,3 +289,26 @@ export interface EmergencyBundle {
   run: SimulationRun;
   alert_ids: string[];
 }
+
+export interface GuideStop {
+  order: number;
+  building: Building;
+  node_id: string;
+}
+export interface GuideLeg {
+  from_node_id: string;
+  target_node_id: string;
+  outcome: "reachable" | "unreachable";
+  reason: string;
+  distance_m: number | null;
+  points: RoutePoint[];
+}
+export interface GuidePlan {
+  source: "simulator";
+  simulated_at: string;
+  stops: GuideStop[];
+  legs: GuideLeg[];
+  distance_m: number | null;
+  blocked_legs: number;
+  assumptions: string[];
+}

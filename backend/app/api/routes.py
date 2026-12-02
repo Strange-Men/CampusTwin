@@ -19,6 +19,7 @@ from app.domain.contracts import (
     DeviceView,
     EnergyView,
     Envelope,
+    GuidePlan,
     Overview,
     ScenarioInput,
     SimulatorActionInput,
@@ -32,6 +33,7 @@ from app.services.campus import CampusService, DomainError
 from app.services.devices import DeviceService
 from app.services.emergencies import EmergencyService
 from app.services.energy import EnergyService
+from app.services.guide import GuideService
 from app.services.navigation import NavigationService
 from app.services.simulator import SimulatorService
 from app.services.telemetry import ingest
@@ -228,3 +230,9 @@ def device(object_id: str, request: Request, session: DB) -> dict[str, object]:
         "data": DeviceService(session).detail(object_id),
         "request_id": request.state.request_id,
     }
+
+
+@router.get("/guide", response_model=Envelope[GuidePlan])
+def guide(request: Request, session: DB) -> dict[str, object]:
+    session.execute(text("BEGIN"))
+    return {"data": GuideService(session).plan(), "request_id": request.state.request_id}

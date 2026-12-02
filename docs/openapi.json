@@ -2041,6 +2041,74 @@
           }
         }
       }
+    },
+    "/api/v1/guide": {
+      "get": {
+        "summary": "Guide",
+        "operationId": "guide_api_v1_guide_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_GuidePlan_"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3286,6 +3354,23 @@
         ],
         "title": "Envelope[EnergyView]"
       },
+      "Envelope_GuidePlan_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GuidePlan"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[GuidePlan]"
+      },
       "Envelope_NavigationGraph_": {
         "properties": {
           "data": {
@@ -3542,6 +3627,141 @@
           "request_id"
         ],
         "title": "ErrorEnvelope"
+      },
+      "GuideLeg": {
+        "properties": {
+          "from_node_id": {
+            "type": "string",
+            "title": "From Node Id"
+          },
+          "target_node_id": {
+            "type": "string",
+            "title": "Target Node Id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "reachable",
+              "unreachable"
+            ],
+            "title": "Outcome"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/RoutePoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_node_id",
+          "target_node_id",
+          "outcome",
+          "reason",
+          "distance_m",
+          "points"
+        ],
+        "title": "GuideLeg"
+      },
+      "GuidePlan": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "simulator",
+            "title": "Source",
+            "default": "simulator"
+          },
+          "simulated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Simulated At"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/GuideStop"
+            },
+            "type": "array",
+            "title": "Stops"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/GuideLeg"
+            },
+            "type": "array",
+            "title": "Legs"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "blocked_legs": {
+            "type": "integer",
+            "title": "Blocked Legs"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "simulated_at",
+          "stops",
+          "legs",
+          "distance_m",
+          "blocked_legs",
+          "assumptions"
+        ],
+        "title": "GuidePlan"
+      },
+      "GuideStop": {
+        "properties": {
+          "order": {
+            "type": "integer",
+            "title": "Order"
+          },
+          "building": {
+            "$ref": "#/components/schemas/BuildingView"
+          },
+          "node_id": {
+            "type": "string",
+            "title": "Node Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order",
+          "building",
+          "node_id"
+        ],
+        "title": "GuideStop"
       },
       "NavigationEdgeView": {
         "properties": {

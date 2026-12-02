@@ -69,9 +69,7 @@ export function EnergyCenter() {
       <div className="business-heading">
         <div>
           <h2>水电能耗分析</h2>
-          <p>
-            小时区间用量 · 北京时间显示 · 参考阈值 &gt; 1.5 倍 · 数据来源：模拟
-          </p>
+          <p>小时用量 · 基线阈值 &gt; 1.5 倍 · 模拟数据</p>
         </div>
         <Space wrap>
           <Button

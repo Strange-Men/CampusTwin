@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ApiError, get } from "../api/client";
 
 export function useResource<T>(path: string | null, refresh = "") {
-  const key = (path || "") + "|" + refresh;
+  const [attempt, setAttempt] = useState(0);
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+  const key = (path || "") + "|" + refresh + "|" + attempt;
   const [result, setResult] = useState<{
     key: string;
     data?: T;
@@ -28,6 +30,7 @@ export function useResource<T>(path: string | null, refresh = "") {
     return () => controller.abort();
   }, [path, key]);
   return {
+    reload,
     data: result.key === key ? result.data : undefined,
     error: result.key === key ? result.error : undefined,
     loading:
