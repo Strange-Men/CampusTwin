@@ -3,7 +3,7 @@
   "info": {
     "title": "CampusTwin API",
     "description": "模拟数据智慧校园原型；M0 契约",
-    "version": "0.1.0"
+    "version": "0.6.0"
   },
   "paths": {
     "/api/v1/navigation": {

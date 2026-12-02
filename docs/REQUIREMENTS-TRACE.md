@@ -16,8 +16,8 @@
 | R10 路径规划           | A\*、风险阻断/绕行/不可达          | domain/routing.py、EmergencyLayer；navigation、runs                   | navigation_nodes、navigation_edges  | test_routing.py独立最短路对照、emergency.spec.ts；M3完整本地门禁通过                                                     |
 | R11 校园导览           | 搜索/定位/平滑相机/漫游，D06       | GuideService、GuideCenter、CameraRig；GET guide、buildings/navigation | 共享 buildings、导航图              | test_guide.py、guide.spec.ts；M4完整本地门禁通过，生产preview/1920与1366验证通过                                         |
 | R12 业务与三维联动     | 同一快照、风险着色、建筑档案       | snapshot REST/SSE、Zustand                                            | 同一数据库                          | M0 Smoke；M1 safety.spec.ts通过                                                                                          |
-| R13 异常与连接恢复     | REST 降级、SSE 重连、错误反馈      | API Client / App                                                      | 当前持久化快照                      | Vitest 无假数据回退已通过；M1 SSE E2E通过                                                                                |
-| R14 可交付原型         | 安装/启停/重置/迁移/持久化         | scripts/manage.py、Compose、CI                                        | Alembic / Seed                      | M0 干净环境与容器已验；M5 全量复验待执行                                                                                 |
+| R13 异常与连接恢复     | REST 降级、SSE 重连、错误反馈      | API Client / App                                                      | 当前持久化快照                      | Vitest 无假数据回退/中文传输错误；M1 SSE E2E；M5真实停机同页降级/重连/持久化验证通过                                     |
+| R14 可交付原型         | 安装/启停/重置/迁移/持久化         | scripts/manage.py、Compose、CI                                        | Alembic / Seed                      | M5原生启停/重启/重置已验；干净远程检出与实际Compose复验执行中                                                            |
 | R15 真实成果边界       | 模拟数据、示意模型、规则推演       | 常驻来源、模拟时钟、M3 说明                                           | UTC 存储、北京显示                  | 文档审查持续；M5 最终核对                                                                                                |
 
 ## 材料差异与实现决策
@@ -27,3 +27,5 @@
 3. 告警严重度保留该事件历史峰值；建筑颜色显示当前风险。坏质量或过期采样只存档，不改变业务状态及告警。
 4. 本地原始材料叙述的历史进展不回填为 Git 提交历史。软件完成时间与结果以实际代码、测试、截图和 CI 为准。
 5. 无论文、专利、软著、竞赛获奖或成果转化；无真实校园部署。灾害精度、真实设备延迟、跨端帧率等未验证，不作为验收结论。
+
+M5最终复核：五份原件已重新提取读取，六模块、统一适配/状态/规则/告警闭环与模拟Web交付边界一致；原件哈希只保存在私有审计目录。结题材料中的人员分工、历史完成日期和稳定运行陈述不代替当前软件测试。全量最终证据以M5-REPORT及TEST-REPORT为准。
