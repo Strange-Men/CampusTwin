@@ -42,3 +42,19 @@ describe("API contract", () => {
     await expect(loadSnapshot()).rejects.toThrow("offline");
   });
 });
+
+it("sends an operation ID unchanged so callers can retry the same mutation", async () => {
+  const { post } = await import("./client");
+  const fetcher = vi
+    .fn()
+    .mockResolvedValue(
+      new Response(
+        JSON.stringify({ data: { created: false }, request_id: "retry" }),
+      ),
+    );
+  vi.stubGlobal("fetch", fetcher);
+  const payload = { operation_id: "retry-id", action: "step" };
+  expect(await post("/simulator/actions", payload)).toEqual({ created: false });
+  expect(fetcher.mock.calls[0][1].method).toBe("POST");
+  expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual(payload);
+});

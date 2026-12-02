@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Alert, Button, ConfigProvider, Spin, Tag, theme } from "antd";
 import { loadSnapshot, type Envelope, type Snapshot } from "./api/client";
 import { CampusScene } from "./components/CampusScene";
+import { SimulatorBar } from "./components/SimulatorBar";
+import { SafetyCenter } from "./components/SafetyCenter";
 import { OccupancyChart } from "./components/OccupancyChart";
 import { routes, statusColors, statusLabels } from "./design";
 import { useCampus } from "./state/campus";
@@ -97,7 +99,7 @@ export default function App() {
           <div className="header-right">
             <Tag color="gold">模拟数据</Tag>
             <span>{connection}</span>
-            <b>M0</b>
+            <b>M1</b>
           </div>
         </header>
         <nav className="navigation" aria-label="功能模块">
@@ -135,7 +137,7 @@ export default function App() {
                     )
                   : "等待初始化"}
               </strong>
-              <small>固定模拟时钟 · UTC+08:00</small>
+              <small>受控模拟时钟 · UTC+08:00</small>
             </div>
           </div>
           {error && (
@@ -146,7 +148,7 @@ export default function App() {
               description={error}
             />
           )}
-          {path !== "/overview" && (
+          {path !== "/overview" && path !== "/safety" && (
             <Alert
               className="stage-notice"
               type="info"
@@ -166,6 +168,7 @@ export default function App() {
             </div>
           ) : (
             <>
+              <SimulatorBar />
               <section className="kpi-strip" aria-label="校园关键指标">
                 {[
                   [
@@ -333,13 +336,14 @@ export default function App() {
                     </div>
                   )}
                   <div className="m0-note">
-                    <strong>工程基线 · M0</strong>
+                    <strong>数据与安全 · M1</strong>
                     <p>
-                      六大模块共享建筑与设备数字对象。告警规则、趋势分析及应急算法将在后续阶段交付。
+                      人流数据驱动风险识别、告警处置与三维着色。能耗、运维、应急及导览按后续阶段交付。
                     </p>
                   </div>
                 </aside>
               </div>
+              {path === "/safety" && <SafetyCenter />}
             </>
           )}
         </main>

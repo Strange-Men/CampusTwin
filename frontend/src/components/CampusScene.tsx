@@ -55,7 +55,8 @@ function BuildingMesh({
   selected: boolean;
   onSelect: () => void;
 }) {
-  const color = selected ? "#71ccff" : statusColors[b.status];
+  const color =
+    selected && b.status === "normal" ? "#71ccff" : statusColors[b.status];
   return (
     <group position={[b.x, 0, b.z]} name={b.id} userData={{ object_id: b.id }}>
       <mesh
