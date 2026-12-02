@@ -148,6 +148,10 @@ def test_openapi_is_available(client: TestClient) -> None:
     schema = client.get("/openapi.json").json()
     assert schema["info"]["version"] == "0.1.0"
     assert "/api/v1/buildings/{object_id}" in schema["paths"]
+    validation_schema = schema["paths"]["/api/v1/telemetry"]["post"]["responses"]["422"]
+    assert validation_schema["content"]["application/json"]["schema"]["$ref"].endswith(
+        "ErrorEnvelope"
+    )
 
 
 def test_unexpected_error_hides_details_and_retains_request_id(

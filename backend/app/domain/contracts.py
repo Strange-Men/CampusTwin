@@ -11,6 +11,16 @@ class Envelope[T](BaseModel):
     request_id: str
 
 
+class ErrorDetail(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorEnvelope(BaseModel):
+    error: ErrorDetail
+    request_id: str
+
+
 class BuildingView(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: str

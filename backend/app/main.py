@@ -11,6 +11,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from app.api.routes import router
+from app.domain.contracts import ErrorEnvelope
 from app.infrastructure.config import get_settings
 from app.services.campus import DomainError
 
@@ -19,7 +20,12 @@ logging.basicConfig(
     level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s %(message)s"
 )
 logger = logging.getLogger("campustwin")
-app = FastAPI(title="CampusTwin API", version="0.1.0", description="模拟数据智慧校园原型；M0 契约")
+app = FastAPI(
+    title="CampusTwin API",
+    version="0.1.0",
+    description="模拟数据智慧校园原型；M0 契约",
+    responses={code: {"model": ErrorEnvelope} for code in (404, 409, 422, 500, 503)},
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
