@@ -1,6 +1,6 @@
 # M0 工程初始化与架构冻结报告
 
-日期：2026-12-02。M0 本地九项验收已通过，远程 PR/CI 信息在交付时回填。本阶段只完成需求冻结、工程基础与最小业务链路，不能理解为六模块完整系统已经交付。
+日期：2026-12-02。M0九项本地验收已通过，开发分支已推送并创建PR，未合并main。本阶段只完成需求冻结、工程基础与最小业务链路，不能理解为六模块完整系统已经交付。
 
 ## 技术与范围
 
@@ -95,4 +95,4 @@ M1按06文档的精确顺序实施：扩展模拟器step/pause/reset与D02；人
 
 远程初始为空，已先建立最小main提交`147294c`，再创建`codex/m0-bootstrap`。后端、前端、DevOps、冻结文档及审查修复均按Conventional Commits分开提交；main未合并、未force push。
 
-当前验证基线：`978ee93`。最终报告提交、开发分支PR及远程CI结果将在创建后回填；报告本身不包含自身SHA，最终HEAD以PR和交付消息为准。
+当前代码/格式验证基线：`978ee93`；阶段报告提交：`ba026f548eee0f8e943cb42a1817592b43cd117f`。分支：[codex/m0-bootstrap](https://github.com/Strange-Men/CampusTwin/tree/codex/m0-bootstrap)；PR：[#1](https://github.com/Strange-Men/CampusTwin/pull/1)，保持open且未合并。远程完整门禁记录见[GitHub Actions](https://github.com/Strange-Men/CampusTwin/actions/workflows/ci.yml)。报告本身及链接回填为后续文档提交，最终HEAD以PR和交付消息为准。
