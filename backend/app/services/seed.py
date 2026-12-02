@@ -3,7 +3,7 @@ import math
 import random
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, text
 from sqlalchemy.orm import Session
 
 from app.domain.contracts import TelemetryInput
@@ -17,7 +17,7 @@ from app.domain.models import (
     SimulatorState,
 )
 from app.infrastructure.config import get_settings
-from app.infrastructure.database import Base, SessionLocal
+from app.infrastructure.database import Base, SessionLocal, begin_write
 from app.services.telemetry import ingest
 
 BASE_TIME = datetime(2026, 12, 2, 0, 0, tzinfo=UTC)
@@ -50,6 +50,20 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
             session.execute(delete(table))
         session.flush()
         session.expunge_all()
+        if session.get_bind().dialect.name == "postgresql":
+            # Transactional restart, unlike setval; failed reset restores old sequences.
+            quote = session.get_bind().dialect.identifier_preparer.quote
+            for table_name in ("telemetry", "energy_readings", "alert_actions"):
+                schema_name, sequence_name = session.execute(
+                    text(
+                        "SELECT n.nspname, c.relname FROM pg_class c "
+                        "JOIN pg_namespace n ON n.oid = c.relnamespace "
+                        "WHERE c.oid = pg_get_serial_sequence(:table_name, 'id')::regclass"
+                    ),
+                    {"table_name": table_name},
+                ).one()
+                sequence = f"{quote(schema_name)}.{quote(sequence_name)}"
+                session.execute(text(f"ALTER SEQUENCE {sequence} RESTART WITH 1"))
     if session.scalar(select(Campus.id)):
         return ensure_navigation(session)
     rng = random.Random(seed_number)
@@ -295,8 +309,10 @@ def main() -> None:
     )
     parser.add_argument("--seed", type=int, default=get_settings().demo_seed)
     args = parser.parse_args()
-    with SessionLocal.begin() as session:
+    with SessionLocal() as session:
+        begin_write(session)
         changed = seed(session, args.seed, args.reset)
+        session.commit()
     print(
         "Demo data initialized (source=simulator)" if changed else "Seed already exists; no changes"
     )

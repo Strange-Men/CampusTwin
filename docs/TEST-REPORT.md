@@ -49,3 +49,11 @@ python scripts/manage.py verify-compose
 verify-runtime通过本机Vite代理串行请求snapshot40次，固定6建筑/12设备/初始模拟库，观测p50=14.86ms、p95=250.65ms。计时包含本机进程调度与代理，期间存在依赖安装活动，样本量小；不是并发/长时间生产负载基准，也不是IoT指令延迟、灾害精度或跨端帧率。相关原始观测存于runtime.json，不将原申报书指标写成已通过。
 
 补充交付入口/打包复核：实际PowerShell setup.ps1通过锁文件安装、迁移/Seed；自动化环境补齐缺失PATHEXT后可按README前置条件解析python命令，未修改系统配置。开发缓存.mypy_cache/.pytest_cache/.ruff_cache加入Docker忽略规则后，双镜像实际复建通过；不把BuildKit缓存增量传输字节当作镜像大小或完整源码大小。最终工作区通过test.ps1调用同一manage.py check全量门禁。
+
+## M6.2 本地双数据库回归（2026-12-02）
+
+固定源码完整运行：真实PostgreSQL16.16/UTC **95通过**（439.19秒）；SQLite **93通过、2项PG专属跳过**（98.03秒）；Vitest **9通过**；Playwright **20通过**（3.9分钟）。manage check与openapi --test均退出0，Ruff/mypy35/ESLint/TypeScript/Prettier/生产构建通过。源码116文件验收前后SHA256一致，0001—0004未变，M5原有业务断言保留。
+
+PG新增验证：UTC偏移及微秒、真实条件唯一索引、全库外键孤儿检查、事务回滚、重置序列回滚、确定性采样ID、并发操作/告警/事件幂等、重复读快照以及仅终止自身连接后的pre_ping恢复。每例创建随机ct_test_schema，finally仅删除该schema；不会使用开发者云端.env。
+
+初轮SQLite专用PRAGMA在PG失败，已保留原SQLite断言并增加PG等价检查。运行中修改配置造成的一轮结果作废，随后固定源码重跑取得上述结果。云配置16项包括实际Render进程拒绝SQLite回退；详细范围见[M6报告](M6-REPORT.md)。本节不是公网、Neon实际休眠或M6最终验收证据。

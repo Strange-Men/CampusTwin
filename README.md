@@ -92,3 +92,7 @@ assets/              可替换模型资产契约
 ```
 
 阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示手册](DEMO-PLAYBOOK.md)、[M5报告](docs/M5-REPORT.md)、[测试证据](docs/TEST-REPORT.md)和[六张高清截图](docs/screenshots/README.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。
+
+### M6 云部署进展
+
+M5已封板v0.6.0；M6在codex/m6-cloud-deployment推进，当前**CLOUD_PENDING**，尚无经过验收的公网地址。SQLite/PostgreSQL本地完整回归通过；Render、Neon、Pages实际部署与权限边界仍在开发验证。免费方案与操作说明见[云部署文档](docs/CLOUD-DEPLOYMENT.md)，实际证据见[M6报告](docs/M6-REPORT.md)。v0.7.0仅在真实公网验收全部通过后发布。

@@ -4,7 +4,7 @@ M5 已封板：main/v0.6.0=772abe31d58b416f69aca8685d902138429172d7，[合并后
 
 **当前 M6：IN_PROGRESS / CLOUD_PENDING**，开发分支 codex/m6-cloud-deployment。按用户M6授权，在保留六模块和D01—D06的基础上适配Cloudflare Pages Free、Render Free和Neon Free。公网验收前不标记完成、不发布v0.7.0。详见[M6阶段记录](M6-REPORT.md)与[云部署说明](CLOUD-DEPLOYMENT.md)。
 
-M6.1审计及M6.2双数据库兼容已实现，正在真实PostgreSQL回归；原有SQLite74项已通过。鉴权、云端适配及公网验收仍未验证。
+M6.1审计已提交054a7c9；M6.2本地双数据库门禁通过：真实PostgreSQL16.16的95项、SQLite93项+2项PG专属跳过、Vitest9和Playwright20，以及完整check/OpenAPI/构建均通过。116个源码文件在验收前后哈希一致，历史迁移未改。下一步M6.3生产启动/Render适配；鉴权、免费保护和实际公网验收仍未完成。
 
 功能验收提交9faf5b59ca5aded13c9bfe2963641f5cd7cdb4a7，六模块共享数据/告警/三维，M5本机、实际Docker、干净远程检出全部门禁已通过。最终远程CI、审查、合并和版本发布以[M5 PR #6当前HEAD的Checks](https://github.com/Strange-Men/CampusTwin/pull/6/checks)及标签v0.6.0为准；这些发布动作必须在完整门禁通过后执行。
 

@@ -238,6 +238,9 @@ def main() -> None:
         if args.test:
             RUNTIME.mkdir(exist_ok=True)
             env["CAMPUS_DATABASE_URL"] = f"sqlite:///{(RUNTIME / 'e2e.db').as_posix()}"
+            env["CAMPUS_MIGRATION_DATABASE_URL"] = env["CAMPUS_DATABASE_URL"]
+            env["CAMPUS_DEPLOYMENT"] = "local"
+            env.pop("RENDER", None)
             initialize(reset=True, env=env)
         run(
             [

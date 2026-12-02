@@ -98,3 +98,11 @@ M3 Seed保留6入口、南门及原6条边ID，增加9室外路口、西门、�
 ## M4 导览与模拟数据完善
 
 导览复用buildings、navigation_nodes/edges和活动emergency_events生成只读计划，无新增表/迁移；当前head仍0004，既有迁移均不改写。相机站点仅保存会话内稳定建筑ID，业务档案仍从API读取。D03每次生成12条校园水电小时记录（图书馆电量首条），全部关联统一telemetry，当前覆盖统计完整；坏质量、过期、缺失/0和基线规则保持原约束。
+
+## M6 双数据库适配
+
+运行连接由CAMPUS_DATABASE_URL选择SQLite或PostgreSQL（psycopg）。UTCDateTime在PostgreSQL使用TIMESTAMPTZ，在SQLite保持原无偏移UTC表示。领域表仍14张、迁移head仍0004；0001—0004源文件不改，通过Alembic PostgreSQL实现映射历史SQLite部分索引谓词及0002暂停布尔常量。模型声明同时包含sqlite_where与postgresql_where，活动告警和火灾事件仍受条件唯一约束。
+
+SQLite写锁保持BEGIN IMMEDIATE；PostgreSQL共享Demo写入先取得事务级advisory lock，再FOR UPDATE锁定simulator_state/main，防止时钟丢失、重复活动告警及reset竞态。读快照为REPEATABLE READ READ ONLY。PostgreSQL重置使用DELETE和同事务ALTER SEQUENCE RESTART，保留回滚能力和确定性采样ID；不使用非事务性setval或破坏MVCC快照的TRUNCATE。
+
+PostgreSQL运行池为3连接+最多2溢出、15秒等待、pre*ping与240秒回收；不自动重试有副作用的业务请求。真实数据库测试每例创建随机ct_test*前缀schema，结束仅删除自身schema；通过CAMPUS_TEST_POSTGRES_URL启用，未配置时保留原SQLite隔离测试。

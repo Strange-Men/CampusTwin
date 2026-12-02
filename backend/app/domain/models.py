@@ -128,6 +128,7 @@ class Alert(Base):
             "rule_code",
             unique=True,
             sqlite_where=text("status != 'resolved'"),
+            postgresql_where=text("status != 'resolved'"),
         ),
     )
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -170,6 +171,7 @@ class EmergencyEvent(Base):
             "building_id",
             unique=True,
             sqlite_where=text("status = 'active'"),
+            postgresql_where=text("status = 'active'"),
         ),
     )
     id: Mapped[str] = mapped_column(String(64), primary_key=True)

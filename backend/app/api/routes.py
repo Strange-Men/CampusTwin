@@ -26,7 +26,7 @@ from app.domain.contracts import (
     SimulatorView,
     TelemetryInput,
 )
-from app.infrastructure.database import SessionLocal, get_session
+from app.infrastructure.database import SessionLocal, begin_snapshot, begin_write, get_session
 from app.repositories.campus import CampusRepository
 from app.services.alerts import AlertService
 from app.services.campus import CampusService, DomainError
@@ -43,7 +43,7 @@ DB = Annotated[Session, Depends(get_session)]
 
 
 def write_session(session: DB) -> Session:
-    session.execute(text("BEGIN IMMEDIATE"))
+    begin_write(session)
     return session
 
 
@@ -77,7 +77,7 @@ def building(object_id: str, request: Request, session: DB) -> dict[str, object]
 
 @router.get("/overview", response_model=Envelope[Overview])
 def overview(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": service(session).overview(), "request_id": request.state.request_id}
 
 
@@ -108,14 +108,14 @@ def snapshot_data(session: Session) -> CampusSnapshot:
 
 def snapshot(request_id: str) -> str:
     with SessionLocal() as session:
-        session.execute(text("BEGIN"))
+        begin_snapshot(session)
         data = snapshot_data(session).model_dump(mode="json")
         return json.dumps({"data": data, "request_id": request_id}, ensure_ascii=False)
 
 
 @router.get("/snapshot", response_model=Envelope[CampusSnapshot])
 def current_snapshot(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": snapshot_data(session), "request_id": request.state.request_id}
 
 
@@ -126,7 +126,7 @@ def alerts(
     status: Literal["active", "open", "acknowledged", "resolved"] | None = None,
     object_id: str | None = None,
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": AlertService(session).list(status, object_id),
         "request_id": request.state.request_id,
@@ -135,7 +135,7 @@ def alerts(
 
 @router.get("/alerts/{alert_id}", response_model=Envelope[AlertView])
 def alert_detail(alert_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": AlertService(session).get(alert_id), "request_id": request.state.request_id}
 
 
@@ -202,7 +202,7 @@ def energy(
     end: AwareDatetime | None = None,
     building_id: str | None = None,
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": EnergyService(session).query(start, end, building_id),
         "request_id": request.state.request_id,
@@ -216,7 +216,7 @@ def devices(
     building_id: str | None = None,
     status: Literal["normal", "fault", "offline", "maintenance"] | None = None,
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": DeviceService(session).devices(building_id, status),
         "request_id": request.state.request_id,
@@ -225,7 +225,7 @@ def devices(
 
 @router.get("/devices/{object_id}", response_model=Envelope[DeviceDetail])
 def device(object_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": DeviceService(session).detail(object_id),
         "request_id": request.state.request_id,
@@ -234,5 +234,5 @@ def device(object_id: str, request: Request, session: DB) -> dict[str, object]:
 
 @router.get("/guide", response_model=Envelope[GuidePlan])
 def guide(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": GuideService(session).plan(), "request_id": request.state.request_id}

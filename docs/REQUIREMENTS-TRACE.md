@@ -29,3 +29,11 @@
 5. 无论文、专利、软著、竞赛获奖或成果转化；无真实校园部署。灾害精度、真实设备延迟、跨端帧率等未验证，不作为验收结论。
 
 M5最终复核：五份原件已重新提取读取，六模块、统一适配/状态/规则/告警闭环与模拟Web交付边界一致；原件哈希只保存在私有审计目录。结题材料中的人员分工、历史完成日期和稳定运行陈述不代替当前软件测试。全量最终证据以M5-REPORT及TEST-REPORT为准。
+
+## M6 云部署非功能需求（不替换D01—D06业务追踪）
+
+| 需求                                                        | 实现/验证位置                                                                                                               | 当前证据状态                                                              |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| SQLite/PostgreSQL双库、历史迁移不变                         | infrastructure/database.py、migration_compat.py、migrations/env.py；test_database_compat、test_cloud_config及M5全量业务测试 | 本地PG95、SQLite93+2专属跳过通过；CI PostgreSQL service已配置，远程待运行 |
+| Neon池化运行/直接迁移/TLS及禁止Render SQLite回退            | infrastructure/config.py、main.py、migrations/env.py；test_cloud_config                                                     | 16项本地测试通过，真实Neon连接待验收                                      |
+| Pages/Render公网六模块、鉴权、免费保护、冷启动/持久化及截图 | CLOUD-DEPLOYMENT、M6-REPORT；后续实现记录                                                                                   | CLOUD_PENDING，未验证                                                     |

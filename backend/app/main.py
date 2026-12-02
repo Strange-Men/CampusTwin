@@ -19,6 +19,7 @@ from app.domain.errors import DomainError
 from app.infrastructure.config import get_settings
 
 settings = get_settings()
+settings.validate_runtime()
 logging.basicConfig(
     level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s %(message)s"
 )

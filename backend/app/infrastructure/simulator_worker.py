@@ -1,12 +1,11 @@
 import asyncio
 import logging
 
-from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.domain.contracts import SimulatorActionInput
 from app.domain.errors import DomainError
-from app.infrastructure.database import SessionLocal
+from app.infrastructure.database import SessionLocal, begin_write
 from app.services.simulator import SimulatorService
 
 logger = logging.getLogger("campustwin.simulator")
@@ -15,7 +14,7 @@ logger = logging.getLogger("campustwin.simulator")
 def tick() -> None:
     with SessionLocal() as session:
         # Serialize all writers before any read; no lost updates or duplicate active alerts.
-        session.execute(text("BEGIN IMMEDIATE"))
+        begin_write(session)
         service = SimulatorService(session)
         state = service.state()
         if not state.paused:
