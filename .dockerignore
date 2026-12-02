@@ -1,0 +1,13 @@
+AAA_文档材料
+.private
+.git
+.env
+.runtime
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.db
+**/*.db-*
+test-results
+playwright-report
