@@ -623,3 +623,82 @@ footer {
   line-height: 1.8;
   margin: 12px 0;
 }
+
+.business-loading {
+  min-height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #91a8bf;
+}
+.metric-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 10px 0 24px;
+}
+.metric-cards > div {
+  background: #112234;
+  border: 1px solid #294156;
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.metric-cards span {
+  font-size: 12px;
+  color: #91a8bf;
+}
+.metric-cards strong {
+  font-size: 25px;
+  font-weight: 500;
+  color: #e8f5ff;
+  font-variant-numeric: tabular-nums;
+}
+.metric-cards small {
+  font-size: 11px;
+  color: #829eb5;
+  font-weight: 400;
+}
+.business-chart {
+  height: 280px;
+  width: 100%;
+}
+.energy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  margin: 20px 0;
+}
+.business-panel h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #c6e1f2;
+  margin: 20px 0 14px;
+}
+.recommendations {
+  color: #9db4c7;
+  line-height: 2;
+  padding-left: 20px;
+}
+.selected-row td {
+  background: #173244 !important;
+}
+.object-id {
+  display: block;
+  font-size: 10px;
+  color: #7696ac;
+  padding-left: 15px;
+}
+.device-metric {
+  grid-template-columns: 1fr;
+  margin-top: 20px;
+}
+@media (max-width: 1250px) {
+  .energy-grid {
+    grid-template-columns: 1fr;
+  }
+}

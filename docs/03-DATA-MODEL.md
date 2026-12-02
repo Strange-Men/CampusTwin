@@ -1,6 +1,6 @@
 # 数据模型与数据字典
 
-Schema 唯一来源为 `backend/app/domain/models.py` 与显式迁移 `0001`、`0002`；本文件列出同一结构。默认库 `backend/campustwin.db`。SQLite 外键强制开启，删除默认 RESTRICT；重置在单事务按依赖逆序执行。
+Schema 唯一来源为 `backend/app/domain/models.py` 与显式迁移 `0001`、`0002`、`0003`；本文件列出同一结构。默认库 `backend/campustwin.db`。SQLite 外键强制开启，删除默认 RESTRICT；重置在单事务按依赖逆序执行。
 
 ```mermaid
 erDiagram
@@ -61,13 +61,13 @@ erDiagram
 | NavigationNode | campus_id、building_id 索引                                                                                                            |
 | NavigationEdge | 唯一(from_node_id,to_node_id)，distance >0，from ≠ to；两端 FK 分别索引                                                                |
 
-适配层额外保证：仅 simulator；occupancy/person 只属于建筑，temperature/degC、power/kW 只属于设备；有限数、时间含时区、人数为整数。相同采样键相同内容幂等，内容冲突 409。good 且不早于对象当前时间的 occupancy 才更新建筑；其他样本存档不映射。M0 不执行风险状态变更。
+适配层保证仅simulator；建筑接收occupancy/person、electricity/kWh、water/m3，设备metric必须与temperature或power的kind一致。小时能耗timestamp为UTC整点区间结束，有限非负、时区明确。相同采样键相同内容幂等，不同内容409。只有各指标最新good采样参与当前状态/规则，旧数据和坏质量仅存档；建筑updated_at为各业务有效更新的最大时间，不作为所有指标共用的时序门槛。
 
-M1 告警转换拟定 open → acknowledged → resolved；未解除风险不可解决，相同规则/对象只允许一个活动告警。此业务约束须在 M1 增加事务、并发去重和测试，M0 只有 schema，没有告警写 API。离线超时、故障映射与导航图的校园一致性也在各所属里程碑实施。
+告警open→acknowledged→resolved，风险未解除不可关闭；同对象/规则只有一个活动告警。M1人流、M2水电/设备共用事务与告警框架，建筑聚合各未解除风险。离线超时及真实硬件未实现；应急导航在M3交付。
 
 ## 初始化
 
-`alembic upgrade head` 创建 12 张领域表及 alembic_version。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、18 遥测、288 小时能耗记录（6×24×2）、7 节点、6 有向边；告警、操作、事件和推演为空。
+`alembic upgrade head` 当前创建14张领域表及alembic_version（M0最初12表）。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、306 遥测、288 小时能耗记录（6×24×2）、7 节点、6 有向边；告警、操作、事件和推演为空。
 
 M0 导航星形图仅为数据结构验证；M3 加入绕行节点及风险阻断图后才能宣称火灾疏散已完成。重复 Seed 不修改数据；`python scripts/manage.py reset` 同事务恢复。迁移升降级、FK、单位和状态约束有实际测试。
 
@@ -78,3 +78,11 @@ M0 导航星形图仅为数据结构验证；M3 加入绕行节点及风险阻�
 - demo_operations：id str64 PK（请求操作ID）、operation str40、payload JSON、result JSON、created_at UTC。相同 ID/参数返回保存结果，参数不同409；reset同事务恢复全库后记下本次重置操作。
 - 所有写 API 与模拟 worker 先取得 SQLite BEGIN IMMEDIATE，再读取/变更，5秒忙等待；事务结束前同时保存样本/状态/告警。读 snapshot 显式读事务，SSE 与 REST 使用相同结构。
 - 0001 保持不变。0002 对已经 Seed 的 M0 库补入时钟，不要求破坏性重置；迁移往返保留原有告警和操作记录，重置显式清除模拟业务。
+
+## M2 增量结构（0003）
+
+energy_readings新增baseline_value float?（≥0，历史未知基线可为空）、quality str16（good/suspect/bad）、telemetry_id int非空FK telemetry并唯一。每个小时区间与统一采样一一对应，source/对象/指标/单位/时间/质量均可追溯。迁移保留现有actual value，将原M0/M1小时记录补入telemetry并关联，原小时基线按建筑/种类均值回填；从空库Seed则写确定性逐小时预期值为基线，不产生初始异常。
+
+当前Seed为6建筑/12设备/306统一采样（18状态+288水电）/288能耗；表数仍14。模拟step每分钟写18对象，整点再写12水电区间。设备当前值从最新good遥测查询，status持久化；无效或历史样本不覆盖。能耗小时实际量与瞬时功率严格分离。当前good样本缺少基线拒绝并回滚，归档历史可保留未知基线null。
+
+Overview新增energy_start/end（24小时整点窗口）与sample_revision（最大遥测ID）；无有效能耗返回null，真实0保留。sample_revision让仅归档的坏质量采样也刷新历史列表，避免把模拟时间变化作为唯一刷新依据。

@@ -22,10 +22,13 @@ export interface Overview {
   device_count: number;
   occupancy: number;
   open_alerts: number;
-  electricity_kwh: number;
-  water_m3: number;
+  electricity_kwh: number | null;
+  water_m3: number | null;
   source: "simulator";
   simulated_at: string;
+  energy_start: string;
+  energy_end: string;
+  sample_revision: number;
 }
 
 export interface AlertAction {
@@ -72,6 +75,7 @@ export interface Snapshot {
   overview: Overview;
   alerts: CampusAlert[];
   simulator: Simulator;
+  devices: DeviceInfo[];
 }
 export interface Envelope<T> {
   data: T;
@@ -117,4 +121,85 @@ export async function post<T>(path: string, data: unknown): Promise<T> {
 
 export function loadSnapshot(signal?: AbortSignal): Promise<Snapshot> {
   return get<Snapshot>("/snapshot", signal);
+}
+
+export interface TelemetrySample {
+  id: number;
+  object_id: string;
+  source: string;
+  metric: string;
+  value: number;
+  unit: string;
+  timestamp: string;
+  quality: "good" | "suspect" | "bad";
+}
+export interface DeviceInfo {
+  id: string;
+  building_id: string;
+  building_name: string;
+  name: string;
+  kind: string;
+  status: "normal" | "fault" | "offline" | "maintenance";
+  metric: string;
+  value: number | null;
+  unit: string;
+  timestamp: string | null;
+  quality: "good" | null;
+  source: string;
+  suggestion: string;
+  rule_version: string;
+  threshold: number;
+}
+export interface DeviceDetail {
+  device: DeviceInfo;
+  samples: TelemetrySample[];
+}
+export interface EnergyPoint {
+  timestamp: string;
+  electricity_kwh: number | null;
+  water_m3: number | null;
+  electricity_baseline_kwh: number | null;
+  water_baseline_m3: number | null;
+  electricity_samples: number;
+  water_samples: number;
+  expected_buildings: number;
+}
+export interface EnergyComparison {
+  building_id: string;
+  building_name: string;
+  electricity_kwh: number | null;
+  water_m3: number | null;
+  electricity_samples: number;
+  water_samples: number;
+  expected_intervals: number;
+}
+export interface EnergyAnomaly {
+  id: number;
+  building_id: string;
+  building_name: string;
+  kind: "electricity" | "water";
+  value: number;
+  baseline_value: number;
+  ratio: number | null;
+  unit: string;
+  timestamp: string;
+  telemetry_id: number;
+  suggestion: string;
+}
+export interface EnergyData {
+  source: "simulator";
+  interval: "hour";
+  start: string;
+  end: string;
+  building_id: string | null;
+  electricity_kwh: number | null;
+  water_m3: number | null;
+  electricity_samples: number;
+  water_samples: number;
+  expected_samples: number;
+  points: EnergyPoint[];
+  comparison: EnergyComparison[];
+  anomalies: EnergyAnomaly[];
+  suggestions: string[];
+  baseline_method: string;
 }

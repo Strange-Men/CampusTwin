@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
@@ -46,29 +46,42 @@ class Overview(BaseModel):
     device_count: int
     occupancy: int
     open_alerts: int
-    electricity_kwh: float
-    water_m3: float
+    electricity_kwh: float | None
+    water_m3: float | None
     source: Literal["simulator"] = "simulator"
     simulated_at: datetime
+    energy_start: datetime
+    energy_end: datetime
+    sample_revision: int
 
 
 class TelemetryInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     source: Literal["simulator"]
     object_id: str = Field(min_length=1, max_length=64)
-    metric: Literal["occupancy", "temperature", "power"]
+    metric: Literal["occupancy", "temperature", "power", "electricity", "water"]
     value: float = Field(ge=0, allow_inf_nan=False)
-    unit: Literal["person", "degC", "kW"]
+    unit: Literal["person", "degC", "kW", "kWh", "m3"]
     timestamp: AwareDatetime
     quality: Literal["good", "suspect", "bad"]
 
     @model_validator(mode="after")
     def metric_units(self) -> "TelemetryInput":
-        units = {"occupancy": "person", "temperature": "degC", "power": "kW"}
+        units = {
+            "occupancy": "person",
+            "temperature": "degC",
+            "power": "kW",
+            "electricity": "kWh",
+            "water": "m3",
+        }
         if self.unit != units[self.metric]:
             raise ValueError("metric and unit do not match")
         if self.metric == "occupancy" and not self.value.is_integer():
             raise ValueError("occupancy must be an integer")
+        if self.metric in ("electricity", "water"):
+            utc = self.timestamp.astimezone(UTC)
+            if utc.minute or utc.second or utc.microsecond:
+                raise ValueError("hourly energy timestamp must be a UTC hour boundary")
         return self
 
 
@@ -137,8 +150,97 @@ class DemoResult(BaseModel):
     alert_ids: list[str]
 
 
+class TelemetryView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    object_id: str
+    source: str
+    metric: str
+    value: float
+    unit: str
+    timestamp: datetime
+    quality: Literal["good", "suspect", "bad"]
+
+
+class DeviceView(BaseModel):
+    id: str
+    building_id: str
+    building_name: str
+    name: str
+    kind: str
+    status: Literal["normal", "fault", "offline", "maintenance"]
+    metric: str
+    value: float | None
+    unit: str
+    timestamp: datetime | None
+    quality: Literal["good"] | None
+    source: str
+    suggestion: str
+    rule_version: str = "v1"
+    threshold: float
+
+
+class DeviceDetail(BaseModel):
+    device: DeviceView
+    samples: list[TelemetryView]
+
+
+class EnergyPoint(BaseModel):
+    timestamp: datetime
+    electricity_kwh: float | None
+    water_m3: float | None
+    electricity_baseline_kwh: float | None
+    water_baseline_m3: float | None
+    electricity_samples: int
+    water_samples: int
+    expected_buildings: int
+
+
+class EnergyComparison(BaseModel):
+    building_id: str
+    building_name: str
+    electricity_kwh: float | None
+    water_m3: float | None
+    electricity_samples: int
+    water_samples: int
+    expected_intervals: int
+
+
+class EnergyAnomaly(BaseModel):
+    id: int
+    building_id: str
+    building_name: str
+    kind: Literal["electricity", "water"]
+    value: float
+    baseline_value: float
+    ratio: float | None
+    unit: str
+    timestamp: datetime
+    telemetry_id: int
+    suggestion: str
+
+
+class EnergyView(BaseModel):
+    source: Literal["simulator"] = "simulator"
+    interval: Literal["hour"] = "hour"
+    start: datetime
+    end: datetime
+    building_id: str | None
+    electricity_kwh: float | None
+    water_m3: float | None
+    electricity_samples: int
+    water_samples: int
+    expected_samples: int
+    points: list[EnergyPoint]
+    comparison: list[EnergyComparison]
+    anomalies: list[EnergyAnomaly]
+    suggestions: list[str]
+    baseline_method: str
+
+
 class CampusSnapshot(BaseModel):
     buildings: list[BuildingView]
     overview: Overview
     alerts: list[AlertView]
     simulator: SimulatorView
+    devices: list[DeviceView]
