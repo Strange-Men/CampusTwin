@@ -1009,6 +1009,313 @@
           }
         }
       }
+    },
+    "/api/v1/energy": {
+      "get": {
+        "summary": "Energy",
+        "operationId": "energy_api_v1_energy_get",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          },
+          {
+            "name": "building_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Building Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_EnergyView_"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/devices": {
+      "get": {
+        "summary": "Devices",
+        "operationId": "devices_api_v1_devices_get",
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "normal",
+                    "fault",
+                    "offline",
+                    "maintenance"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_list_DeviceView__"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{object_id}": {
+      "get": {
+        "summary": "Device",
+        "operationId": "device_api_v1_devices__object_id__get",
+        "parameters": [
+          {
+            "name": "object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Object Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_DeviceDetail_"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1307,6 +1614,13 @@
           },
           "simulator": {
             "$ref": "#/components/schemas/SimulatorView"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceView"
+            },
+            "type": "array",
+            "title": "Devices"
           }
         },
         "type": "object",
@@ -1314,7 +1628,8 @@
           "buildings",
           "overview",
           "alerts",
-          "simulator"
+          "simulator",
+          "devices"
         ],
         "title": "CampusSnapshot"
       },
@@ -1355,6 +1670,467 @@
           "alert_ids"
         ],
         "title": "DemoResult"
+      },
+      "DeviceDetail": {
+        "properties": {
+          "device": {
+            "$ref": "#/components/schemas/DeviceView"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/TelemetryView"
+            },
+            "type": "array",
+            "title": "Samples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device",
+          "samples"
+        ],
+        "title": "DeviceDetail"
+      },
+      "DeviceView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "building_name": {
+            "type": "string",
+            "title": "Building Name"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "fault",
+              "offline",
+              "maintenance"
+            ],
+            "title": "Status"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "good"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "suggestion": {
+            "type": "string",
+            "title": "Suggestion"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version",
+            "default": "v1"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "building_id",
+          "building_name",
+          "name",
+          "kind",
+          "status",
+          "metric",
+          "value",
+          "unit",
+          "timestamp",
+          "quality",
+          "source",
+          "suggestion",
+          "threshold"
+        ],
+        "title": "DeviceView"
+      },
+      "EnergyAnomaly": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "building_name": {
+            "type": "string",
+            "title": "Building Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "electricity",
+              "water"
+            ],
+            "title": "Kind"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "baseline_value": {
+            "type": "number",
+            "title": "Baseline Value"
+          },
+          "ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ratio"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "telemetry_id": {
+            "type": "integer",
+            "title": "Telemetry Id"
+          },
+          "suggestion": {
+            "type": "string",
+            "title": "Suggestion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "building_id",
+          "building_name",
+          "kind",
+          "value",
+          "baseline_value",
+          "ratio",
+          "unit",
+          "timestamp",
+          "telemetry_id",
+          "suggestion"
+        ],
+        "title": "EnergyAnomaly"
+      },
+      "EnergyComparison": {
+        "properties": {
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "building_name": {
+            "type": "string",
+            "title": "Building Name"
+          },
+          "electricity_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Kwh"
+          },
+          "water_m3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Water M3"
+          },
+          "electricity_samples": {
+            "type": "integer",
+            "title": "Electricity Samples"
+          },
+          "water_samples": {
+            "type": "integer",
+            "title": "Water Samples"
+          },
+          "expected_intervals": {
+            "type": "integer",
+            "title": "Expected Intervals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "building_id",
+          "building_name",
+          "electricity_kwh",
+          "water_m3",
+          "electricity_samples",
+          "water_samples",
+          "expected_intervals"
+        ],
+        "title": "EnergyComparison"
+      },
+      "EnergyPoint": {
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "electricity_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Kwh"
+          },
+          "water_m3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Water M3"
+          },
+          "electricity_baseline_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Baseline Kwh"
+          },
+          "water_baseline_m3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Water Baseline M3"
+          },
+          "electricity_samples": {
+            "type": "integer",
+            "title": "Electricity Samples"
+          },
+          "water_samples": {
+            "type": "integer",
+            "title": "Water Samples"
+          },
+          "expected_buildings": {
+            "type": "integer",
+            "title": "Expected Buildings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "timestamp",
+          "electricity_kwh",
+          "water_m3",
+          "electricity_baseline_kwh",
+          "water_baseline_m3",
+          "electricity_samples",
+          "water_samples",
+          "expected_buildings"
+        ],
+        "title": "EnergyPoint"
+      },
+      "EnergyView": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "simulator",
+            "title": "Source",
+            "default": "simulator"
+          },
+          "interval": {
+            "type": "string",
+            "const": "hour",
+            "title": "Interval",
+            "default": "hour"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "building_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Building Id"
+          },
+          "electricity_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Electricity Kwh"
+          },
+          "water_m3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Water M3"
+          },
+          "electricity_samples": {
+            "type": "integer",
+            "title": "Electricity Samples"
+          },
+          "water_samples": {
+            "type": "integer",
+            "title": "Water Samples"
+          },
+          "expected_samples": {
+            "type": "integer",
+            "title": "Expected Samples"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/EnergyPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "comparison": {
+            "items": {
+              "$ref": "#/components/schemas/EnergyComparison"
+            },
+            "type": "array",
+            "title": "Comparison"
+          },
+          "anomalies": {
+            "items": {
+              "$ref": "#/components/schemas/EnergyAnomaly"
+            },
+            "type": "array",
+            "title": "Anomalies"
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suggestions"
+          },
+          "baseline_method": {
+            "type": "string",
+            "title": "Baseline Method"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "building_id",
+          "electricity_kwh",
+          "water_m3",
+          "electricity_samples",
+          "water_samples",
+          "expected_samples",
+          "points",
+          "comparison",
+          "anomalies",
+          "suggestions",
+          "baseline_method"
+        ],
+        "title": "EnergyView"
       },
       "Envelope_AlertView_": {
         "properties": {
@@ -1423,6 +2199,40 @@
           "request_id"
         ],
         "title": "Envelope[DemoResult]"
+      },
+      "Envelope_DeviceDetail_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DeviceDetail"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[DeviceDetail]"
+      },
+      "Envelope_EnergyView_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/EnergyView"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[EnergyView]"
       },
       "Envelope_Overview_": {
         "properties": {
@@ -1549,6 +2359,27 @@
         ],
         "title": "Envelope[list[BuildingView]]"
       },
+      "Envelope_list_DeviceView__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceView"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[list[DeviceView]]"
+      },
       "ErrorDetail": {
         "properties": {
           "code": {
@@ -1607,11 +2438,25 @@
             "title": "Open Alerts"
           },
           "electricity_kwh": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Electricity Kwh"
           },
           "water_m3": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Water M3"
           },
           "source": {
@@ -1624,6 +2469,20 @@
             "type": "string",
             "format": "date-time",
             "title": "Simulated At"
+          },
+          "energy_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Energy Start"
+          },
+          "energy_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Energy End"
+          },
+          "sample_revision": {
+            "type": "integer",
+            "title": "Sample Revision"
           }
         },
         "type": "object",
@@ -1635,7 +2494,10 @@
           "open_alerts",
           "electricity_kwh",
           "water_m3",
-          "simulated_at"
+          "simulated_at",
+          "energy_start",
+          "energy_end",
+          "sample_revision"
         ],
         "title": "Overview"
       },
@@ -1746,7 +2608,9 @@
             "enum": [
               "occupancy",
               "temperature",
-              "power"
+              "power",
+              "electricity",
+              "water"
             ],
             "title": "Metric"
           },
@@ -1760,7 +2624,9 @@
             "enum": [
               "person",
               "degC",
-              "kW"
+              "kW",
+              "kWh",
+              "m3"
             ],
             "title": "Unit"
           },
@@ -1791,6 +2657,60 @@
           "quality"
         ],
         "title": "TelemetryInput"
+      },
+      "TelemetryView": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "object_id": {
+            "type": "string",
+            "title": "Object Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "good",
+              "suspect",
+              "bad"
+            ],
+            "title": "Quality"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "object_id",
+          "source",
+          "metric",
+          "value",
+          "unit",
+          "timestamp",
+          "quality"
+        ],
+        "title": "TelemetryView"
       }
     }
   }
