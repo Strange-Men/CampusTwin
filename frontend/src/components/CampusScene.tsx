@@ -140,14 +140,14 @@ export function CampusScene({
   buildings: Building[];
   selectedId: string | null;
   focusVersion: number;
-  onSelect: (id: string) => void;
+  onSelect: (id: string | null) => void;
 }) {
   return (
     <SceneBoundary>
       <Canvas
         camera={{ position: [100, 100, 125], fov: 42 }}
         dpr={[1, 1.75]}
-        onPointerMissed={() => onSelect("")}
+        onPointerMissed={() => onSelect(null)}
         aria-label="可交互三维校园"
         data-testid="campus-canvas"
       >
