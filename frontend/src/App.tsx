@@ -5,6 +5,7 @@ import { CampusScene } from "./components/CampusScene";
 import { SimulatorBar } from "./components/SimulatorBar";
 import { SafetyCenter } from "./components/SafetyCenter";
 import { EnergyCenter } from "./components/EnergyCenter";
+import { EmergencyCenter } from "./components/EmergencyCenter";
 import { DeviceCenter } from "./components/DeviceCenter";
 import { OccupancyChart } from "./components/OccupancyChart";
 import { routes, statusColors, statusLabels } from "./design";
@@ -12,7 +13,7 @@ import { useCampus } from "./state/campus";
 import "./styles.css";
 
 export default function App() {
-  const { snapshot, selectedId, focusVersion, update, select, focus } =
+  const { snapshot, selectedId, focusVersion, runId, update, select, focus } =
     useCampus();
   const [path, setPath] = useState(
     location.pathname === "/" ? "/overview" : location.pathname,
@@ -101,7 +102,7 @@ export default function App() {
           <div className="header-right">
             <Tag color="gold">模拟数据</Tag>
             <span>{connection}</span>
-            <b>M2</b>
+            <b>M3</b>
           </div>
         </header>
         <nav className="navigation" aria-label="功能模块">
@@ -150,7 +151,13 @@ export default function App() {
               description={error}
             />
           )}
-          {!["/overview", "/safety", "/energy", "/devices"].includes(path) && (
+          {![
+            "/overview",
+            "/safety",
+            "/energy",
+            "/devices",
+            "/emergency",
+          ].includes(path) && (
             <Alert
               className="stage-notice"
               type="info"
@@ -252,6 +259,14 @@ export default function App() {
                     <small>程序化模型 / 米制坐标</small>
                   </div>
                   <CampusScene
+                    navigation={snapshot.navigation}
+                    run={
+                      path === "/emergency"
+                        ? snapshot.simulation_runs.find(
+                            (r) => r.id === runId,
+                          ) || snapshot.simulation_runs[0]
+                        : undefined
+                    }
                     buildings={snapshot.buildings}
                     selectedId={selectedId}
                     focusVersion={focusVersion}
@@ -338,13 +353,16 @@ export default function App() {
                     </div>
                   )}
                   <div className="m0-note">
-                    <strong>统一运行数据 · M2</strong>
+                    <strong>统一运行数据 · M3</strong>
                     <p>
-                      人流、能耗及设备规则共享告警和建筑状态。应急与完整导览按后续阶段交付。
+                      人流、能耗、设备及模拟火灾共享告警和建筑状态。完整导览在M4交付。
                     </p>
                   </div>
                 </aside>
               </div>
+              {path === "/emergency" && (
+                <EmergencyCenter onOpenSafety={() => nav("/safety")} />
+              )}
               {path === "/safety" && <SafetyCenter />}
               {path === "/energy" && <EnergyCenter />}
               {path === "/devices" && (

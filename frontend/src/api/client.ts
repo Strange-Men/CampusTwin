@@ -51,6 +51,7 @@ export interface CampusAlert {
   message: string;
   suggestion: string;
   trigger_sample_id: number | null;
+  trigger_event_id: string | null;
   created_at: string;
   last_seen_at: string;
   resolved_at: string | null;
@@ -76,6 +77,9 @@ export interface Snapshot {
   alerts: CampusAlert[];
   simulator: Simulator;
   devices: DeviceInfo[];
+  navigation: NavigationGraph;
+  emergencies: EmergencyEvent[];
+  simulation_runs: SimulationRun[];
 }
 export interface Envelope<T> {
   data: T;
@@ -202,4 +206,86 @@ export interface EnergyData {
   anomalies: EnergyAnomaly[];
   suggestions: string[];
   baseline_method: string;
+}
+
+export interface NavigationNode {
+  id: string;
+  campus_id: string;
+  building_id: string | null;
+  name: string;
+  x: number;
+  z: number;
+  is_exit: boolean;
+}
+export interface NavigationEdge {
+  id: string;
+  from_node_id: string;
+  to_node_id: string;
+  distance: number;
+  accessible: boolean;
+}
+export interface NavigationGraph {
+  nodes: NavigationNode[];
+  edges: NavigationEdge[];
+  version: string;
+  unit: "m";
+  source: "simulator";
+}
+export interface RiskCircle {
+  event_id: string;
+  building_id: string;
+  x: number;
+  z: number;
+  radius: number;
+}
+export interface RoutePoint {
+  node_id: string;
+  x: number;
+  z: number;
+}
+export interface RouteResult {
+  start_node_id: string;
+  exit_node_id: string;
+  requested_blocked_edge_ids: string[];
+  outcome: "reachable" | "unreachable";
+  reason: string;
+  message: string;
+  distance_m: number | null;
+  node_ids: string[];
+  points: RoutePoint[];
+  blocked_node_ids: string[];
+  blocked_edge_ids: string[];
+  visited_nodes: number;
+  hazards: RiskCircle[];
+  recommendations: string[];
+  assumptions: string[];
+  algorithm: string;
+  graph_version: string;
+}
+export interface EmergencyEvent {
+  id: string;
+  building_id: string;
+  building_name: string;
+  x: number;
+  z: number;
+  kind: "fire";
+  status: "active" | "closed";
+  risk_radius: number;
+  created_at: string;
+  closed_at: string | null;
+  alert_id: string | null;
+  source: "simulator";
+}
+export interface SimulationRun {
+  id: string;
+  event_id: string;
+  seed: number;
+  status: "completed" | "failed";
+  created_at: string;
+  result: RouteResult;
+}
+export interface EmergencyBundle {
+  event: EmergencyEvent;
+  run: SimulationRun;
+  alert_ids: string[];
 }

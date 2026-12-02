@@ -1,7 +1,8 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Component, useEffect, useRef, type ReactNode } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { Building } from "../api/client";
+import { EmergencyLayer } from "./EmergencyLayer";
+import type { NavigationGraph, SimulationRun, Building } from "../api/client";
 import { statusColors } from "../design";
 
 function Controls({
@@ -137,16 +138,72 @@ export function CampusScene({
   selectedId,
   focusVersion,
   onSelect,
+  run,
+  navigation,
 }: {
   buildings: Building[];
   selectedId: string | null;
   focusVersion: number;
   onSelect: (id: string | null) => void;
+  run?: SimulationRun;
+  navigation?: NavigationGraph;
 }) {
+  const [playback, setPlayback] = useState({
+    runId: "",
+    playing: false,
+    replay: 0,
+    progress: 0,
+  });
+  const progress = playback.runId === run?.id ? playback.progress : 0;
+  const playing = playback.runId === run?.id && playback.playing;
   return (
     <SceneBoundary>
+      {run && (
+        <div
+          className="route-playback"
+          data-testid="scene-route"
+          data-node-ids={run.result.node_ids.join(",")}
+          data-outcome={run.result.outcome}
+        >
+          <strong>
+            {run.result.outcome === "reachable"
+              ? "已保存路径"
+              : "本次不可达 · 无路径"}
+          </strong>
+          <span>风险快照 · {run.result.hazards.length} 个区域</span>
+          <button
+            disabled={run.result.points.length < 2}
+            onClick={() =>
+              setPlayback((p) => ({
+                runId: run.id,
+                playing: !playing,
+                replay: progress === 1 ? p.replay + 1 : p.replay,
+                progress: progress === 1 ? 0 : progress,
+              }))
+            }
+          >
+            {playing ? "暂停路线播放" : "播放路线"}
+          </button>
+          <button
+            disabled={run.result.points.length < 2}
+            onClick={() =>
+              setPlayback((p) => ({
+                runId: run.id,
+                playing: true,
+                replay: p.replay + 1,
+                progress: 0,
+              }))
+            }
+          >
+            重播路线
+          </button>
+          <span data-testid="route-play-progress">
+            {Math.round(progress * 100)}% · 路线播放进度
+          </span>
+        </div>
+      )}
       <Canvas
-        camera={{ position: [100, 100, 125], fov: 42 }}
+        camera={{ position: [130, 145, 165], fov: 42 }}
         dpr={[1, 1.75]}
         onPointerMissed={() => onSelect(null)}
         aria-label="可交互三维校园"
@@ -184,6 +241,23 @@ export function CampusScene({
             onSelect={() => onSelect(b.id)}
           />
         ))}
+        {run && navigation && (
+          <EmergencyLayer
+            run={run}
+            graph={navigation}
+            playing={playing}
+            replay={playback.replay}
+            onProgress={(p) =>
+              setPlayback((old) => ({
+                ...old,
+                runId: run.id,
+                progress: p,
+                playing:
+                  p === 1 ? false : old.runId === run.id ? old.playing : false,
+              }))
+            }
+          />
+        )}
         <Controls
           selected={buildings.find((b) => b.id === selectedId)}
           focusVersion={focusVersion}

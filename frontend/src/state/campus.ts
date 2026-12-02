@@ -5,6 +5,8 @@ interface CampusState {
   snapshot: Snapshot | null;
   selectedId: string | null;
   focusVersion: number;
+  runId: string | null;
+  selectRun: (id: string | null) => void;
   update: (snapshot: Snapshot) => void;
   select: (id: string | null) => void;
   focus: () => void;
@@ -14,6 +16,8 @@ export const useCampus = create<CampusState>((set) => ({
   snapshot: null,
   selectedId: null,
   focusVersion: 0,
+  runId: null,
+  selectRun: (id) => set({ runId: id }),
   update: (snapshot) =>
     set((state) => ({
       snapshot,
