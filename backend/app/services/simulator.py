@@ -154,14 +154,20 @@ class SimulatorService:
                 state.clock = state.clock.replace(minute=0, second=0, microsecond=0) + timedelta(
                     hours=1
                 )
-            baseline = EnergyService(self.session).reference(
-                "bld-library", "electricity", state.clock
+            buildings = sorted(
+                self.repository.buildings(), key=lambda b: (b.id != "bld-library", b.id)
             )
-            sample_ids.append(
-                self.sample(
-                    "bld-library", baseline * (2 if command.mode == "trigger" else 1), "electricity"
-                )
-            )
+            for building in buildings:
+                for kind in ("electricity", "water"):
+                    baseline = EnergyService(self.session).reference(building.id, kind, state.clock)
+                    multiplier = (
+                        2
+                        if command.mode == "trigger"
+                        and building.id == "bld-library"
+                        and kind == "electricity"
+                        else 1
+                    )
+                    sample_ids.append(self.sample(building.id, baseline * multiplier, kind))
         else:
             for kind, fault, normal in (("temperature", 85, 26), ("power", 110, 45)):
                 sample_ids.append(

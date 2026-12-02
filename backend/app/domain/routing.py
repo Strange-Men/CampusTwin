@@ -25,13 +25,19 @@ def segment_hits_circle(ax: float, az: float, bx: float, bz: float, circle: Risk
 
 
 def plan_route(
-    graph: NavigationGraph, start: str, goal: str, hazards: list[RiskCircle], blocked: list[str]
+    graph: NavigationGraph,
+    start: str,
+    goal: str,
+    hazards: list[RiskCircle],
+    blocked: list[str],
+    *,
+    require_exit: bool = True,
 ) -> RouteResult:
     nodes = {n.id: n for n in graph.nodes}
     edges = {e.id: e for e in graph.edges}
     if start not in nodes or goal not in nodes:
         raise DomainError("NAV_NODE_NOT_FOUND", "导航起点或目标不存在", 404)
-    if not nodes[goal].is_exit:
+    if require_exit and not nodes[goal].is_exit:
         raise DomainError("INVALID_EXIT", "目标必须是导航图集合点", 422)
     if any(edge_id not in edges for edge_id in blocked):
         raise DomainError("NAV_EDGE_NOT_FOUND", "临时阻断边不属于当前导航图", 422)

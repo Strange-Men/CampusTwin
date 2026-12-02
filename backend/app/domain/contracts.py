@@ -370,3 +370,28 @@ class CampusSnapshot(BaseModel):
     navigation: NavigationGraph
     emergencies: list[EmergencyView]
     simulation_runs: list[SimulationView]
+
+
+class GuideStop(BaseModel):
+    order: int
+    building: BuildingView
+    node_id: str
+
+
+class GuideLeg(BaseModel):
+    from_node_id: str
+    target_node_id: str
+    outcome: Literal["reachable", "unreachable"]
+    reason: str
+    distance_m: float | None
+    points: list[RoutePoint]
+
+
+class GuidePlan(BaseModel):
+    source: Literal["simulator"] = "simulator"
+    simulated_at: datetime
+    stops: list[GuideStop]
+    legs: list[GuideLeg]
+    distance_m: float | None
+    blocked_legs: int
+    assumptions: list[str]
