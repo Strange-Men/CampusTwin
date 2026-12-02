@@ -20,7 +20,12 @@ export function OccupancyChart({ buildings }: { buildings: Building[] }) {
       },
       xAxis: {
         type: "value",
-        max: 100,
+        max: Math.max(
+          100,
+          ...buildings.map(
+            (b) => Math.ceil((b.occupancy / b.capacity) * 4) * 25,
+          ),
+        ),
         splitLine: { lineStyle: { color: "#203041" } },
         axisLabel: { color: "#8294ab", fontSize: 10 },
       },
@@ -56,7 +61,18 @@ export function OccupancyChart({ buildings }: { buildings: Building[] }) {
       ref={element}
       className="occupancy-chart"
       role="img"
-      aria-label="各建筑模拟人流容量占比"
+      aria-label={
+        "各建筑模拟人流容量占比：" +
+        buildings
+          .map(
+            (b) =>
+              b.name +
+              " " +
+              ((b.occupancy / b.capacity) * 100).toFixed(1) +
+              "%",
+          )
+          .join("；")
+      }
     />
   );
 }

@@ -1,21 +1,43 @@
 import asyncio
 import json
 from collections.abc import AsyncIterator
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from starlette.responses import StreamingResponse
 
-from app.domain.contracts import BuildingView, Envelope, Overview, TelemetryInput
+from app.domain.contracts import (
+    AlertActionInput,
+    AlertView,
+    BuildingView,
+    CampusSnapshot,
+    DemoResult,
+    Envelope,
+    Overview,
+    ScenarioInput,
+    SimulatorActionInput,
+    SimulatorView,
+    TelemetryInput,
+)
 from app.infrastructure.database import SessionLocal, get_session
 from app.repositories.campus import CampusRepository
+from app.services.alerts import AlertService
 from app.services.campus import CampusService, DomainError
+from app.services.simulator import SimulatorService
 from app.services.telemetry import ingest
 
 router = APIRouter(prefix="/api/v1")
 DB = Annotated[Session, Depends(get_session)]
+
+
+def write_session(session: DB) -> Session:
+    session.execute(text("BEGIN IMMEDIATE"))
+    return session
+
+
+WriteDB = Annotated[Session, Depends(write_session)]
 
 
 def service(session: Session) -> CampusService:
@@ -49,7 +71,7 @@ def overview(request: Request, session: DB) -> dict[str, object]:
 
 
 @router.post("/telemetry", response_model=Envelope[dict[str, int | bool]])
-def telemetry(sample: TelemetryInput, request: Request, session: DB) -> dict[str, object]:
+def telemetry(sample: TelemetryInput, request: Request, session: WriteDB) -> dict[str, object]:
     try:
         sample_id, created = ingest(session, sample)
         session.commit()
@@ -59,14 +81,77 @@ def telemetry(sample: TelemetryInput, request: Request, session: DB) -> dict[str
     return {"data": {"id": sample_id, "created": created}, "request_id": request.state.request_id}
 
 
+def snapshot_data(session: Session) -> CampusSnapshot:
+    svc = service(session)
+    return CampusSnapshot(
+        buildings=svc.buildings(),
+        overview=svc.overview(),
+        alerts=AlertService(session).list(),
+        simulator=SimulatorService(session).view(),
+    )
+
+
 def snapshot(request_id: str) -> str:
     with SessionLocal() as session:
-        svc = service(session)
-        data = {
-            "buildings": [b.model_dump(mode="json") for b in svc.buildings()],
-            "overview": svc.overview().model_dump(mode="json"),
-        }
+        session.execute(text("BEGIN"))
+        data = snapshot_data(session).model_dump(mode="json")
         return json.dumps({"data": data, "request_id": request_id}, ensure_ascii=False)
+
+
+@router.get("/snapshot", response_model=Envelope[CampusSnapshot])
+def current_snapshot(request: Request, session: DB) -> dict[str, object]:
+    session.execute(text("BEGIN"))
+    return {"data": snapshot_data(session), "request_id": request.state.request_id}
+
+
+@router.get("/alerts", response_model=Envelope[list[AlertView]])
+def alerts(
+    request: Request,
+    session: DB,
+    status: Literal["active", "open", "acknowledged", "resolved"] | None = None,
+    object_id: str | None = None,
+) -> dict[str, object]:
+    return {
+        "data": AlertService(session).list(status, object_id),
+        "request_id": request.state.request_id,
+    }
+
+
+@router.get("/alerts/{alert_id}", response_model=Envelope[AlertView])
+def alert_detail(alert_id: str, request: Request, session: DB) -> dict[str, object]:
+    return {"data": AlertService(session).get(alert_id), "request_id": request.state.request_id}
+
+
+@router.post("/alerts/{alert_id}/actions", response_model=Envelope[AlertView])
+def alert_action(
+    alert_id: str, command: AlertActionInput, request: Request, session: WriteDB
+) -> dict[str, object]:
+    result = AlertService(session).act(alert_id, command, SimulatorService(session).state().clock)
+    session.commit()
+    return {"data": result, "request_id": request.state.request_id}
+
+
+@router.get("/simulator", response_model=Envelope[SimulatorView])
+def simulator(request: Request, session: DB) -> dict[str, object]:
+    return {"data": SimulatorService(session).view(), "request_id": request.state.request_id}
+
+
+@router.post("/simulator/actions", response_model=Envelope[DemoResult])
+def simulator_action(
+    command: SimulatorActionInput, request: Request, session: WriteDB
+) -> dict[str, object]:
+    result = SimulatorService(session).control(command)
+    session.commit()
+    return {"data": result, "request_id": request.state.request_id}
+
+
+@router.post("/demo/scenarios/{scenario}", response_model=Envelope[DemoResult])
+def demo_scenario(
+    scenario: str, command: ScenarioInput, request: Request, session: WriteDB
+) -> dict[str, object]:
+    result = SimulatorService(session).scenario(scenario, command)
+    session.commit()
+    return {"data": result, "request_id": request.state.request_id}
 
 
 @router.get(

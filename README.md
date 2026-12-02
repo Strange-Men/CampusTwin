@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-M0 提供迁移、固定 Seed、统一接入、建筑查询、SSE/轮询及可交互三维对象。完整安全、能耗、运维、应急和漫游分别在 M1—M4 实现，页面会显示阶段说明。
+当前 M1 在 M0 基础上实现持久化模拟时钟、步进/暂停/重置、人流容量规则及告警确认—解除—关闭闭环。能耗、运维、应急和完整导览在 M2—M4 连续推进，未交付页面明确显示阶段。实际验证见 docs/PROGRESS.md。
 
 ## 首次安装
 
@@ -15,7 +15,6 @@ Windows PowerShell：
 ```powershell
 git clone https://github.com/Strange-Men/CampusTwin.git
 cd CampusTwin
-git switch codex/m0-bootstrap
 python -m pip install --user uv==0.9.13
 npm install -g pnpm@11.25.0
 Copy-Item .env.example .env
@@ -28,7 +27,6 @@ Linux / macOS：
 ```sh
 git clone https://github.com/Strange-Men/CampusTwin.git
 cd CampusTwin
-git switch codex/m0-bootstrap
 python3 -m pip install --user uv==0.9.13
 npm install -g pnpm@11.25.0
 cp .env.example .env
@@ -58,7 +56,7 @@ python scripts/manage.py check
 python scripts/manage.py openapi --test
 ```
 
-Linux CI 首次使用 `pnpm exec playwright install --with-deps chromium`。check 依次执行 Ruff、mypy、pytest、ESLint、TypeScript、Vitest、构建、Prettier、Playwright，失败立即退出。Smoke 验证 API、实际 WebGL 点击、对象联动、遥测与 SSE 更新；截图在 `test-results/m0-overview.png`。
+Linux CI 首次使用 `pnpm exec playwright install --with-deps chromium`。check 依次执行 Ruff、mypy、pytest、ESLint、TypeScript、Vitest、构建、Prettier、Playwright，失败立即退出。浏览器回归验证 API、实际 WebGL 点击、对象联动、D02处置闭环、模拟worker及SSE降级重连；截图在 `test-results/`。
 
 单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。
 

@@ -29,8 +29,9 @@ def db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Session, No
 
 
 @pytest.fixture
-def client(db: Session) -> Generator[TestClient, None, None]:
+def client(db: Session, monkeypatch: pytest.MonkeyPatch) -> Generator[TestClient, None, None]:
     factory = sessionmaker(db.bind)
+    monkeypatch.setattr("app.infrastructure.simulator_worker.SessionLocal", factory)
 
     def override() -> Generator[Session, None, None]:
         with factory() as session:

@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ request }) => {
+  expect(
+    (
+      await request.post("/api/v1/simulator/actions", {
+        data: { action: "reset", operation_id: crypto.randomUUID() },
+      })
+    ).ok(),
+  ).toBeTruthy();
+});
+
 test("Seed → database → API → interactive 3D object and SSE mapping", async ({
   page,
   request,
@@ -66,6 +76,8 @@ test("Seed → database → API → interactive 3D object and SSE mapping", asyn
     fullPage: true,
   });
   await page.getByRole("button", { name: /安全预警/ }).click();
-  await expect(page.getByText("安全预警将在 M1 实现")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "统一告警与处置" }),
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });

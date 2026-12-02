@@ -1,0 +1,15 @@
+# 第三方组件与技术参考
+
+沿用 M0 锁定技术栈，未复制外部业务系统、模型或商业素材。校园采用代码生成的示意几何，不含外部模型资产。精确依赖与传递依赖见 pnpm-lock.yaml 和 backend/uv.lock；构建分发应保留各依赖自带许可证。
+
+| 组件                                        | 许可证        | 官方来源 / 用途                                                                             |
+| ------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| React、Three.js、React Three Fiber、Zustand | MIT           | 原有 React 状态与三维运行时                                                                 |
+| Ant Design                                  | MIT           | 原有表格、筛选、抽屉、时间线、反馈与确认控件                                                |
+| Apache ECharts                              | Apache-2.0    | 原有业务图表；[官方 dataset 手册](https://echarts.apache.org/handbook/en/concepts/dataset/) |
+| FastAPI、Pydantic、SQLAlchemy、Alembic      | MIT           | 原有协议、校验、持久化与迁移                                                                |
+| SQLite                                      | Public domain | 原有本地数据库                                                                              |
+
+2026-12-02 M1 开发查阅 [SQLite 事务语义](https://www.sqlite.org/lang_transaction.html)、[唯一部分索引](https://www.sqlite.org/lang_createindex.html)。写请求在读取前取得 BEGIN IMMEDIATE 写事务，配合采样唯一键和未关闭告警部分唯一索引；并发测试验证实际行为。参考技术文档后自行实现业务规则，没有引入外部业务代码。
+
+后续三维相机优化参考 [Three.js OrbitControls](https://threejs.org/docs/pages/OrbitControls)，继续使用现有 MIT 组件。算法和素材的实际复用在对应阶段继续记录。

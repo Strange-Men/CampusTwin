@@ -70,3 +70,75 @@ class TelemetryInput(BaseModel):
         if self.metric == "occupancy" and not self.value.is_integer():
             raise ValueError("occupancy must be an integer")
         return self
+
+
+class AlertActionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    action: Literal["acknowledge", "resolve", "comment"]
+    note: str = Field(min_length=1, max_length=500)
+    actor: Literal["demo-operator"] = "demo-operator"
+
+
+class AlertActionView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    action: str
+    note: str
+    actor: str
+    created_at: datetime
+
+
+class AlertView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    object_id: str
+    object_name: str
+    building_id: str
+    rule_code: str
+    rule_version: str
+    severity: Literal["warning", "critical"]
+    status: Literal["open", "acknowledged", "resolved"]
+    message: str
+    suggestion: str
+    condition_active: bool
+    trigger_sample_id: int | None
+    created_at: datetime
+    last_seen_at: datetime
+    resolved_at: datetime | None
+    actions: list[AlertActionView]
+
+
+class SimulatorView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    seed: int
+    clock: datetime
+    paused: bool
+    step_index: int
+    source: Literal["simulator"] = "simulator"
+
+
+class SimulatorActionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    operation_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
+    action: Literal["step", "pause", "resume", "reset"]
+
+
+class ScenarioInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    operation_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
+    mode: Literal["trigger", "recover"] = "trigger"
+
+
+class DemoResult(BaseModel):
+    operation_id: str
+    operation: str
+    simulator: SimulatorView
+    sample_ids: list[int]
+    alert_ids: list[str]
+
+
+class CampusSnapshot(BaseModel):
+    buildings: list[BuildingView]
+    overview: Overview
+    alerts: list[AlertView]
+    simulator: SimulatorView
