@@ -39,3 +39,7 @@ D03下一整点写图书馆2倍用电，恢复追加下一小时正常值，保�
 已查看实际m2-energy.png、m2-device-detail.png、m2-energy-error.png：趋势、对比、空点提示、坏质量标签与失败反馈可见。视觉审查发现设备图表缺少阈值虚线，原因是按需ECharts尚未注册MarkLine组件，已补注册；复验中同时收集正常流程的console error。完整check复验7项全部通过；随后将阈值标签移入图内，D04、TypeScript和ESLint定向复验再次通过，实际阈值75degC标签完整可见。远程阶段尚未标记完成。
 
 完整check使用Python3.12.12、Node22.22.0、pnpm11.25.0，退出码0；OpenAPI一致性通过。生产构建单入口约2.41MB，保留体积提示，M4分包与视觉优化。未测真实硬件、长期负载或真实节能效果。
+
+## 远程交付记录
+
+[PR #3](https://github.com/Strange-Men/CampusTwin/pull/3) HEAD4946017完成[CI46831173361](https://github.com/Strange-Men/CampusTwin/actions/runs/46831173361)，全部步骤成功。审查无未解决问题，按用户授权合并78f93f0fba3366181977e740e80cbbcf37997cd1，M2退出条件满足。

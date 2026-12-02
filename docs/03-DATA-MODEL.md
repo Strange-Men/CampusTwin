@@ -63,13 +63,13 @@ erDiagram
 
 适配层保证仅simulator；建筑接收occupancy/person、electricity/kWh、water/m3，设备metric必须与temperature或power的kind一致。小时能耗timestamp为UTC整点区间结束，有限非负、时区明确。相同采样键相同内容幂等，不同内容409。只有各指标最新good采样参与当前状态/规则，旧数据和坏质量仅存档；建筑updated_at为各业务有效更新的最大时间，不作为所有指标共用的时序门槛。
 
-告警open→acknowledged→resolved，风险未解除不可关闭；同对象/规则只有一个活动告警。M1人流、M2水电/设备共用事务与告警框架，建筑聚合各未解除风险。离线超时及真实硬件未实现；应急导航在M3交付。
+告警open→acknowledged→resolved，风险未解除不可关闭；同对象/规则只有一个活动告警。M1人流、M2水电/设备共用事务与告警框架，建筑聚合各未解除风险。离线超时及真实硬件未实现；M3火灾事件共用该框架。
 
 ## 初始化
 
-`alembic upgrade head` 当前创建14张领域表及alembic_version（M0最初12表）。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、306 遥测、288 小时能耗记录（6×24×2）、7 节点、6 有向边；告警、操作、事件和推演为空。
+`alembic upgrade head` 当前创建14张领域表及alembic_version（M0最初12表）。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、306 遥测、288 小时能耗记录（6×24×2）、17 节点、66 有向边；告警、操作、事件和推演为空。
 
-M0 导航星形图仅为数据结构验证；M3 加入绕行节点及风险阻断图后才能宣称火灾疏散已完成。重复 Seed 不修改数据；`python scripts/manage.py reset` 同事务恢复。迁移升降级、FK、单位和状态约束有实际测试。
+M0原星形图仅用于数据结构验证，M3扩展室外环路、风险阻断和规则路径；不代表实际消防疏散方案。重复 Seed 不覆盖业务属性；`python scripts/manage.py reset` 同事务恢复。迁移升降级、FK、单位和状态约束有实际测试。
 
 ## M1 增量结构（0002）
 
@@ -86,3 +86,11 @@ energy_readings新增baseline_value float?（≥0，历史未知基线可为空�
 当前Seed为6建筑/12设备/306统一采样（18状态+288水电）/288能耗；表数仍14。模拟step每分钟写18对象，整点再写12水电区间。设备当前值从最新good遥测查询，status持久化；无效或历史样本不覆盖。能耗小时实际量与瞬时功率严格分离。当前good样本缺少基线拒绝并回滚，归档历史可保留未知基线null。
 
 Overview新增energy_start/end（24小时整点窗口）与sample_revision（最大遥测ID）；无有效能耗返回null，真实0保留。sample_revision让仅归档的坏质量采样也刷新历史列表，避免把模拟时间变化作为唯一刷新依据。
+
+## M3 增量结构（0004）
+
+emergency_events增加closed_at UTC?，同building_id最多一个status=active事件（部分唯一索引）；alerts增加trigger_event_id str64? FK emergency_events，保存首次火灾事件证据。保留0001—0003原迁移。SimulationRun仍使用原表，result保存start_node_id、exit_node_id、requested_blocked_edge_ids、风险圈快照、节点/坐标路径、距离、阻断节点/边、搜索计数、原因、建议与算法/图版本。可达completed；不可达failed且points为空、distance_m为null，不保存虚假成功。
+
+M3 Seed保留6入口、南门及原6条边ID，增加9室外路口、西门、双向环路和入口连接。原占位边穿建筑则accessible=false；新连接也做建筑外廓检查。重复初始化只补缺失导航记录及禁用不安全边，不覆盖业务属性/已有阻断。空库共17节点、66有向边（6原边+60新增边）。集合点有2个；全图均为示意坐标，并非消防测绘。风险圈包含边界，圈内节点或线段穿越/相切均阻断。A\*保持有向边/正权和临时阻断，不为生成路线放宽规则。
+
+创建事件、火灾统一告警、模拟时钟、推演和操作记录在同一写事务中。相同operation_id/参数重试返回相同保存结果；关闭事件只解除该火灾条件，其他业务风险保留，火灾告警仍需人工确认/关闭后才能在同建筑开启下一事件。reset按FK依赖清空事件、推演和告警，恢复初始图。
