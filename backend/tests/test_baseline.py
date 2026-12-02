@@ -1,0 +1,148 @@
+from datetime import timedelta
+
+import pytest
+from alembic import command
+from alembic.config import Config
+from app.domain.models import Building, EnergyReading, Telemetry
+from app.services.seed import BASE_TIME, seed
+from fastapi.testclient import TestClient
+from sqlalchemy import func, inspect, select, text
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+
+def sample(**changes: object) -> dict[str, object]:
+    return {
+        "source": "simulator",
+        "object_id": "bld-library",
+        "metric": "occupancy",
+        "value": 333,
+        "unit": "person",
+        "timestamp": (BASE_TIME + timedelta(minutes=1)).isoformat(),
+        "quality": "good",
+        **changes,
+    }
+
+
+def test_health_building_and_overview_are_backed_by_seed(client: TestClient, db: Session) -> None:
+    health = client.get("/api/v1/health")
+    assert health.status_code == 200
+    assert health.json()["data"]["revision"] == "0001"
+    buildings = client.get("/api/v1/buildings").json()["data"]
+    assert len(buildings) == db.scalar(select(func.count()).select_from(Building)) == 6
+    library = client.get("/api/v1/buildings/bld-library")
+    assert library.json()["data"]["name"] == "图书馆"
+    assert library.json()["data"]["occupancy"] == db.get(Building, "bld-library").occupancy
+    assert library.headers["X-Request-ID"] == library.json()["request_id"]
+    overview = client.get("/api/v1/overview").json()["data"]
+    assert overview["occupancy"] == sum(b["occupancy"] for b in buildings)
+    assert overview["electricity_kwh"] == round(
+        db.scalar(select(func.sum(EnergyReading.value)).where(EnergyReading.kind == "electricity")),
+        2,
+    )
+
+
+def test_missing_building_and_route_use_same_error_envelope(client: TestClient) -> None:
+    response = client.get("/api/v1/buildings/absent")
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "BUILDING_NOT_FOUND"
+    assert client.get("/absent").json()["error"]["code"] == "HTTP_ERROR"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"unit": "kW"},
+        {"value": -1},
+        {"value": 1.5},
+        {"timestamp": "2026-12-02T10:00:00"},
+        {"source": "real-iot"},
+        {"quality": "unknown"},
+    ],
+)
+def test_adapter_rejects_invalid_contract(client: TestClient, changes: dict[str, object]) -> None:
+    response = client.post("/api/v1/telemetry", json=sample(**changes))
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_ingest_persists_maps_and_retries_idempotently(client: TestClient, db: Session) -> None:
+    first = client.post("/api/v1/telemetry", json=sample())
+    assert first.status_code == 200
+    assert first.json()["data"]["created"] is True
+    assert client.post("/api/v1/telemetry", json=sample()).json()["data"]["created"] is False
+    conflict = client.post("/api/v1/telemetry", json=sample(value=334))
+    assert conflict.status_code == 409
+    assert client.get("/api/v1/buildings/bld-library").json()["data"]["occupancy"] == 333
+    db.expire_all()
+    assert db.get(Building, "bld-library").occupancy == 333
+    assert db.get(Telemetry, first.json()["data"]["id"]).value == 333
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"quality": "bad"},
+        {"quality": "suspect"},
+        {"timestamp": (BASE_TIME - timedelta(hours=1)).isoformat()},
+    ],
+)
+def test_invalid_quality_or_stale_sample_cannot_overwrite_current_state(
+    client: TestClient, changes: dict[str, object]
+) -> None:
+    before = client.get("/api/v1/buildings/bld-library").json()["data"]
+    assert client.post("/api/v1/telemetry", json=sample(**changes)).status_code == 200
+    assert client.get("/api/v1/buildings/bld-library").json()["data"] == before
+
+
+def test_unknown_object_and_metric_object_mismatch(client: TestClient) -> None:
+    assert client.post("/api/v1/telemetry", json=sample(object_id="unknown")).status_code == 404
+    assert (
+        client.post("/api/v1/telemetry", json=sample(object_id="dev-library-power")).status_code
+        == 422
+    )
+
+
+def test_seed_is_idempotent_and_reset_is_repeatable(db: Session) -> None:
+    baseline = [(b.id, b.occupancy) for b in db.scalars(select(Building).order_by(Building.id))]
+    energy = list(db.scalars(select(EnergyReading.value).order_by(EnergyReading.id)))
+    assert seed(db) is False
+    assert seed(db, reset=True) is True
+    db.commit()
+    assert [
+        (b.id, b.occupancy) for b in db.scalars(select(Building).order_by(Building.id))
+    ] == baseline
+    assert list(db.scalars(select(EnergyReading.value).order_by(EnergyReading.id))) == energy
+    assert db.scalar(select(func.count()).select_from(Telemetry)) == 18
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "UPDATE buildings SET capacity=0 WHERE id='bld-library'",
+        "UPDATE buildings SET status='unknown' WHERE id='bld-library'",
+        "UPDATE devices SET building_id='missing' WHERE id='dev-library-power'",
+        "UPDATE energy_readings SET unit='W' WHERE id=1",
+        "UPDATE telemetry SET object_id='missing' WHERE id=1",
+    ],
+)
+def test_database_enforces_constraints(db: Session, statement: str) -> None:
+    with pytest.raises(IntegrityError):
+        db.execute(text(statement))
+    db.rollback()
+
+
+def test_migration_matches_models_and_roundtrips(db: Session) -> None:
+    config = Config("alembic.ini")
+    command.check(config)
+    assert len(inspect(db.get_bind()).get_table_names()) == 13  # 12 domain tables + Alembic
+    db.close()
+    command.downgrade(config, "base")
+    command.upgrade(config, "head")
+    command.check(config)
+
+
+def test_openapi_is_available(client: TestClient) -> None:
+    schema = client.get("/openapi.json").json()
+    assert schema["info"]["version"] == "0.1.0"
+    assert "/api/v1/buildings/{object_id}" in schema["paths"]
