@@ -4,6 +4,8 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from app.domain.models import Building, EnergyReading, Telemetry
+from app.main import app
+from app.repositories.campus import CampusRepository
 from app.services.seed import BASE_TIME, seed
 from fastapi.testclient import TestClient
 from sqlalchemy import func, inspect, select, text
@@ -146,3 +148,17 @@ def test_openapi_is_available(client: TestClient) -> None:
     schema = client.get("/openapi.json").json()
     assert schema["info"]["version"] == "0.1.0"
     assert "/api/v1/buildings/{object_id}" in schema["paths"]
+
+
+def test_unexpected_error_hides_details_and_retains_request_id(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def broken(self: CampusRepository) -> list[Building]:
+        raise RuntimeError("private internal details")
+
+    monkeypatch.setattr(CampusRepository, "buildings", broken)
+    response = TestClient(app, raise_server_exceptions=False).get("/api/v1/buildings")
+    assert response.status_code == 500
+    assert response.json()["error"]["code"] == "INTERNAL_ERROR"
+    assert "private internal details" not in response.text
+    assert response.headers["X-Request-ID"] == response.json()["request_id"]

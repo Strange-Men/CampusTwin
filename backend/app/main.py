@@ -49,6 +49,7 @@ async def trace(request: Request, call_next: Callable[[Request], Awaitable[Respo
 def error(request: Request, code: str, message: str, status: int) -> JSONResponse:
     return JSONResponse(
         status_code=status,
+        headers={"X-Request-ID": getattr(request.state, "request_id", "unknown")},
         content={
             "error": {"code": code, "message": message},
             "request_id": getattr(request.state, "request_id", "unknown"),
