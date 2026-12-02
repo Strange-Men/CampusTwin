@@ -7,7 +7,7 @@
 | GET  | /health                     | 数据库/迁移/Seed ready=200，未就绪503                                                                           |
 | GET  | /buildings、/buildings/{id} | 全部建筑/详情，几何、容量、人数、当前聚合状态与稳定ID同源                                                       |
 | GET  | /overview                   | 建筑/设备/人数/未关闭告警、整点结束24h有效水电、窗口起止、simulated_at与sample_revision                         |
-| GET  | /snapshot                   | 原子读快照：buildings、overview、alerts、simulator、devices                                                     |
+| GET  | /snapshot                   | 原子读快照：buildings、overview、alerts、simulator、devices、navigation、emergencies、simulation_runs           |
 | GET  | /events                     | SSE每3秒完整snapshot；重连读当前状态，无历史事件游标                                                            |
 | POST | /telemetry                  | 统一样本，幂等返回{id,created}；内容冲突409                                                                     |
 | GET  | /alerts、/alerts/{id}       | 列表/详情含规则版本、首次触发样本、当前条件与actions；status=active/open/acknowledged/resolved、object_id可筛选 |
@@ -45,4 +45,22 @@ SSE的event=snapshot立即发送并每3秒更新，data仍为统一Envelope。�
 
 错误统一含request_id：未知资源404；参数/单位/时间422；采样/操作/状态冲突409；数据库/未初始化503；未预期错误500，不泄露SQL。新增INVALID_ENERGY_WINDOW（422）、DEVICE_NOT_FOUND（404）、ENERGY_BASELINE_MISSING（409）。
 
-M3的emergencies、simulation-runs、navigation和M4完整导览尚未交付，不能作为可调用接口。
+M4完整导览尚未交付。M3接口如下。
+
+## M3 火灾与路径
+
+| 方法       | 路径                          | 能力                                                                 |
+| ---------- | ----------------------------- | -------------------------------------------------------------------- |
+| GET        | /navigation                   | 统一有向室外导航图，节点稳定ID、坐标、集合点标识、边长度与accessible |
+| GET / POST | /emergencies                  | 列表（status=active/closed可选）/创建模拟火灾                        |
+| GET        | /emergencies/{event_id}       | 事件建筑/位置/半径/时间/状态/关联告警                                |
+| POST       | /emergencies/{event_id}/close | 结束事件、关闭时间、审计备注；不自动关闭告警                         |
+| GET / POST | /emergencies/{event_id}/runs  | 事件最近20条推演/创建推演                                            |
+| GET        | /simulation-runs/{run_id}     | 已保存不可变结果                                                     |
+| POST       | /demo/scenarios/D05           | 单事务创建事件、火灾告警与第一条推演，返回EmergencyBundle            |
+
+所有写入含operation_id（与模拟器共用唯一操作空间）。创建参数building_id默认bld-library、risk_radius默认20且0<r≤40。推演参数start_node_id默认nav-grid-1-0、exit_node_id默认nav-assembly、blocked_edge_ids默认[]且≤200；目标必须是is_exit节点。D05接受两组参数，返回event、run、alert_ids。close接受note（默认演示备注，非空≤500）。重复ID相同参数安全重放，不同409；重放为首次保存响应，当前状态另外GET。
+
+A\*用欧氏启发并按所有边权/几何长度最小比缩放，兼容旧边舍入且不高估。忽略不可通行边、临时阻断和风险圈穿越/相切边。返回start/exit、请求阻断、风险快照、实际阻断、路径/坐标、距离、原因/建议/边界及astar-v1/outdoor-v1。未找到安全路径为200业务结果、run.status=failed、outcome=unreachable、distance_m=null、points=[]，原因start_blocked/exit_blocked/no_path；安全起终相同集合点返回0米单节点。示意规则不提供实际消防指引。
+
+未知事件/运行/导航节点404；非集合目标或未知阻断边422；同建筑活动事件、上次火灾告警尚未关闭、关闭事件后再推演或重复结束409，失败全部回滚。事件结束后保留历史路径及当时风险快照，UI明确标记；当前建筑聚合状态继续来自统一业务条件。

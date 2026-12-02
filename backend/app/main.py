@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 
+from app.api.emergencies import router as emergency_router
 from app.api.routes import router
 from app.domain.contracts import ErrorEnvelope
 from app.domain.errors import DomainError
@@ -50,6 +51,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+app.include_router(emergency_router)
 app.include_router(router)
 
 

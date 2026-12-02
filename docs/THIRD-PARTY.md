@@ -13,3 +13,5 @@
 2026-12-02 M1 开发查阅 [SQLite 事务语义](https://www.sqlite.org/lang_transaction.html)、[唯一部分索引](https://www.sqlite.org/lang_createindex.html)。写请求在读取前取得 BEGIN IMMEDIATE 写事务，配合采样唯一键和未关闭告警部分唯一索引；并发测试验证实际行为。参考技术文档后自行实现业务规则，没有引入外部业务代码。
 
 后续三维相机优化参考 [Three.js OrbitControls](https://threejs.org/docs/pages/OrbitControls)，继续使用现有 MIT 组件。算法和素材的实际复用在对应阶段继续记录。
+
+M3参考[NetworkX官方A\*文档](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html)关于可采纳启发和边权的说明，以Python标准库heapq自行实现确定性A\*，未复制NetworkX源码或引入新依赖。独立O(V²)Dijkstra用于随机有向权图及示意校园图对照。路线/风险圈与动画使用既有Three.js几何组件，无外部消防模型或物理仿真素材。

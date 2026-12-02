@@ -29,7 +29,7 @@ def sample(**changes: object) -> dict[str, object]:
 def test_health_building_and_overview_are_backed_by_seed(client: TestClient, db: Session) -> None:
     health = client.get("/api/v1/health")
     assert health.status_code == 200
-    assert health.json()["data"]["revision"] == "0003"
+    assert health.json()["data"]["revision"] == "0004"
     buildings = client.get("/api/v1/buildings").json()["data"]
     assert len(buildings) == db.scalar(select(func.count()).select_from(Building)) == 6
     library = client.get("/api/v1/buildings/bld-library")

@@ -702,3 +702,86 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+.emergency-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.emergency-form label,
+.blocked-select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #9db2c5;
+}
+.emergency-form .ant-input-number {
+  width: 100%;
+}
+.blocked-select {
+  margin-bottom: 20px;
+}
+.emergency-advice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 20px 0;
+  color: #a5b9c9;
+  line-height: 1.8;
+}
+.route-playback {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 44px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #0b1c2deb;
+  padding: 10px;
+  border: 1px solid #36566a;
+  font-size: 11px;
+}
+.route-playback button {
+  cursor: pointer;
+  border: 1px solid #3c6678;
+  background: #123545;
+  color: #b8f3e9;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+.route-playback button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (max-width: 1200px) {
+  .emergency-form {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+  }
+}
+
+.business-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+  gap: 16px;
+}
+.business-kpis > div {
+  padding: 16px;
+  background: #102535;
+  border: 1px solid #254252;
+  border-radius: 6px;
+}
+.business-kpis span {
+  display: block;
+  color: #98b1c5;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.business-kpis strong {
+  font-size: 22px;
+  color: #c6f2ef;
+}

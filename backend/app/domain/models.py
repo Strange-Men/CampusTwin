@@ -141,6 +141,7 @@ class Alert(Base):
     resolved_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     rule_version: Mapped[str] = mapped_column(String(32), default="v1")
     trigger_sample_id: Mapped[int | None] = mapped_column(ForeignKey("telemetry.id"))
+    trigger_event_id: Mapped[str | None] = mapped_column(ForeignKey("emergency_events.id"))
     last_seen_at: Mapped[datetime] = mapped_column(UTCDateTime())
     condition_active: Mapped[bool] = mapped_column(default=True)
 
@@ -164,6 +165,12 @@ class EmergencyEvent(Base):
         CheckConstraint("kind='fire'", name="ck_emergency_kind"),
         CheckConstraint("status IN ('active','closed')", name="ck_emergency_status"),
         CheckConstraint("risk_radius > 0", name="ck_emergency_radius"),
+        Index(
+            "uq_emergency_active_building",
+            "building_id",
+            unique=True,
+            sqlite_where=text("status = 'active'"),
+        ),
     )
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     building_id: Mapped[str] = mapped_column(ForeignKey("buildings.id"), index=True)
@@ -171,6 +178,8 @@ class EmergencyEvent(Base):
     status: Mapped[str] = mapped_column(String(20))
     risk_radius: Mapped[float] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+    closed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
 
 class SimulationRun(Base):

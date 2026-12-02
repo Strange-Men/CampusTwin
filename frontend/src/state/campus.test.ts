@@ -6,6 +6,15 @@ it("preserves a user-cleared selection when the next server snapshot arrives", (
   const snapshot: Snapshot = {
     alerts: [],
     devices: [],
+    navigation: {
+      nodes: [],
+      edges: [],
+      version: "outdoor-v1",
+      unit: "m",
+      source: "simulator",
+    },
+    emergencies: [],
+    simulation_runs: [],
     simulator: {
       seed: 25,
       clock: "2026-12-02T00:00:00Z",
