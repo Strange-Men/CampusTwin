@@ -1,0 +1,29 @@
+# 结题需求追踪矩阵
+
+2026-12-02 重新读取五份本地原始材料并核对 M0 代码、PR #1 与 CI。材料原件、提取正文和个人信息只保留在被忽略的本地目录。以下需求来自结题验收报告“研究成果的主要内容与创新点”“完成情况”“不足与建议”；结题申请表、两份汇总表用于成果边界核对，原申报书用于背景及扩展参考。材料中的既有完成陈述不作为本仓库测试证据。
+
+| 需求                   | 软件能力与场景                     | 代码 / API                                               | 数据库                              | 验证用例 / 状态                                                                                                          |
+| ---------------------- | ---------------------------------- | -------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| R01 六模块统一数字对象 | 建筑/设备稳定 ID，D01              | domain/models.py、CampusScene；buildings、snapshot       | digital_objects、buildings、devices | test_health_building_and_overview_are_backed_by_seed；smoke.spec.ts；M0 通过                                             |
+| R02 统一模拟数据接入   | 来源/对象/指标/时间/单位/质量      | services/telemetry.py；POST telemetry                    | telemetry 采样唯一键                | test_adapter_rejects_invalid_contract、test_invalid_quality_or_stale_sample_cannot_overwrite_current_state；通过         |
+| R03 可重复模拟运行     | 固定 Seed/时钟/步进/暂停/恢复/重置 | services/simulator.py；simulator/actions、demo/scenarios | simulator_state、demo_operations    | test_simulator_pause_step_reset_replays_and_persists；API/DB/UI通过                                                      |
+| R04 人流风险识别       | 80% warning / 100% critical，D02   | services/alerts.py；telemetry、snapshot                  | building 状态、alerts               | test_crowd_rule_boundaries、test_warning_upgrades_without_duplicate_and_stale_bad_do_not_clear；通过                     |
+| R05 告警与处置闭环     | 去重/升级/确认/风险解除/人工关闭   | AlertService、SafetyCenter；alerts、actions              | alerts、alert_actions               | test_d02_complete_lifecycle_with_persisted_evidence；API/DB/UI通过                                                       |
+| R06 事务一致性         | 并发幂等、冲突409、失败回滚        | 写事务 BEGIN IMMEDIATE + Service                         | 采样键、活动规则部分唯一索引        | test_concurrent_same_and_distinct_samples_are_serialized、test_ingestion_failure_rolls_back_sample_state_and_alert；通过 |
+| R07 能耗分析           | 水电小时用量、趋势/对比/异常，D03  | M2 计划 energy Service / 页面                            | energy_readings、alerts             | M2 待实现                                                                                                                |
+| R08 设备运维           | 台账/温度/功率/故障/维护建议，D04  | M2 计划 device Service / 页面                            | devices、telemetry、alerts          | M2 待实现                                                                                                                |
+| R09 火灾场景           | 事件位置/风险区域/应急建议，D05    | M3 计划 emergency Service / 页面                         | emergency_events、simulation_runs   | M3 待实现                                                                                                                |
+| R10 路径规划           | A\*、风险阻断/绕行/不可达          | M3 计划 navigation / 三维路径                            | navigation_nodes、navigation_edges  | M3 待实现                                                                                                                |
+| R11 校园导览           | 搜索/定位/平滑相机/漫游，D06       | M4 计划 guide / CampusScene                              | 共享 buildings、导航图              | M4 待实现；M0 基础定位通过                                                                                               |
+| R12 业务与三维联动     | 同一快照、风险着色、建筑档案       | snapshot REST/SSE、Zustand                               | 同一数据库                          | M0 Smoke；M1 safety.spec.ts通过                                                                                          |
+| R13 异常与连接恢复     | REST 降级、SSE 重连、错误反馈      | API Client / App                                         | 当前持久化快照                      | Vitest 无假数据回退已通过；M1 SSE E2E通过                                                                                |
+| R14 可交付原型         | 安装/启停/重置/迁移/持久化         | scripts/manage.py、Compose、CI                           | Alembic / Seed                      | M0 干净环境与容器已验；M5 全量复验待执行                                                                                 |
+| R15 真实成果边界       | 模拟数据、示意模型、规则推演       | 常驻来源、模拟时钟、M3 说明                              | UTC 存储、北京显示                  | 文档审查持续；M5 最终核对                                                                                                |
+
+## 材料差异与实现决策
+
+1. 原申报书包含 BIM/GIS 厘米精度、AI/CFD、多端 VR、真实 IoT、设备反控、微服务、性能目标及知识产权预期。结题材料明确只交付模拟数据 Web 原型，这些扩展不属于本次 MVP；不将其写成已完成。
+2. 原申报书提到风险解除自动取消告警。冻结工程标准要求风险恢复后由操作员关闭已确认告警并留痕：建筑恢复当前风险颜色，待处理告警保留，采用这一可验证的操作闭环。
+3. 告警严重度保留该事件历史峰值；建筑颜色显示当前风险。坏质量或过期采样只存档，不改变业务状态及告警。
+4. 本地原始材料叙述的历史进展不回填为 Git 提交历史。软件完成时间与结果以实际代码、测试、截图和 CI 为准。
+5. 无论文、专利、软著、竞赛获奖或成果转化；无真实校园部署。灾害精度、真实设备延迟、跨端帧率等未验证，不作为验收结论。

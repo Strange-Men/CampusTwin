@@ -52,3 +52,20 @@ data: {"data":{"buildings":[...],"overview":{...}},"request_id":"..."}
 ## 后续接口边界（尚未实现）
 
 M1：GET /alerts、POST /alerts/{id}/actions、POST /demo/scenarios/D02、模拟引擎控制；M2：GET /energy、GET /devices、D03/D04；M3：POST /emergencies、POST /emergencies/{id}/runs、GET /simulation-runs/{id}、GET /navigation、D05；M4：导览查询参数与路线呈现。实现时必须增加请求/响应模型、版本快照、数据库与 E2E 验证；这些路径目前不可调用。
+
+## M1 已实现增量
+
+以下覆盖前文M1尚未实现的描述。新增 GET /snapshot 返回 buildings、overview、alerts、simulator，SSE snapshot 使用同一结构。REST 降级也读取该原子快照。
+
+| 方法 | 路径                 | 契约                                                                                                                                      |
+| ---- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| GET  | /alerts              | status 可选 active/open/acknowledged/resolved；object_id 精确过滤；包含对象名、建筑ID、首次触发样本、规则版本、风险条件、时间及 actions   |
+| GET  | /alerts/{id}         | 同一 AlertView；未知404 ALERT_NOT_FOUND                                                                                                   |
+| POST | /alerts/{id}/actions | action=acknowledge/resolve/comment、note非空≤500、actor固定demo-operator；只有open可确认，只有已确认且风险解除可关闭，非法转换409不留记录 |
+| GET  | /simulator           | seed、clock、paused、step_index、source=simulator                                                                                         |
+| POST | /simulator/actions   | operation_id（1—64字母数字下划线短横线）、action=step/pause/resume/reset；返回DemoResult                                                  |
+| POST | /demo/scenarios/D02  | operation_id、mode=trigger/recover；图书馆960人/恢复初始人数，时钟+1分钟                                                                  |
+
+DemoResult 包含 operation_id、operation、simulator、sample_ids、alert_ids。相同操作ID与参数重试返回原结果（不代表当前快照），不同参数409 OPERATION_CONFLICT。每次新操作需要新ID；当前状态重新读取snapshot。未交付场景404 SCENARIO_NOT_FOUND。风险未解除/未确认关闭409 RISK_NOT_CLEARED；无效状态转换409 INVALID_ALERT_TRANSITION。
+
+人数 ratio≥1严重，0.8≤ratio<1预警；质量good且不早于当前状态的采样才更新。正常后风险条件清除，建筑颜色恢复，但告警需人工关闭。首次触发样本引用保持不变，持续触发不刷新创建时间；严重度只升级。所有相关数据同事务提交，重复采样仍按M0幂等键处理。

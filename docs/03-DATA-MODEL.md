@@ -1,6 +1,6 @@
 # 数据模型与数据字典
 
-Schema 唯一来源为 `backend/app/domain/models.py` 与显式迁移 `0001`；本文件列出同一结构。默认库 `backend/campustwin.db`。SQLite 外键强制开启，删除默认 RESTRICT；重置在单事务按依赖逆序执行。
+Schema 唯一来源为 `backend/app/domain/models.py` 与显式迁移 `0001`、`0002`；本文件列出同一结构。默认库 `backend/campustwin.db`。SQLite 外键强制开启，删除默认 RESTRICT；重置在单事务按依赖逆序执行。
 
 ```mermaid
 erDiagram
@@ -70,3 +70,11 @@ M1 告警转换拟定 open → acknowledged → resolved；未解除风险不可
 `alembic upgrade head` 创建 12 张领域表及 alembic_version。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、18 遥测、288 小时能耗记录（6×24×2）、7 节点、6 有向边；告警、操作、事件和推演为空。
 
 M0 导航星形图仅为数据结构验证；M3 加入绕行节点及风险阻断图后才能宣称火灾疏散已完成。重复 Seed 不修改数据；`python scripts/manage.py reset` 同事务恢复。迁移升降级、FK、单位和状态约束有实际测试。
+
+## M1 增量结构（0002）
+
+- alerts 增加 rule_version str32（v1）、trigger_sample_id int? FK telemetry（首次触发证据）、last_seen_at UTC、condition_active bool。未关闭状态对 (object_id,rule_code) 建立唯一部分索引，最多一个活动告警；关闭历史保留。severity 保留事件峰值，condition_active 表示当前条件。
+- simulator_state：id str64 PK 固定 main、seed int、clock UTC、paused bool、step_index int≥0。默认暂停；运行时每3秒生成一步，每步模拟时间+1分钟，序列只由 Seed/步数决定。
+- demo_operations：id str64 PK（请求操作ID）、operation str40、payload JSON、result JSON、created_at UTC。相同 ID/参数返回保存结果，参数不同409；reset同事务恢复全库后记下本次重置操作。
+- 所有写 API 与模拟 worker 先取得 SQLite BEGIN IMMEDIATE，再读取/变更，5秒忙等待；事务结束前同时保存样本/状态/告警。读 snapshot 显式读事务，SSE 与 REST 使用相同结构。
+- 0001 保持不变。0002 对已经 Seed 的 M0 库补入时钟，不要求破坏性重置；迁移往返保留原有告警和操作记录，重置显式清除模拟业务。
