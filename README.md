@@ -2,4 +2,91 @@
 
 大学生创新训练计划项目 25C144 的数字孪生智慧校园软件原型。
 
-工程初始化中。原始项目材料、个人信息和运行数据不进入版本控制。
+React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
+
+M0 提供迁移、固定 Seed、统一接入、建筑查询、SSE/轮询及可交互三维对象。完整安全、能耗、运维、应急和漫游分别在 M1—M4 实现，页面会显示阶段说明。
+
+## 首次安装
+
+需要 Git、Python（启动 uv）、Node 22.22.0、pnpm 11.25.0、uv 0.9.13。首次安装需要网络，运行期无需外部业务 API。Python 项目解释器自动准备为 3.12。
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/Strange-Men/CampusTwin.git
+cd CampusTwin
+git switch codex/m0-bootstrap
+python -m pip install --user uv==0.9.13
+npm install -g pnpm@11.25.0
+Copy-Item .env.example .env
+python scripts/manage.py setup
+python scripts/manage.py start
+```
+
+Linux / macOS：
+
+```sh
+git clone https://github.com/Strange-Men/CampusTwin.git
+cd CampusTwin
+git switch codex/m0-bootstrap
+python3 -m pip install --user uv==0.9.13
+npm install -g pnpm@11.25.0
+cp .env.example .env
+python3 scripts/manage.py setup
+python3 scripts/manage.py start
+```
+
+发行版管理的 Python 可用 pipx 或 uv 官方安装方式，只需 `uv` 命令可执行。setup 安装两个锁文件、执行 Alembic 和幂等 Seed，不覆盖已有数据。
+
+访问 [演示](http://127.0.0.1:5173/overview)、[API 文档](http://127.0.0.1:8000/docs)、[健康检查](http://127.0.0.1:8000/api/v1/health)。端口 8000/5173 仅绑定本机；冲突会退出。日志与有创建时间校验的进程记录位于 `.runtime/`。
+
+```sh
+python scripts/manage.py stop
+python scripts/manage.py reset
+python scripts/manage.py start
+```
+
+reset 在同一事务清空并恢复模拟业务数据，保留迁移。默认随机种子 25，固定模拟时钟 `2026-12-02T00:00:00Z`，界面为北京时间 08:00。PowerShell 包装脚本为 `scripts/start.ps1`、`stop.ps1`、`reset.ps1`、`test.ps1`；其他系统用 `sh scripts/start.sh` 等。配置在根目录 `.env`；SQLite 相对路径以 `backend/` 为基准。
+
+## 测试
+
+先停止占用 8000/5173 的服务。Playwright 自动启动独立 `.runtime/e2e.db`，不修改开发数据库。
+
+```sh
+pnpm exec playwright install chromium
+python scripts/manage.py check
+python scripts/manage.py openapi --test
+```
+
+Linux CI 首次使用 `pnpm exec playwright install --with-deps chromium`。check 依次执行 Ruff、mypy、pytest、ESLint、TypeScript、Vitest、构建、Prettier、Playwright，失败立即退出。Smoke 验证 API、实际 WebGL 点击、对象联动、遥测与 SSE 更新；截图在 `test-results/m0-overview.png`。
+
+单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。
+
+## Docker Compose
+
+需要运行中的 Linux Docker Engine 和 Compose v2：
+
+```sh
+docker compose up --build -d --wait
+docker compose logs --tail=80
+docker compose exec backend uv run --no-sync python -m app.services.seed --reset
+docker compose down
+```
+
+地址与本机运行相同。命名卷保存 SQLite，down 保留数据；容器启动自动迁移和幂等 Seed。前端容器提供构建产物并代理 `/api`。Vite preview 仅用于本地原型演示；公网部署需后续配置正式静态服务、认证和 TLS。
+
+## 目录
+
+```text
+frontend/src/        页面、三维组件、API Client、Zustand
+backend/app/         api / services / domain / repositories / infrastructure
+backend/migrations/  Alembic 显式迁移
+backend/tests/       数据库与接口测试
+tests/               Playwright
+scripts/             跨平台启动、停止、重置、测试和契约导出
+docs/                需求、架构、数据、接口、路线、验收及报告
+assets/              可替换模型资产契约
+.github/workflows/   CI
+```
+
+阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示](docs/08-DEMO-PLAYBOOK.md)、[进度](docs/PROGRESS.md) 和 [M0 报告](docs/M0-REPORT.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。
