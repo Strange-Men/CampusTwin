@@ -75,7 +75,9 @@ export function SafetyCenter() {
       <div className="business-heading">
         <div>
           <h2>统一告警与处置</h2>
-          <p>人流容量规则 v1 · 80% 预警 / 100% 严重 · 仅有效最新采样参与判定</p>
+          <p>
+            统一规则 v1 · 人流 / 水电能耗 / 设备 · 仅有效最新采样改变当前风险
+          </p>
         </div>
         <Space wrap>
           <Button
@@ -94,6 +96,7 @@ export function SafetyCenter() {
       {error && <Alert type="error" showIcon title={error} />}
       <Space wrap className="filter-row">
         <Select
+          virtual={false}
           aria-label="告警状态筛选"
           value={status}
           onChange={setStatus}
@@ -108,6 +111,7 @@ export function SafetyCenter() {
           ]}
         />
         <Select
+          virtual={false}
           allowClear
           placeholder="全部建筑"
           aria-label="告警建筑筛选"

@@ -4,6 +4,8 @@ import { loadSnapshot, type Envelope, type Snapshot } from "./api/client";
 import { CampusScene } from "./components/CampusScene";
 import { SimulatorBar } from "./components/SimulatorBar";
 import { SafetyCenter } from "./components/SafetyCenter";
+import { EnergyCenter } from "./components/EnergyCenter";
+import { DeviceCenter } from "./components/DeviceCenter";
 import { OccupancyChart } from "./components/OccupancyChart";
 import { routes, statusColors, statusLabels } from "./design";
 import { useCampus } from "./state/campus";
@@ -99,7 +101,7 @@ export default function App() {
           <div className="header-right">
             <Tag color="gold">模拟数据</Tag>
             <span>{connection}</span>
-            <b>M1</b>
+            <b>M2</b>
           </div>
         </header>
         <nav className="navigation" aria-label="功能模块">
@@ -148,7 +150,7 @@ export default function App() {
               description={error}
             />
           )}
-          {path !== "/overview" && path !== "/safety" && (
+          {!["/overview", "/safety", "/energy", "/devices"].includes(path) && (
             <Alert
               className="stage-notice"
               type="info"
@@ -187,7 +189,7 @@ export default function App() {
                   ["待处置告警", snapshot.overview.open_alerts, "条", "04"],
                   [
                     "24h 模拟用电",
-                    snapshot.overview.electricity_kwh.toLocaleString(),
+                    snapshot.overview.electricity_kwh?.toLocaleString() ?? "—",
                     "kWh",
                     "05",
                   ],
@@ -336,14 +338,18 @@ export default function App() {
                     </div>
                   )}
                   <div className="m0-note">
-                    <strong>数据与安全 · M1</strong>
+                    <strong>统一运行数据 · M2</strong>
                     <p>
-                      人流数据驱动风险识别、告警处置与三维着色。能耗、运维、应急及导览按后续阶段交付。
+                      人流、能耗及设备规则共享告警和建筑状态。应急与完整导览按后续阶段交付。
                     </p>
                   </div>
                 </aside>
               </div>
               {path === "/safety" && <SafetyCenter />}
+              {path === "/energy" && <EnergyCenter />}
+              {path === "/devices" && (
+                <DeviceCenter onOpenSafety={() => nav("/safety")} />
+              )}
             </>
           )}
         </main>

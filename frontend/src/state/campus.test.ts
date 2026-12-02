@@ -5,6 +5,7 @@ import { useCampus } from "./campus";
 it("preserves a user-cleared selection when the next server snapshot arrives", () => {
   const snapshot: Snapshot = {
     alerts: [],
+    devices: [],
     simulator: {
       seed: 25,
       clock: "2026-12-02T00:00:00Z",
@@ -41,6 +42,9 @@ it("preserves a user-cleared selection when the next server snapshot arrives", (
       water_m3: 0,
       source: "simulator",
       simulated_at: "2026-12-02T00:00:00Z",
+      energy_start: "2026-12-01T00:00:00Z",
+      energy_end: "2026-12-02T00:00:00Z",
+      sample_revision: 0,
     },
   };
   useCampus.setState({ snapshot: null, selectedId: null });
