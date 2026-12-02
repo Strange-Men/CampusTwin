@@ -100,6 +100,9 @@ class EnergyReading(Base):
             name="ck_energy_unit",
         ),
         Index("ix_energy_building_time", "building_id", "timestamp"),
+        UniqueConstraint("telemetry_id", name="uq_energy_telemetry"),
+        CheckConstraint("baseline_value >= 0", name="ck_energy_baseline"),
+        CheckConstraint("quality IN ('good','suspect','bad')", name="ck_energy_quality"),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     building_id: Mapped[str] = mapped_column(ForeignKey("buildings.id"))
@@ -108,6 +111,9 @@ class EnergyReading(Base):
     unit: Mapped[str] = mapped_column(String(20))
     timestamp: Mapped[datetime] = mapped_column(UTCDateTime())
     source: Mapped[str] = mapped_column(String(40))
+    baseline_value: Mapped[float | None] = mapped_column(Float)
+    quality: Mapped[str] = mapped_column(String(16))
+    telemetry_id: Mapped[int] = mapped_column(ForeignKey("telemetry.id"))
 
 
 class Alert(Base):

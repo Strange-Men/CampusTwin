@@ -155,7 +155,7 @@ def test_ingestion_failure_rolls_back_sample_state_and_alert(
     assert response.status_code == 500
     db.expire_all()
     assert db.get(Building, "bld-library").status == "normal"
-    assert db.scalar(select(func.count()).select_from(Telemetry)) == 18
+    assert db.scalar(select(func.count()).select_from(Telemetry)) == 306
     assert db.scalar(select(func.count()).select_from(Alert)) == 0
 
 
@@ -173,7 +173,7 @@ def test_simulator_pause_step_reset_replays_and_persists(client: TestClient, db:
         (b["id"], b["occupancy"]) for b in client.get("/api/v1/buildings").json()["data"]
     ]
     assert control("step", "step-1") == first
-    assert first["simulator"]["step_index"] == 1 and len(first["sample_ids"]) == 6
+    assert first["simulator"]["step_index"] == 1 and len(first["sample_ids"]) == 18
     assert not control("resume", "resume")["simulator"]["paused"]
     assert control("pause", "pause")["simulator"]["paused"]
     scenario(client)

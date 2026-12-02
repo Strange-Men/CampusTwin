@@ -4,6 +4,7 @@ from collections.abc import AsyncIterator
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Request
+from pydantic import AwareDatetime
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from starlette.responses import StreamingResponse
@@ -14,6 +15,9 @@ from app.domain.contracts import (
     BuildingView,
     CampusSnapshot,
     DemoResult,
+    DeviceDetail,
+    DeviceView,
+    EnergyView,
     Envelope,
     Overview,
     ScenarioInput,
@@ -25,6 +29,8 @@ from app.infrastructure.database import SessionLocal, get_session
 from app.repositories.campus import CampusRepository
 from app.services.alerts import AlertService
 from app.services.campus import CampusService, DomainError
+from app.services.devices import DeviceService
+from app.services.energy import EnergyService
 from app.services.simulator import SimulatorService
 from app.services.telemetry import ingest
 
@@ -67,6 +73,7 @@ def building(object_id: str, request: Request, session: DB) -> dict[str, object]
 
 @router.get("/overview", response_model=Envelope[Overview])
 def overview(request: Request, session: DB) -> dict[str, object]:
+    session.execute(text("BEGIN"))
     return {"data": service(session).overview(), "request_id": request.state.request_id}
 
 
@@ -87,6 +94,7 @@ def snapshot_data(session: Session) -> CampusSnapshot:
         buildings=svc.buildings(),
         overview=svc.overview(),
         alerts=AlertService(session).list(),
+        devices=DeviceService(session).devices(),
         simulator=SimulatorService(session).view(),
     )
 
@@ -111,6 +119,7 @@ def alerts(
     status: Literal["active", "open", "acknowledged", "resolved"] | None = None,
     object_id: str | None = None,
 ) -> dict[str, object]:
+    session.execute(text("BEGIN"))
     return {
         "data": AlertService(session).list(status, object_id),
         "request_id": request.state.request_id,
@@ -119,6 +128,7 @@ def alerts(
 
 @router.get("/alerts/{alert_id}", response_model=Envelope[AlertView])
 def alert_detail(alert_id: str, request: Request, session: DB) -> dict[str, object]:
+    session.execute(text("BEGIN"))
     return {"data": AlertService(session).get(alert_id), "request_id": request.state.request_id}
 
 
@@ -175,3 +185,41 @@ async def events(request: Request) -> StreamingResponse:
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@router.get("/energy", response_model=Envelope[EnergyView])
+def energy(
+    request: Request,
+    session: DB,
+    start: AwareDatetime | None = None,
+    end: AwareDatetime | None = None,
+    building_id: str | None = None,
+) -> dict[str, object]:
+    session.execute(text("BEGIN"))
+    return {
+        "data": EnergyService(session).query(start, end, building_id),
+        "request_id": request.state.request_id,
+    }
+
+
+@router.get("/devices", response_model=Envelope[list[DeviceView]])
+def devices(
+    request: Request,
+    session: DB,
+    building_id: str | None = None,
+    status: Literal["normal", "fault", "offline", "maintenance"] | None = None,
+) -> dict[str, object]:
+    session.execute(text("BEGIN"))
+    return {
+        "data": DeviceService(session).devices(building_id, status),
+        "request_id": request.state.request_id,
+    }
+
+
+@router.get("/devices/{object_id}", response_model=Envelope[DeviceDetail])
+def device(object_id: str, request: Request, session: DB) -> dict[str, object]:
+    session.execute(text("BEGIN"))
+    return {
+        "data": DeviceService(session).detail(object_id),
+        "request_id": request.state.request_id,
+    }

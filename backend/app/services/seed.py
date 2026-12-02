@@ -12,7 +12,6 @@ from app.domain.models import (
     Campus,
     Device,
     DigitalObject,
-    EnergyReading,
     NavigationEdge,
     NavigationNode,
     SimulatorState,
@@ -121,16 +120,23 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
             )
         for hour in range(24):
             for kind, unit, multiplier in [("electricity", "kWh", 1.0), ("water", "m3", 0.08)]:
-                session.add(
-                    EnergyReading(
-                        building_id=bid,
-                        kind=kind,
-                        value=round(rng.uniform(20, 60) * multiplier, 2),
-                        unit=unit,
-                        timestamp=BASE_TIME - timedelta(hours=23 - hour),
-                        source="simulator",
-                    )
+                value = round(rng.uniform(20, 60) * multiplier, 2)
+                ingest(
+                    session,
+                    TelemetryInput.model_validate(
+                        dict(
+                            source="simulator",
+                            object_id=bid,
+                            metric=kind,
+                            value=value,
+                            unit=unit,
+                            timestamp=BASE_TIME - timedelta(hours=23 - hour),
+                            quality="good",
+                        )
+                    ),
+                    energy_baseline=value,
                 )
+
         session.add(
             NavigationNode(
                 id=f"nav-{bid[4:]}",

@@ -29,7 +29,7 @@ def sample(**changes: object) -> dict[str, object]:
 def test_health_building_and_overview_are_backed_by_seed(client: TestClient, db: Session) -> None:
     health = client.get("/api/v1/health")
     assert health.status_code == 200
-    assert health.json()["data"]["revision"] == "0002"
+    assert health.json()["data"]["revision"] == "0003"
     buildings = client.get("/api/v1/buildings").json()["data"]
     assert len(buildings) == db.scalar(select(func.count()).select_from(Building)) == 6
     library = client.get("/api/v1/buildings/bld-library")
@@ -115,7 +115,7 @@ def test_seed_is_idempotent_and_reset_is_repeatable(db: Session) -> None:
         (b.id, b.occupancy) for b in db.scalars(select(Building).order_by(Building.id))
     ] == baseline
     assert list(db.scalars(select(EnergyReading.value).order_by(EnergyReading.id))) == energy
-    assert db.scalar(select(func.count()).select_from(Telemetry)) == 18
+    assert db.scalar(select(func.count()).select_from(Telemetry)) == 306
 
 
 @pytest.mark.parametrize(

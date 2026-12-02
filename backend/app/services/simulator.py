@@ -13,7 +13,10 @@ from app.domain.contracts import (
 from app.domain.errors import DomainError
 from app.domain.models import DemoOperation, SimulatorState
 from app.repositories.alerts import AlertRepository
+from app.repositories.devices import DeviceRepository
 from app.repositories.simulator import SimulatorRepository
+from app.services.devices import DEVICE_UNITS
+from app.services.energy import EnergyService
 from app.services.seed import seed
 from app.services.telemetry import ingest
 
@@ -70,17 +73,24 @@ class SimulatorService:
         self.session.flush()
         return result
 
-    def sample(self, object_id: str, value: float) -> int:
+    def sample(self, object_id: str, value: float, metric: str = "occupancy") -> int:
         result, _ = ingest(
             self.session,
-            TelemetryInput(
-                source="simulator",
-                object_id=object_id,
-                metric="occupancy",
-                value=value,
-                unit="person",
-                timestamp=self.state().clock,
-                quality="good",
+            TelemetryInput.model_validate(
+                dict(
+                    source="simulator",
+                    object_id=object_id,
+                    metric=metric,
+                    value=value,
+                    unit={
+                        "occupancy": "person",
+                        "electricity": "kWh",
+                        "water": "m3",
+                        **DEVICE_UNITS,
+                    }[metric],
+                    timestamp=self.state().clock,
+                    quality="good",
+                )
             ),
         )
         return result
@@ -104,21 +114,59 @@ class SimulatorService:
                 sample_ids.append(
                     self.sample(building.id, int(building.capacity * rng.uniform(0.25, 0.65)))
                 )
+            for device in DeviceRepository(self.session).devices():
+                value = rng.uniform(23, 38) if device.kind == "temperature" else rng.uniform(30, 65)
+                sample_ids.append(self.sample(device.id, round(value, 2), device.kind))
+            if state.clock.minute == 0 and state.clock.second == 0:
+                for building in self.repository.buildings():
+                    for kind in ("electricity", "water"):
+                        baseline = EnergyService(self.session).reference(
+                            building.id, kind, state.clock
+                        )
+                        sample_ids.append(
+                            self.sample(
+                                building.id, round(baseline * rng.uniform(0.85, 1.15), 2), kind
+                            )
+                        )
         else:
             state.paused = command.action == "pause"
         self.session.flush()
         return self.record(command.operation_id, operation, payload, sample_ids)
 
     def scenario(self, scenario: str, command: ScenarioInput) -> DemoResult:
-        if scenario != "D02":
+        if scenario not in ("D02", "D03", "D04"):
             raise DomainError("SCENARIO_NOT_FOUND", "场景尚未交付", 404)
         payload: dict[str, object] = {"mode": command.mode}
         previous = self.replay(command.operation_id, scenario, payload)
         if previous:
             return previous
-        self.advance_clock()
-        value = (
-            960 if command.mode == "trigger" else self.repository.baseline_occupancy("bld-library")
-        )
-        sample_id = self.sample("bld-library", value)
-        return self.record(command.operation_id, scenario, payload, [sample_id])
+        state = self.advance_clock()
+        sample_ids: list[int] = []
+        if scenario == "D02":
+            value = (
+                960
+                if command.mode == "trigger"
+                else self.repository.baseline_occupancy("bld-library")
+            )
+            sample_ids.append(self.sample("bld-library", value))
+        elif scenario == "D03":
+            if state.clock.minute or state.clock.second or state.clock.microsecond:
+                state.clock = state.clock.replace(minute=0, second=0, microsecond=0) + timedelta(
+                    hours=1
+                )
+            baseline = EnergyService(self.session).reference(
+                "bld-library", "electricity", state.clock
+            )
+            sample_ids.append(
+                self.sample(
+                    "bld-library", baseline * (2 if command.mode == "trigger" else 1), "electricity"
+                )
+            )
+        else:
+            for kind, fault, normal in (("temperature", 85, 26), ("power", 110, 45)):
+                sample_ids.append(
+                    self.sample(
+                        "dev-library-" + kind, fault if command.mode == "trigger" else normal, kind
+                    )
+                )
+        return self.record(command.operation_id, scenario, payload, sample_ids)

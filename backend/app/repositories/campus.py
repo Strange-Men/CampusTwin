@@ -1,7 +1,17 @@
+from datetime import datetime
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.domain.models import Alert, Building, Campus, Device, EnergyReading, SimulatorState
+from app.domain.models import (
+    Alert,
+    Building,
+    Campus,
+    Device,
+    EnergyReading,
+    SimulatorState,
+    Telemetry,
+)
 
 
 class CampusRepository:
@@ -28,13 +38,19 @@ class CampusRepository:
             or 0
         )
 
-    def energy_sum(self, kind: str) -> float:
-        return float(
-            self.session.scalar(
-                select(func.sum(EnergyReading.value)).where(EnergyReading.kind == kind)
+    def energy_sum(self, kind: str, start: datetime, end: datetime) -> float | None:
+        value = self.session.scalar(
+            select(func.sum(EnergyReading.value)).where(
+                EnergyReading.kind == kind,
+                EnergyReading.quality == "good",
+                EnergyReading.timestamp > start,
+                EnergyReading.timestamp <= end,
             )
-            or 0
         )
+        return round(float(value), 2) if value is not None else None
 
     def simulator(self) -> SimulatorState | None:
         return self.session.get(SimulatorState, "main")
+
+    def sample_revision(self) -> int:
+        return self.session.scalar(select(func.max(Telemetry.id))) or 0
