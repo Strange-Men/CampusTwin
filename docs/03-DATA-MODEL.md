@@ -1,0 +1,72 @@
+# 数据模型与数据字典
+
+Schema 唯一来源为 `backend/app/domain/models.py` 与显式迁移 `0001`；本文件列出同一结构。默认库 `backend/campustwin.db`。SQLite 外键强制开启，删除默认 RESTRICT；重置在单事务按依赖逆序执行。
+
+```mermaid
+erDiagram
+  Campus ||--o{ Building : contains
+  DigitalObject ||--o| Building : identifies
+  DigitalObject ||--o| Device : identifies
+  Building ||--o{ Device : contains
+  DigitalObject ||--o{ Telemetry : samples
+  Building ||--o{ EnergyReading : consumes
+  DigitalObject ||--o{ Alert : triggers
+  Alert ||--o{ AlertAction : records
+  Building ||--o{ EmergencyEvent : locates
+  EmergencyEvent ||--o{ SimulationRun : simulates
+  Campus ||--o{ NavigationNode : contains
+  Building o|--o{ NavigationNode : anchors
+  NavigationNode ||--o{ NavigationEdge : starts
+  NavigationNode ||--o{ NavigationEdge : ends
+```
+
+## 通用约定
+
+字符串主键长度 64，稳定且不可用名称代替。建筑 `bld-*`、设备 `dev-*`，分别与 digital_objects 的 PK/FK 同值；kind 由应用初始化保证一致。整数 ID 为 SQLite 自动增长代理键。除下表显式 `?` 外字段非空。时间为带时区输入、数据库存 UTC、API 返回 ISO 8601，UI 为 Asia/Shanghai；`UTCDateTime` 拒绝无时区写入。
+
+平面 X/Z、尺寸、距离和风险半径均为米；Y 向上，不含真实地理坐标。功率 kW 为瞬时值，电量 kWh 与水量 m3 为截至 timestamp 的一小时区间用量，不能相加混用。人数 person 为非负整数；温度 degC。M0 模拟传感器数值均非负；扩展负温度指标时需明确修改契约及约束。
+
+## 字段字典
+
+| 表 / 实体                         | 字段与类型                                                                                                                                                    | 引用与含义                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| campuses / Campus                 | id str64 PK；name str120；timezone str40                                                                                                                      | 默认 Asia/Shanghai                                                        |
+| digital_objects / DigitalObject   | id str64 PK；kind str16                                                                                                                                       | building / device，统一对象注册表                                         |
+| buildings / Building              | id str64 PK/FK；campus_id str64 FK；name str120；category str40；description str500                                                                           | 引用 digital_objects、campuses；中文展示名不作为键                        |
+| buildings                         | floors int；capacity int；x/z/width/depth/height float                                                                                                        | 楼层/容量正数；尺寸正数；XZ 示意位置                                      |
+| buildings                         | occupancy int；status str16；updated_at UTC datetime                                                                                                          | 当前人数、状态、最近一次有效映射时间                                      |
+| devices / Device                  | id str64 PK/FK；building_id str64 FK；name str120；kind str40；status str16                                                                                   | 引用 digital_objects、buildings；kind 为 temperature / power（M0）        |
+| telemetry / Telemetry             | id int PK；source str40；object_id str64 FK；metric str40；value float；unit str20；timestamp UTC datetime；quality str16                                     | 引用 digital_objects；原始统一样本记录                                    |
+| energy_readings / EnergyReading   | id int PK；building_id str64 FK；kind str20；value float；unit str20；timestamp UTC datetime；source str40                                                    | 引用 buildings；小时区间用量，非累计表计                                  |
+| alerts / Alert                    | id str64 PK；object_id str64 FK；rule_code str64；severity str16；status str20；message/suggestion str500；created_at UTC datetime；resolved_at? UTC datetime | 引用 digital_objects；规则与建议为事件快照                                |
+| alert_actions / AlertAction       | id int PK；alert_id str64 FK；action str20；note str500；actor str80；created_at UTC datetime                                                                 | 引用 alerts；原型 actor 为演示操作者标识，不储存真实姓名                  |
+| emergency_events / EmergencyEvent | id str64 PK；building_id str64 FK；kind str20；status str20；risk_radius float；created_at UTC datetime                                                       | 引用 buildings；仅 fire；半径正数                                         |
+| simulation_runs / SimulationRun   | id str64 PK；event_id str64 FK；seed int；status str20；result JSON；created_at UTC datetime                                                                  | 引用 emergency_events；后续 result 存路径、代价、建议、阻断节点或失败原因 |
+| navigation_nodes / NavigationNode | id str64 PK；campus_id str64 FK；building_id? str64 FK；name str120；x/z float；is_exit bool                                                                  | building_id 允许集合点为空；室外示意导航                                  |
+| navigation_edges / NavigationEdge | id str64 PK；from_node_id/to_node_id str64 FK；distance float；accessible bool                                                                                | 引用 navigation_nodes；有向边，反向需另记；距离正数、禁止自环             |
+
+## 状态、索引和约束
+
+| 对象           | 数据库 CHECK / UNIQUE / 索引                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| DigitalObject  | kind ∈ building/device                                                                                                                 |
+| Building       | status ∈ normal/warning/critical/offline；capacity/floors/尺寸 >0，occupancy ≥0；campus_id 索引                                        |
+| Device         | status ∈ normal/fault/offline/maintenance；building_id 索引                                                                            |
+| Telemetry      | quality ∈ good/suspect/bad，value ≥0；唯一(source,object_id,metric,timestamp)；索引(object_id,metric,timestamp)                        |
+| EnergyReading  | kind ∈ electricity/water，value ≥0；electricity 对应 kWh、water 对应 m3；唯一(building_id,kind,timestamp)；索引(building_id,timestamp) |
+| Alert          | severity ∈ warning/critical；status ∈ open/acknowledged/resolved；索引 object_id、(status,created_at)                                  |
+| AlertAction    | action ∈ acknowledge/resolve/comment；alert_id 索引                                                                                    |
+| EmergencyEvent | kind=fire，status ∈ active/closed，risk_radius >0；building_id 索引                                                                    |
+| SimulationRun  | status ∈ pending/completed/failed；event_id 索引                                                                                       |
+| NavigationNode | campus_id、building_id 索引                                                                                                            |
+| NavigationEdge | 唯一(from_node_id,to_node_id)，distance >0，from ≠ to；两端 FK 分别索引                                                                |
+
+适配层额外保证：仅 simulator；occupancy/person 只属于建筑，temperature/degC、power/kW 只属于设备；有限数、时间含时区、人数为整数。相同采样键相同内容幂等，内容冲突 409。good 且不早于对象当前时间的 occupancy 才更新建筑；其他样本存档不映射。M0 不执行风险状态变更。
+
+M1 告警转换拟定 open → acknowledged → resolved；未解除风险不可解决，相同规则/对象只允许一个活动告警。此业务约束须在 M1 增加事务、并发去重和测试，M0 只有 schema，没有告警写 API。离线超时、故障映射与导航图的校园一致性也在各所属里程碑实施。
+
+## 初始化
+
+`alembic upgrade head` 创建 12 张领域表及 alembic_version。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、18 遥测、288 小时能耗记录（6×24×2）、7 节点、6 有向边；告警、操作、事件和推演为空。
+
+M0 导航星形图仅为数据结构验证；M3 加入绕行节点及风险阻断图后才能宣称火灾疏散已完成。重复 Seed 不修改数据；`python scripts/manage.py reset` 同事务恢复。迁移升降级、FK、单位和状态约束有实际测试。

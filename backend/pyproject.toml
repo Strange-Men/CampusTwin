@@ -1,0 +1,35 @@
+[project]
+name = "campustwin-backend"
+version = "0.1.0"
+description = "CampusTwin modular monolith"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.121.2",
+  "uvicorn[standard]==0.38.0",
+  "pydantic==2.12.4",
+  "pydantic-settings==2.12.0",
+  "sqlalchemy==2.0.44",
+  "alembic==1.17.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.0.1", "httpx==0.28.1", "ruff==0.14.6", "mypy==1.18.2", "psutil==7.1.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.uv]
+package = false
