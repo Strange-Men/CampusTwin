@@ -18,24 +18,41 @@ export function useSnapshot() {
           if (e.name !== "AbortError") setError(e.message);
         });
     void refresh();
-    const source = new EventSource("/api/v1/events");
-    source.addEventListener("snapshot", (event: MessageEvent<string>) => {
-      try {
-        const body = JSON.parse(event.data) as Envelope<Snapshot>;
-        update(body.data);
-        setError("");
-        setConnection("SSE 已连接");
-      } catch {
-        setError("状态数据格式错误");
-      }
-    });
-    source.addEventListener("unavailable", () => {
-      setConnection("数据未就绪");
-      void refresh();
-    });
-    source.onerror = () => setConnection("轮询降级 · 5s");
+    let lastSnapshotAt = performance.now();
+    const connect = () => {
+      const stream = new EventSource("/api/v1/events");
+      stream.addEventListener("snapshot", (event: MessageEvent<string>) => {
+        try {
+          const body = JSON.parse(event.data) as Envelope<Snapshot>;
+          update(body.data);
+          lastSnapshotAt = performance.now();
+          setError("");
+          setConnection("SSE 已连接");
+        } catch {
+          setError("状态数据格式错误");
+        }
+      });
+      stream.addEventListener("unavailable", () => {
+        setConnection("数据未就绪");
+        void refresh();
+      });
+      stream.onerror = () => setConnection("轮询降级 · 5s");
+      return stream;
+    };
+    let source = connect();
     const timer = setInterval(() => {
-      if (source.readyState !== EventSource.OPEN) void refresh();
+      // Some proxies keep a broken stream OPEN. Three missed 3s snapshots
+      // require a new stream rather than trusting readyState indefinitely.
+      const stale = performance.now() - lastSnapshotAt > 9000;
+      if (
+        source.readyState === EventSource.CLOSED ||
+        (source.readyState === EventSource.OPEN && stale)
+      ) {
+        source.close();
+        setConnection("轮询降级 · 5s");
+        source = connect();
+      }
+      if (source.readyState !== EventSource.OPEN || stale) void refresh();
     }, 5000);
     return () => {
       controller.abort();

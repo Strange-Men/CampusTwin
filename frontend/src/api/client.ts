@@ -101,11 +101,28 @@ export async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
 }
 
 async function request<T>(path: string, options: RequestInit): Promise<T> {
-  const response = await fetch(`/api/v1${path}`, {
-    ...options,
-    headers: { Accept: "application/json", ...options.headers },
+  let response: Response;
+  try {
+    response = await fetch("/api/v1" + path, {
+      ...options,
+      headers: { Accept: "application/json", ...options.headers },
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    throw new ApiError(
+      "NETWORK_UNAVAILABLE",
+      "无法连接数据服务，请检查 API 是否运行",
+      "",
+    );
+  }
+  const body = await response.json().catch((error: unknown) => {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    throw new ApiError(
+      "INVALID_RESPONSE",
+      "数据服务响应不可用，请稍后重试",
+      "",
+    );
   });
-  const body = await response.json();
   if (!response.ok)
     throw new ApiError(
       body.error?.code || "HTTP_ERROR",
