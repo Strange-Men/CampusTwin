@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Alert, ConfigProvider, Spin, Tag, theme } from "antd";
+import { Alert, Button, ConfigProvider, Spin, Tag, theme } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import { type GuidePlan } from "./api/client";
+import { AdminAccess } from "./components/AdminAccess";
 import { SimulatorBar } from "./components/SimulatorBar";
 import { ObjectPanel } from "./components/ObjectPanel";
 import { ScenePanel } from "./components/ScenePanel";
@@ -53,7 +54,7 @@ export default function App() {
   const [path, setPath] = useState(
     location.pathname === "/" ? "/overview" : location.pathname,
   );
-  const { error, connection } = useSnapshot();
+  const { error, connection, suspended, retry } = useSnapshot();
   const guide = useResource<GuidePlan>(
     path === "/guide" ? "/guide" : null,
     snapshot
@@ -163,7 +164,7 @@ export default function App() {
           <div className="header-right">
             <Tag color="gold">模拟数据</Tag>
             <span>{connection}</span>
-            <b>DEMO</b>
+            <AdminAccess />
           </div>
         </header>
         <nav className="navigation" aria-label="功能模块">
@@ -201,12 +202,34 @@ export default function App() {
               <small>Asia/Shanghai · UTC+08:00</small>
             </div>
           </div>
+          {suspended && (
+            <Alert
+              type="info"
+              showIcon
+              title={
+                suspended === "hidden"
+                  ? "页面隐藏后已暂停数据连接"
+                  : "120秒无操作，已暂停数据连接"
+              }
+              description="保留最后一次真实快照。恢复后重新读取服务端数据。"
+              action={
+                <Button size="small" onClick={retry}>
+                  恢复数据连接
+                </Button>
+              }
+            />
+          )}
           {error && (
             <Alert
               type="error"
               showIcon
               title="数据服务暂不可用"
               description={error}
+              action={
+                <Button size="small" onClick={retry}>
+                  重试连接
+                </Button>
+              }
             />
           )}
           {!route && (
@@ -215,7 +238,12 @@ export default function App() {
           {!snapshot ? (
             <div className="loading">
               <Spin size="large" />
-              <p>正在读取校园数字对象…</p>
+              <p>
+                {suspended
+                  ? "数据连接已暂停"
+                  : "正在读取校园数字对象；免费服务冷启动可能需要约1分钟，最长等待75秒。"}
+              </p>
+              {!suspended && <Button onClick={retry}>重试连接</Button>}
             </div>
           ) : (
             <>

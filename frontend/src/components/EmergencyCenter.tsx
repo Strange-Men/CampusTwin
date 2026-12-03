@@ -1,3 +1,4 @@
+import { useCanWrite } from "../state/auth";
 import { useRef, useState } from "react";
 import {
   Alert,
@@ -24,6 +25,7 @@ export function EmergencyCenter({
 }: {
   onOpenSafety: () => void;
 }) {
+  const canWrite = useCanWrite();
   const { snapshot, runId, selectRun, update, select } = useCampus();
   const resultRef = useRef<HTMLDivElement>(null);
   const [buildingId, setBuildingId] = useState("bld-library");
@@ -162,19 +164,22 @@ export function EmergencyCenter({
           danger
           type="primary"
           loading={pending}
-          disabled={!!active}
+          disabled={!canWrite || pending || !!active}
           onClick={() => void act("trigger")}
         >
           触发模拟火灾 D05
         </Button>
         <Button
           loading={pending}
-          disabled={!active}
+          disabled={!canWrite || pending || !active}
           onClick={() => void act("rerun")}
         >
           按当前参数重新推演
         </Button>
-        <Button disabled={pending || !active} onClick={() => void act("close")}>
+        <Button
+          disabled={!canWrite || pending || !active}
+          onClick={() => void act("close")}
+        >
           结束所选建筑事件
         </Button>
         <Button

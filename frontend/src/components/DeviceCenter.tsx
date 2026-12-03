@@ -1,3 +1,4 @@
+import { useCanWrite } from "../state/auth";
 import { useState } from "react";
 import {
   Alert,
@@ -33,6 +34,7 @@ const statusText = {
 const qualityText = { good: "有效", bad: "无效", suspect: "存疑" };
 
 export function DeviceCenter({ onOpenSafety }: { onOpenSafety: () => void }) {
+  const canWrite = useCanWrite();
   const { snapshot, selectedId, select, focus, update } = useCampus();
   const [status, setStatus] = useState("all");
   const [deviceId, setDeviceId] = useState<string>();
@@ -93,11 +95,15 @@ export function DeviceCenter({ onOpenSafety }: { onOpenSafety: () => void }) {
             type="primary"
             danger
             loading={pending}
+            disabled={!canWrite}
             onClick={() => void scenario("trigger")}
           >
             模拟设备故障 D04
           </Button>
-          <Button disabled={pending} onClick={() => void scenario("recover")}>
+          <Button
+            disabled={!canWrite || pending}
+            onClick={() => void scenario("recover")}
+          >
             恢复图书馆设备
           </Button>
         </Space>

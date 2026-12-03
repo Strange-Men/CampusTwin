@@ -27,6 +27,7 @@ export default defineConfig({
     },
     {
       command: "pnpm --filter frontend dev",
+      env: { VITE_API_BASE_URL: "", API_PROXY_TARGET: "http://127.0.0.1:8000" },
       url: "http://127.0.0.1:5173",
       reuseExistingServer: false,
       timeout: 120000,

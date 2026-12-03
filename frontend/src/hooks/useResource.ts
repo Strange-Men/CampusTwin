@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, get } from "../api/client";
+import { timedController } from "../api/timeout";
+import { useActivity } from "../state/activity";
 
 export function useResource<T>(path: string | null, refresh = "") {
+  const { suspended, revision } = useActivity();
   const [attempt, setAttempt] = useState(0);
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   const key = (path || "") + "|" + refresh + "|" + attempt;
@@ -11,14 +14,14 @@ export function useResource<T>(path: string | null, refresh = "") {
     error?: string;
   }>({ key: "" });
   useEffect(() => {
-    if (!path) return;
-    const controller = new AbortController();
+    if (!path || suspended) return;
+    const { controller, finish } = timedController();
     get<T>(path, controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) setResult({ key, data });
       })
       .catch((e: Error) => {
-        if (!controller.signal.aborted && e.name !== "AbortError")
+        if (e.name !== "AbortError")
           setResult({
             key,
             error:
@@ -26,14 +29,20 @@ export function useResource<T>(path: string | null, refresh = "") {
                 ? e.message + "（" + e.requestId + "）"
                 : e.message,
           });
-      });
-    return () => controller.abort();
-  }, [path, key]);
+      })
+      .finally(finish);
+    return () => {
+      controller.abort();
+      finish();
+    };
+  }, [path, key, suspended, revision]);
   return {
     reload,
     data: result.key === key ? result.data : undefined,
     error: result.key === key ? result.error : undefined,
     loading:
-      Boolean(path) && (result.key !== key || (!result.data && !result.error)),
+      !suspended &&
+      Boolean(path) &&
+      (result.key !== key || (!result.data && !result.error)),
   };
 }

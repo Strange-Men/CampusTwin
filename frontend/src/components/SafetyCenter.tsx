@@ -1,3 +1,4 @@
+import { useCanWrite } from "../state/auth";
 import { OccupancyChart } from "./OccupancyChart";
 import { useState } from "react";
 import {
@@ -29,6 +30,7 @@ const actionText = {
 import { formatTime } from "../time";
 
 export function SafetyCenter() {
+  const canWrite = useCanWrite();
   const { snapshot, update, select, focus } = useCampus();
   const [status, setStatus] = useState("active");
   const [objectId, setObjectId] = useState<string>();
@@ -83,11 +85,15 @@ export function SafetyCenter() {
             type="primary"
             danger
             loading={pending}
+            disabled={!canWrite}
             onClick={() => void trigger("trigger")}
           >
             模拟人流超限 D02
           </Button>
-          <Button disabled={pending} onClick={() => void trigger("recover")}>
+          <Button
+            disabled={!canWrite || pending}
+            onClick={() => void trigger("recover")}
+          >
             恢复图书馆人数
           </Button>
         </Space>
@@ -252,7 +258,12 @@ export function SafetyCenter() {
             <Space className="filter-row" wrap>
               <Button
                 type="primary"
-                disabled={pending || current.status !== "open" || !note.trim()}
+                disabled={
+                  !canWrite ||
+                  pending ||
+                  current.status !== "open" ||
+                  !note.trim()
+                }
                 onClick={() =>
                   void operate("/alerts/" + current.id + "/actions", {
                     action: "acknowledge",
@@ -264,6 +275,7 @@ export function SafetyCenter() {
               </Button>
               <Button
                 disabled={
+                  !canWrite ||
                   pending ||
                   current.status !== "acknowledged" ||
                   current.condition_active ||
@@ -280,7 +292,10 @@ export function SafetyCenter() {
               </Button>
               <Button
                 disabled={
-                  pending || current.status === "resolved" || !note.trim()
+                  !canWrite ||
+                  pending ||
+                  current.status === "resolved" ||
+                  !note.trim()
                 }
                 onClick={() =>
                   void operate("/alerts/" + current.id + "/actions", {
