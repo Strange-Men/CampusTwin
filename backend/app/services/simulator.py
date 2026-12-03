@@ -1,5 +1,5 @@
 import random
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.orm import Session
 
@@ -12,9 +12,11 @@ from app.domain.contracts import (
 )
 from app.domain.errors import DomainError
 from app.domain.models import DemoOperation, SimulatorState
+from app.infrastructure.config import get_settings
 from app.repositories.alerts import AlertRepository
 from app.repositories.devices import DeviceRepository
 from app.repositories.simulator import SimulatorRepository
+from app.services.capacity import require_room
 from app.services.devices import DEVICE_UNITS
 from app.services.energy import EnergyService
 from app.services.seed import seed
@@ -61,6 +63,11 @@ class SimulatorService:
             sample_ids=sample_ids,
             alert_ids=[a.id for a in AlertRepository(self.session).find("active")],
         )
+        require_room(
+            self.session,
+            "operations",
+            pause_reserve=operation == "control" and payload.get("action") == "pause",
+        )
         self.session.add(
             DemoOperation(
                 id=operation_id,
@@ -101,6 +108,8 @@ class SimulatorService:
         previous = self.replay(command.operation_id, operation, payload)
         if previous:
             return previous
+        if command.action not in ("pause", "reset"):
+            require_room(self.session, "operations")
         state = self.state()
         sample_ids: list[int] = []
         if command.action == "reset":
@@ -130,6 +139,11 @@ class SimulatorService:
                         )
         else:
             state.paused = command.action == "pause"
+            state.lease_expires_at = (
+                datetime.now(UTC) + timedelta(seconds=get_settings().simulation_lease_seconds)
+                if get_settings().cloud and command.action == "resume"
+                else None
+            )
         self.session.flush()
         return self.record(command.operation_id, operation, payload, sample_ids)
 
@@ -140,6 +154,7 @@ class SimulatorService:
         previous = self.replay(command.operation_id, scenario, payload)
         if previous:
             return previous
+        require_room(self.session, "operations")
         state = self.advance_clock()
         sample_ids: list[int] = []
         if scenario == "D02":

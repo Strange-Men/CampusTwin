@@ -231,6 +231,7 @@ class SimulatorState(Base):
     clock: Mapped[datetime] = mapped_column(UTCDateTime())
     paused: Mapped[bool] = mapped_column(default=True)
     step_index: Mapped[int] = mapped_column(Integer, default=0)
+    lease_expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
 
 
 class DemoOperation(Base):
@@ -240,3 +241,11 @@ class DemoOperation(Base):
     payload: Mapped[dict[str, object]] = mapped_column(JSON)
     result: Mapped[dict[str, object]] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+
+
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime(), index=True)

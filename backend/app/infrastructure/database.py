@@ -75,12 +75,16 @@ def begin_write(session: Session) -> None:
     The transaction-scoped advisory lock works with Neon transaction pooling.
     The state row lock also documents and enforces the shared clock boundary.
     """
+    transaction = session.get_transaction()
+    if transaction is not None and session.info.get("write_transaction") is transaction:
+        return
     if session.get_bind().dialect.name == "sqlite":
         session.execute(text("BEGIN IMMEDIATE"))
     else:
         session.execute(text("SET LOCAL statement_timeout = '15000'"))
         session.execute(text("SELECT pg_advisory_xact_lock(1129598547)"))
         session.execute(text("SELECT id FROM simulator_state WHERE id = 'main' FOR UPDATE"))
+    session.info["write_transaction"] = session.get_transaction()
 
 
 def begin_snapshot(session: Session) -> None:
@@ -97,4 +101,12 @@ SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
 def get_session() -> Generator[Session, None, None]:
     with SessionLocal() as session:
-        yield session
+        try:
+            yield session
+        except Exception as exc:
+            from app.services.capacity import CapacityError, pause_after_capacity
+
+            session.rollback()
+            if isinstance(exc, CapacityError):
+                pause_after_capacity(session)
+            raise

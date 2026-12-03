@@ -5,13 +5,15 @@ import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager, suppress
 
-from fastapi import FastAPI, Request, Response
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 
+from app.api.access import require_access
+from app.api.auth import router as auth_router
 from app.api.emergencies import router as emergency_router
 from app.api.routes import router
 from app.domain.contracts import ErrorEnvelope
@@ -27,30 +29,39 @@ logger = logging.getLogger("campustwin")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    from app.infrastructure.simulator_worker import run_simulator
+    from app.api.routes import snapshot
+    from app.infrastructure.simulator_worker import WorkerControl, run_simulator
+    from app.infrastructure.streams import SnapshotHub
 
-    task = asyncio.create_task(run_simulator())
+    control = WorkerControl()
+    app.state.snapshot_hub = SnapshotHub(snapshot, get_settings().stream_limit)
+    task = asyncio.create_task(run_simulator(control))
     try:
         yield
     finally:
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task
+        await app.state.snapshot_hub.close()
 
 
 app = FastAPI(
     lifespan=lifespan,
+    dependencies=[Depends(require_access)],
     title="CampusTwin API",
     version="0.6.0",
     description="模拟数据智慧校园原型；M0 契约",
-    responses={code: {"model": ErrorEnvelope} for code in (404, 409, 422, 500, 503)},
+    responses={
+        code: {"model": ErrorEnvelope} for code in (401, 403, 404, 409, 415, 422, 429, 500, 503)
+    },
 )
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type", "X-Campus-Confirm"],
 )
+app.include_router(auth_router)
 app.include_router(emergency_router)
 app.include_router(router)
 
@@ -59,6 +70,9 @@ app.include_router(router)
 async def trace(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
     request.state.request_id = uuid.uuid4().hex
     started = time.perf_counter()
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in get_settings().cors_origins:
+        return error(request, "ORIGIN_FORBIDDEN", "请求来源不受允许", 403)
     response = await call_next(request)
     response.headers["X-Request-ID"] = request.state.request_id
     logger.info(

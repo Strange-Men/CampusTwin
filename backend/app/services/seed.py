@@ -47,7 +47,8 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
     """One transaction; stable IDs and clock. Existing data is never silently overwritten."""
     if reset:
         for table in reversed(Base.metadata.sorted_tables):
-            session.execute(delete(table))
+            if table.name != "auth_sessions":
+                session.execute(delete(table))
         session.flush()
         session.expunge_all()
         if session.get_bind().dialect.name == "postgresql":
@@ -70,7 +71,14 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
     session.add(Campus(id="campus-demo", name="CampusTwin 示范校园", timezone="Asia/Shanghai"))
     session.flush()
     session.add(
-        SimulatorState(id="main", seed=seed_number, clock=BASE_TIME, paused=True, step_index=0)
+        SimulatorState(
+            id="main",
+            seed=seed_number,
+            clock=BASE_TIME,
+            paused=True,
+            step_index=0,
+            lease_expires_at=None,
+        )
     )
     for bid, name, category, x, z, width, depth, height, floors, capacity, description in BUILDINGS:
         session.add(DigitalObject(id=bid, kind="building"))
@@ -309,6 +317,8 @@ def main() -> None:
     )
     parser.add_argument("--seed", type=int, default=get_settings().demo_seed)
     args = parser.parse_args()
+    if args.reset and get_settings().cloud:
+        parser.error("Cloud reset requires the authenticated API with explicit confirmation")
     with SessionLocal() as session:
         begin_write(session)
         changed = seed(session, args.seed, args.reset)

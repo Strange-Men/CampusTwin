@@ -1,4 +1,3 @@
-import asyncio
 import json
 from collections.abc import AsyncIterator
 from typing import Annotated, Literal
@@ -27,9 +26,10 @@ from app.domain.contracts import (
     TelemetryInput,
 )
 from app.infrastructure.database import SessionLocal, begin_snapshot, begin_write, get_session
+from app.infrastructure.simulator_worker import notify_simulator
 from app.repositories.campus import CampusRepository
 from app.services.alerts import AlertService
-from app.services.campus import CampusService, DomainError
+from app.services.campus import CampusService
 from app.services.devices import DeviceService
 from app.services.emergencies import EmergencyService
 from app.services.energy import EnergyService
@@ -165,6 +165,7 @@ def simulator_action(
 ) -> dict[str, object]:
     result = SimulatorService(session).control(command)
     session.commit()
+    notify_simulator()
     return {"data": result, "request_id": request.state.request_id}
 
 
@@ -183,15 +184,21 @@ def demo_scenario(
     responses={200: {"content": {"text/event-stream": {}}}},
 )
 async def events(request: Request) -> StreamingResponse:
+    hub = request.app.state.snapshot_hub
+    queue = await hub.subscribe()
+
     async def stream() -> AsyncIterator[str]:
-        while not await request.is_disconnected():
-            try:
-                payload = await asyncio.to_thread(snapshot, request.state.request_id)
-                yield f"event: snapshot\ndata: {payload}\n\n"
-            except DomainError:
-                yield "event: unavailable\ndata: {}\n\n"
-                return
-            await asyncio.sleep(3)
+        try:
+            while not await request.is_disconnected():
+                event, data = await queue.get()
+                payload = json.dumps(
+                    {"data": data, "request_id": request.state.request_id}, ensure_ascii=False
+                )
+                yield f"event: {event}\ndata: {payload}\n\n"
+                if event == "unavailable":
+                    return
+        finally:
+            await hub.unsubscribe(queue)
 
     return StreamingResponse(
         stream(),
