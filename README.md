@@ -70,6 +70,8 @@ verify-runtime使用独立数据库和自有进程，保留同一浏览器页面
 
 需要运行中的 Linux Docker Engine 和现代 Docker Compose 插件（支持 up --wait）：
 
+首次使用前在项目根目录执行 `python scripts/manage.py setup`，或在 `.env` 中配置 `CAMPUS_ADMIN_PASSWORD` 与 `CAMPUS_SESSION_SECRET`；Compose 会拒绝缺失的服务器凭证。
+
 ```sh
 docker compose up --build -d --wait
 docker compose logs --tail=80

@@ -74,3 +74,7 @@ M6.2源码已提交e9608580e8fb2849ffa1deff0822a2cbdb251d6e并推送开发分支
 - SSE改为共享快照hub：仅在存在订阅时每3秒查询一次，数据不变发送heartbeat，最多8个订阅，全部断开即停止；暂停的worker等待事件通知，不轮询数据库。
 - 本地证据：新增test_access 14项覆盖访客读/写拒绝、会话过期/撤销/伪造、Origin、JSON、重置确认与限流、容量回滚与暂停、租约、worker暂停与SSE共享/上限/失败；SQLite 111通过+2项PG专属跳过，真实PostgreSQL 113通过，Vitest 36，Playwright 20。完整check与OpenAPI退出码0；同页断连恢复全部true；本机跨源生产构建1项通过；实际Compose生产20项、重启/卷持久化/reset/FK通过（revision 0005）。
 - 未验证：真实Neon休眠与连接恢复、Render冷启动/restart/redeploy、Pages真实跨源、公网六场景与截图。整体继续保持CLOUD_PENDING。
+
+## M6.4/M6.5 远程门禁
+
+代码提交`08c220c`推送后，push与pull_request两次完整CI均通过：[47063500469](https://github.com/Strange-Men/CampusTwin/actions/runs/47063500469)与[47063652219](https://github.com/Strange-Men/CampusTwin/actions/runs/47063652219)，verify与postgres两作业成功。verify实际执行OpenAPI一致性、完整check（含20项Playwright）、verify-runtime与真实Compose；postgres作业执行真实PostgreSQL业务、并发与新增访问/容量测试。CI不包含真实云资源和公网跨源；本机跨源验证单独执行。PR [#7](https://github.com/Strange-Men/CampusTwin/pull/7)已创建，未合并main。

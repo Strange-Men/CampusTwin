@@ -4,19 +4,20 @@
 
 ## 实际执行结果
 
-| 门禁           | 命令 / 范围                                                                                         | 结果与证据                                                                                                                   |
-| -------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 后端全量       | backend/.venv Python -m pytest -q                                                                   | 74通过；真实迁移/Seed临时库、约束/时区/质量/幂等/并发/回滚、告警、能耗/设备、应急/A\*、导览                                  |
-| 前端全量       | pnpm test                                                                                           | 9通过；响应解包/错误码/取消/非JSON/网络错误、共享漫游状态与路线播放                                                          |
-| 浏览器全量     | pnpm test:e2e                                                                                       | 20用例，包含D01—D06、真实WebGL射线、完整处置/恢复、错误/断线/重复/慢帧/1366布局与6张高清原图                                 |
-| 静态与格式     | Ruff check+format、mypy strict、ESLint、tsc、Prettier                                               | 干净检出完整check全部通过，mypy34源文件                                                                                      |
-| 生产构建       | pnpm build                                                                                          | 通过；最大入口420.61kB，Three/图表/页面分包，无提高500kB警告阈值，不据此宣称FPS                                              |
-| OpenAPI        | python scripts/manage.py openapi --test                                                             | 通过；容器实际/openapi.json也与docs/openapi.json精确相等                                                                     |
-| 迁移/Seed/重置 | pytest迁移往返/漂移、CLI/API reset、FK                                                              | 0004、6建筑/12设备/306遥测/288小时用量/17节点/66边，告警/事件/推演为空；已交付0001—0004历史内容未改                          |
-| 同页故障恢复   | python scripts/manage.py verify-runtime                                                             | 启动/停API/降级与错误/重启/SSE恢复/timeOrigin/持久化/重置/停止全部true；[JSON](evidence/runtime.json)                        |
-| 实际Compose    | python scripts/manage.py verify-compose                                                             | 构建/healthy/生产资产代理/契约/API与DB/幂等409/重启/跨down-up卷/重置FK/生产浏览器20项全部通过；[JSON](evidence/compose.json) |
-| 干净远程安装   | 新目录git clone开发分支9faf5b5；空venv/node_modules执行setup/start/restart/stop/reset/openapi/check | 全部通过；完整check的74/9/20及静态/格式/构建，最后git status为空；[JSON](evidence/clean-install.json)                        |
-| 视觉审查       | 实际浏览器1920原图逐张检查，1366六页回归、失败/空/加载/恢复状态                                     | 六张原始PNG、SHA256/尺寸/捕获时间见[manifest](screenshots/manifest.json)；未生成软件效果图                                   |
+| 门禁           | 命令 / 范围                                                                                         | 结果与证据                                                                                                                           |
+| -------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 后端全量       | backend/.venv Python -m pytest -q                                                                   | 74通过；真实迁移/Seed临时库、约束/时区/质量/幂等/并发/回滚、告警、能耗/设备、应急/A\*、导览                                          |
+| 前端全量       | pnpm test                                                                                           | 9通过；响应解包/错误码/取消/非JSON/网络错误、共享漫游状态与路线播放                                                                  |
+| 浏览器全量     | pnpm test:e2e                                                                                       | 20用例，包含D01—D06、真实WebGL射线、完整处置/恢复、错误/断线/重复/慢帧/1366布局与6张高清原图                                         |
+| 静态与格式     | Ruff check+format、mypy strict、ESLint、tsc、Prettier                                               | 干净检出完整check全部通过，mypy34源文件                                                                                              |
+| 生产构建       | pnpm build                                                                                          | 通过；最大入口420.61kB，Three/图表/页面分包，无提高500kB警告阈值，不据此宣称FPS                                                      |
+| OpenAPI        | python scripts/manage.py openapi --test                                                             | 通过；容器实际/openapi.json也与docs/openapi.json精确相等                                                                             |
+| 远程CI         | 08c220c push/PR两次运行                                                                             | 47063500469与47063652219均成功；verify含OpenAPI/check/20项Playwright/runtime/Compose，postgres含真实PostgreSQL全量；CI不含真实云资源 |
+| 迁移/Seed/重置 | pytest迁移往返/漂移、CLI/API reset、FK                                                              | 0004、6建筑/12设备/306遥测/288小时用量/17节点/66边，告警/事件/推演为空；已交付0001—0004历史内容未改                                  |
+| 同页故障恢复   | python scripts/manage.py verify-runtime                                                             | 启动/停API/降级与错误/重启/SSE恢复/timeOrigin/持久化/重置/停止全部true；[JSON](evidence/runtime.json)                                |
+| 实际Compose    | python scripts/manage.py verify-compose                                                             | 构建/healthy/生产资产代理/契约/API与DB/幂等409/重启/跨down-up卷/重置FK/生产浏览器20项全部通过；[JSON](evidence/compose.json)         |
+| 干净远程安装   | 新目录git clone开发分支9faf5b5；空venv/node_modules执行setup/start/restart/stop/reset/openapi/check | 全部通过；完整check的74/9/20及静态/格式/构建，最后git status为空；[JSON](evidence/clean-install.json)                                |
+| 视觉审查       | 实际浏览器1920原图逐张检查，1366六页回归、失败/空/加载/恢复状态                                     | 六张原始PNG、SHA256/尺寸/捕获时间见[manifest](screenshots/manifest.json)；未生成软件效果图                                           |
 
 20是不同浏览器用例数；同一套用例在干净原生服务与Docker生产页面分别执行，不把重复执行计作40种用例。check依次执行所有静态、后端、前端、构建、格式和浏览器检查，任一步失败即退出。
 
@@ -76,6 +77,7 @@ M6.2提交e960858的[CI46873209707](https://github.com/Strange-Men/CampusTwin/ac
 | 浏览器业务     | pnpm test:e2e                                                               | 20通过（约4.3分钟），D01—D06、WebGL、断连恢复与截图断言保留                                                                                                                                           |
 | 静态/类型/构建 | Ruff、ruff format、mypy、ESLint、tsc、Prettier、生产构建                    | 全部通过；mypy 45源文件                                                                                                                                                                               |
 | OpenAPI        | python scripts/manage.py openapi --test                                     | 通过；快照新增/auth/login、/auth/logout、/auth/session                                                                                                                                                |
+| 远程CI         | 08c220c push/PR两次运行                                                     | 47063500469与47063652219均成功；verify含OpenAPI/check/20项Playwright/runtime/Compose，postgres含真实PostgreSQL全量；CI不含真实云资源                                                                  |
 | 完整check      | python scripts/manage.py check                                              | 本轮通过（见下）；执行Ruff、格式、mypy、pytest、lifecycle、ESLint、TS、Vitest、构建、Prettier、20项Playwright                                                                                         |
 | 同页故障恢复   | node scripts/verify-runtime.mjs                                             | 全部true：自有进程启停、API重启、同页SSE恢复、页面保留、持久化、重置、访客写拒绝；snapshot 40次串行p50=17.39ms、p95=64.58ms（含本机代理，不是生产负载基准）                                           |
 | 本机跨源浏览器 | node scripts/verify-cross-origin.mjs                                        | 1通过（20.6秒）；生产静态构建http://localhost:5173直连http://127.0.0.1:8000，访客读取与SSE、管理员登录、D02写入、退出与写禁用均成功，不是Vite同源代理                                                 |
