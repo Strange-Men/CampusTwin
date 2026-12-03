@@ -13,13 +13,29 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "campustwin-verify-" + uuid4().hex[:12]
 REPORT = ROOT / ".runtime/verify-compose.json"
+ADMIN_PASSWORD = "TEST_ONLY_CAMPUS_ADMIN_PASSWORD_12345"
+SESSION_SECRET = "TEST_ONLY_CAMPUS_SESSION_SECRET_1234567890"
+COMPOSE_ENV = {
+    **os.environ,
+    "CAMPUS_ADMIN_USERNAME": "demo-admin",
+    "CAMPUS_ADMIN_PASSWORD": ADMIN_PASSWORD,
+    "CAMPUS_SESSION_SECRET": SESSION_SECRET,
+    **{f"CAMPUS_{name}_LIMIT": "10000" for name in ("LOGIN", "WRITE", "RESET", "READ")},
+}
+TOKEN = ""
 
 
 def compose(*args: str, capture: bool = False) -> str:
     command = ["docker", "compose", "-p", PROJECT, *args]
     print("+", " ".join(command), flush=True)
     result = subprocess.run(
-        command, cwd=ROOT, check=True, text=True, encoding="utf-8", capture_output=capture
+        command,
+        cwd=ROOT,
+        check=True,
+        text=True,
+        encoding="utf-8",
+        capture_output=capture,
+        env=COMPOSE_ENV,
     )
     return result.stdout if capture else ""
 
@@ -28,7 +44,11 @@ def api(path: str, data: dict[str, object] | None = None, expected: int = 200) -
     request = urllib.request.Request(
         "http://127.0.0.1:5173/api/v1" + path,
         data=json.dumps(data).encode() if data else None,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            **({"Authorization": "Bearer " + TOKEN} if TOKEN else {}),
+            **({"X-Campus-Confirm": "reset"} if data and data.get("action") == "reset" else {}),
+        },
     )
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
@@ -60,6 +80,7 @@ print(json.dumps(dict(
 
 
 def main() -> None:
+    global TOKEN
     ROOT.joinpath(".runtime").mkdir(exist_ok=True)
     assert shutil.which("docker"), "Docker Engine + Compose v2 are required"
     assert not ROOT.joinpath(".runtime/processes.json").exists(), (
@@ -74,6 +95,10 @@ def main() -> None:
         owned = True
         compose("up", "--build", "-d", "--wait", "--wait-timeout", "180")
         report["health"] = api("/health")
+        api("/simulator/actions", operation(action="step"), expected=401)
+        login = api("/auth/login", {"username": "demo-admin", "password": ADMIN_PASSWORD})
+        TOKEN = login["token"]
+        report["access_control"] = True
         with urllib.request.urlopen("http://127.0.0.1:8000/openapi.json") as response:
             schema = json.load(response)
         assert schema == json.loads(ROOT.joinpath("docs/openapi.json").read_text(encoding="utf-8"))
@@ -94,7 +119,7 @@ def main() -> None:
             emergency_events=0,
             simulation_runs=0,
         ), baseline
-        assert baseline["revision"] == "0004" and not baseline["foreign_key_errors"]
+        assert baseline["revision"] == "0005" and not baseline["foreign_key_errors"]
         report["baseline"] = baseline
         assert api("/buildings/bld-library")["occupancy"] == 320
         crowd = operation(mode="trigger")
@@ -152,7 +177,7 @@ def main() -> None:
             ],
             cwd=ROOT,
             check=True,
-            env=os.environ.copy(),
+            env=COMPOSE_ENV,
         )
         report["production_browser_regression"] = True
         api("/simulator/actions", operation(action="reset"))
