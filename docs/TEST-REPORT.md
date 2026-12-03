@@ -63,3 +63,24 @@ PG新增验证：UTC偏移及微秒、真实条件唯一索引、全库外键孤
 新的bootstrap在SQLite和真实PostgreSQL各4项定向测试通过：空库迁移/Seed、动态端口真实进程、重复启动不覆盖业务数据、实际停止/重启后保留描述标记、无数据库访问live探针及日志敏感字段排除。完整本地check为SQLite97通过+2项PG专属跳过、Vitest9、原生Playwright20，OpenAPI/静态/类型/格式/构建均通过；实际Compose生产20浏览器及backend重启、down/up卷持久化、Seed/重置/FK与幂等/冲突全部通过。122个源码与配置文件验收前后哈希一致；实际1920×1080应急截图已人工查看。
 
 M6.2提交e960858的[CI46873209707](https://github.com/Strange-Men/CampusTwin/actions/runs/46873209707)两个作业全绿；解码日志核实PG95、SQLite93+2、Vitest9、20原生和20Compose，以及真实原生API重启/同页SSE恢复/持久化。M6.3本地证据不代表Render/Neon公网或实际休眠已经通过。
+
+## M6.4/M6.5 本地回归（2026-12-03）
+
+本轮在M6.4/M6.5收尾源码上执行，保留M5全部业务断言，未降低鉴权或放宽规则。
+
+| 门禁           | 命令 / 范围                                                                 | 实际结果                                                                                                                                                                                              |
+| -------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 后端 SQLite    | backend/.venv Python -m pytest -q                                           | 111通过、2项PG专属跳过；新增test_access 14项，覆盖访客写入拒绝、会话过期/撤销/指纹轮换、Origin/JSON/重置确认、登录/写/读/重置限流、容量回滚与暂停、云端租约、暂停worker不轮询及SSE共享/心跳/上限/故障 |
+| 真实PostgreSQL | 同一pytest，CAMPUS_TEST_POSTGRES_URL指向本地PostgreSQL16.16、随机schema隔离 | 113通过（最终源码518.90秒），包含新增访问与容量测试                                                                                                                                                   |
+| 前端单元       | pnpm test                                                                   | 36通过；base 12、snapshotConnection 6、adminClient 4、auth 5及原有9项                                                                                                                                 |
+| 浏览器业务     | pnpm test:e2e                                                               | 20通过（约4.3分钟），D01—D06、WebGL、断连恢复与截图断言保留                                                                                                                                           |
+| 静态/类型/构建 | Ruff、ruff format、mypy、ESLint、tsc、Prettier、生产构建                    | 全部通过；mypy 45源文件                                                                                                                                                                               |
+| OpenAPI        | python scripts/manage.py openapi --test                                     | 通过；快照新增/auth/login、/auth/logout、/auth/session                                                                                                                                                |
+| 完整check      | python scripts/manage.py check                                              | 本轮通过（见下）；执行Ruff、格式、mypy、pytest、lifecycle、ESLint、TS、Vitest、构建、Prettier、20项Playwright                                                                                         |
+| 同页故障恢复   | node scripts/verify-runtime.mjs                                             | 全部true：自有进程启停、API重启、同页SSE恢复、页面保留、持久化、重置、访客写拒绝；snapshot 40次串行p50=17.39ms、p95=64.58ms（含本机代理，不是生产负载基准）                                           |
+| 本机跨源浏览器 | node scripts/verify-cross-origin.mjs                                        | 1通过（20.6秒）；生产静态构建http://localhost:5173直连http://127.0.0.1:8000，访客读取与SSE、管理员登录、D02写入、退出与写禁用均成功，不是Vite同源代理                                                 |
+| 实际Compose    | python scripts/verify_compose.py                                            | success=true；两镜像实际构建、health、OpenAPI一致、访客写401、API/DB计数、重放/409、backend restart、down/up卷持久化、reset/FK；生产页面20项浏览器通过（2.9分钟），revision 0005                      |
+
+机制说明：故障注入测试改用带合法管理员会话的统一`failing_client`，恢复原500注入和事务回滚断言，没有把预期改成401。`test_access`通过遍历实际写路由参数化验证未授权全部401；拒绝请求前后业务表计数不变。ESLint会话纯度修复改为存储层定时器到期清除会话，并新增单元测试证明到期后不可写。
+
+限制：真实Pages/Render/Neon、自然休眠、公网跨源、Render restart/redeploy与公网截图均未执行；云端Playwright配置在缺少真实URL和凭证时跳过，不构成本轮通过证据。

@@ -56,3 +56,21 @@ M6.2双数据库及M6.3本地生产启动验证已通过，具体范围和结果
 M6.2源码已提交e9608580e8fb2849ffa1deff0822a2cbdb251d6e并推送开发分支；首次M6远程[CI46873209707](https://github.com/Strange-Men/CampusTwin/actions/runs/46873209707)的verify与postgres两作业均成功，已读取完整日志核实测试数量及原生重启/Compose持久化验收。
 
 已接入单进程生产bootstrap、动态PORT、直接连接迁移互斥、幂等Seed、JSON日志白名单及无数据库访问的live探针；Render蓝图Free/单实例/默认域名/关闭自动部署。真实SQLite和PostgreSQL上各4项启动定向测试通过，包含空库初始化和实际进程停止/重启后的持久化。固定122个源码与配置文件后完成完整check/OpenAPI及实际Docker生产产物验证，验收前后哈希一致。SQLite97通过、2项PG专属跳过，Vitest9、原生Playwright20、Compose生产Playwright20均通过；静态/格式/类型/构建全部通过。Compose实际验证新Docker入口、就绪、契约、幂等/409、backend restart与down/up卷持久化、重置和外键。1920×1080真实应急截图已查看，布局和风险/路径正常。尚未创建云资源，整体CLOUD_PENDING。
+
+## M6.4 统一连接与冷启动反馈（本地实现，公网未验证）
+
+- 前端统一API基地址：`VITE_API_BASE_URL`只接受HTTPS Render来源；仅当页面本身是本机HTTP时才允许loopback HTTP；REST与EventSource共用同一`/api/v1`基地址，非法值明确失败。
+- 冷启动：单次REST最长75秒，超时给出中文提示并允许手动重试；快照REST保持单飞；SSE心跳只表示连接存活，不替换业务快照；M5的9秒静默OPEN重建、CLOSED重建和5秒轮询降级全部保留。
+- 页面隐藏或120秒无输入时暂停REST/SSE，保留最后一次真实快照，恢复后重新读取；不以本地数据补齐。
+- Pages构建脚本`scripts/build-cloud.mjs`只允许公开变量`VITE_API_BASE_URL`，要求Render默认HTTPS域名，写入CSP/安全响应头，不创建根`404.html`、Functions或反向代理。
+- 本地证据：Vitest 36项（含base 12、snapshotConnection 6、adminClient 4、auth 5及原有9项）；Playwright 20项；本机跨源生产构建验证见TEST-REPORT。真实Pages/Render未验证，云端Playwright入口在缺少URL时跳过。
+
+## M6.5 访客只读、管理员会话与免费保护（本地实现，公网未验证）
+
+- 服务端统一访问依赖：默认访客只读；所有POST/PUT/PATCH/DELETE（登录除外）要求Bearer；先校验Origin、JSON类型、令牌格式和限流，再进入业务事务；重置额外要求`X-Campus-Confirm: reset`。
+- 会话仅保存令牌HMAC，默认30分钟UTC到期，可退出撤销，凭证轮换后旧会话失效，单进程最多5个；前端只存短期令牌到sessionStorage，密码不落地。
+- 0005新增`auth_sessions`与`simulator_state.lease_expires_at`；Seed与reset保留会话，业务数据清空语义不变。
+- 容量上限：遥测10000、操作1000、历史推演200；超限409并整事务回滚，模拟自动暂停，管理员重置后恢复。云端恢复模拟租约有真实120秒到期时刻，到期自动暂停，不依赖保活Ping。
+- SSE改为共享快照hub：仅在存在订阅时每3秒查询一次，数据不变发送heartbeat，最多8个订阅，全部断开即停止；暂停的worker等待事件通知，不轮询数据库。
+- 本地证据：新增test_access 14项覆盖访客读/写拒绝、会话过期/撤销/伪造、Origin、JSON、重置确认与限流、容量回滚与暂停、租约、worker暂停与SSE共享/上限/失败；SQLite 111通过+2项PG专属跳过，真实PostgreSQL 113通过，Vitest 36，Playwright 20。完整check与OpenAPI退出码0；同页断连恢复全部true；本机跨源生产构建1项通过；实际Compose生产20项、重启/卷持久化/reset/FK通过（revision 0005）。
+- 未验证：真实Neon休眠与连接恢复、Render冷启动/restart/redeploy、Pages真实跨源、公网六场景与截图。整体继续保持CLOUD_PENDING。

@@ -101,8 +101,15 @@ M3 Seed保留6入口、南门及原6条边ID，增加9室外路口、西门、�
 
 ## M6 双数据库适配
 
-运行连接由CAMPUS_DATABASE_URL选择SQLite或PostgreSQL（psycopg）。UTCDateTime在PostgreSQL使用TIMESTAMPTZ，在SQLite保持原无偏移UTC表示。领域表仍14张、迁移head仍0004；0001—0004源文件不改，通过Alembic PostgreSQL实现映射历史SQLite部分索引谓词及0002暂停布尔常量。模型声明同时包含sqlite_where与postgresql_where，活动告警和火灾事件仍受条件唯一约束。
+运行连接由CAMPUS_DATABASE_URL选择SQLite或PostgreSQL（psycopg）。UTCDateTime在PostgreSQL使用TIMESTAMPTZ，在SQLite保持原无偏移UTC表示。领域业务表仍14张；M6.5追加鉴权辅助表与模拟租约列后head为0005。0001—0004源文件不改，通过Alembic PostgreSQL实现映射历史SQLite部分索引谓词及0002暂停布尔常量。模型声明同时包含sqlite_where与postgresql_where，活动告警和火灾事件仍受条件唯一约束。
 
 SQLite写锁保持BEGIN IMMEDIATE；PostgreSQL共享Demo写入先取得事务级advisory lock，再FOR UPDATE锁定simulator_state/main，防止时钟丢失、重复活动告警及reset竞态。读快照为REPEATABLE READ READ ONLY。PostgreSQL重置使用DELETE和同事务ALTER SEQUENCE RESTART，保留回滚能力和确定性采样ID；不使用非事务性setval或破坏MVCC快照的TRUNCATE。
 
 PostgreSQL运行池为3连接+最多2溢出、15秒等待、pre*ping与240秒回收；不自动重试有副作用的业务请求。真实数据库测试每例创建随机ct_test*前缀schema，结束仅删除自身schema；通过CAMPUS_TEST_POSTGRES_URL启用，未配置时保留原SQLite隔离测试。
+
+## M6 管理员会话与模拟租约（0005）
+
+- auth_sessions：token_hash str64 PK（会话令牌的HMAC-SHA256，不保存明文）；fingerprint str64（当前管理员账号与密码的HMAC指纹，凭证轮换后旧会话自动失效）；created_at UTC；expires_at UTC（有索引）。单进程最多保留5个会话，登录时清理过期和其他指纹的会话；退出删除对应行。
+- simulator_state新增lease_expires_at UTC?：云端管理员恢复模拟时写入真实到期时刻；worker到期自动暂停并清空租约，本地模式保持为空，暂停/恢复/重置的既有语义不变。
+- 重置仍按FK逆序清空业务表，但保留auth_sessions，重置不会使当前管理员登出；Seed同样跳过该表。鉴权表不参与六模块业务计数，D01—D06的数据断言不变。
+- 0005只追加列和表，不改写0001—0004；SQLite与PostgreSQL均通过同一迁移链，UTC类型与既有UTCDateTime一致。

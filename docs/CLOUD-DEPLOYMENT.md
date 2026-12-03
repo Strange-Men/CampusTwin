@@ -30,7 +30,19 @@ Render 免费小时由工作区共享，不能假设已有工作区有足够额�
 4. Pages使用公开的Render HTTPS服务地址构建；此地址可公开，所有凭证仅在服务端。
 5. 验证公网六模块、鉴权、SSE/REST恢复、实际休眠唤醒、Render重启/重部署后的Neon数据与截图。全部通过才发布v0.7.0。
 
-完整环境变量、故障排查、重置与回滚操作在实现验证后补齐；目前未验证。
+Pages构建使用根目录 `pnpm build:cloud`（等价于 `node scripts/build-cloud.mjs`）：只允许公开变量 `VITE_API_BASE_URL`，要求HTTPS Render默认域名，执行TypeScript检查、生产构建并写入CSP/安全响应头；不创建根`404.html`以保留SPA路由，不生成Functions或反向代理。缺少或非法变量时构建直接失败。
+
+### 管理员与保护（本地已实现，公网待验收）
+
+- 访问者无需登录即可读取六模块；管理员在页头登录后执行模拟、告警处置、火灾推演和重置。会话默认30分钟，可退出即时撤销；凭证只来自服务端环境变量，前端仅保存短期令牌到`sessionStorage`。
+- 重置必须通过带会话的API并携带`X-Campus-Confirm: reset`；云端CLI `python -m app.services.seed --reset` 被拒绝。重置保留管理员会话，影响所有访客。
+- 写请求校验Origin、JSON类型、令牌和限流；拒绝发生在业务事务之前，数据库不变。
+- 暂停模拟后worker不再轮询数据库；页面隐藏或120秒无输入停止REST/SSE。容量到顶时写入409并暂停模拟，管理员重置后恢复。云端恢复模拟有120秒租约，到期自动暂停，禁止任何保活Ping。
+- 公网验收入口：`pnpm exec playwright test --config playwright.cloud.config.ts`，需要`CAMPUS_CLOUD_PAGE_URL`、`CAMPUS_CLOUD_API_URL`、`CAMPUS_CLOUD_ADMIN_USERNAME`、`CAMPUS_CLOUD_ADMIN_PASSWORD`；可选`CAMPUS_CLOUD_CAPTURE=1`把六模块截图写入被忽略的`.runtime/cloud-shots/`。该配置关闭trace/video/storageState，避免真实凭证落盘。未配置时用例跳过，不构成公网通过证据。
+
+### 尚未验证
+
+真实Pages/Render/Neon资源尚未创建；自然休眠与唤醒、Neon连接恢复、Render restart与redeploy持久化、真实跨源浏览器安全反例、公网六场景原图均未执行。故障排查、回滚与额度核对步骤将在真实部署时按实际平台界面补充并记录，不得提前写成已完成。
 
 ## 后端启动与配置（M6.3）
 
@@ -38,18 +50,30 @@ Render 免费小时由工作区共享，不能假设已有工作区有足够额�
 
 Render探针设为 **/api/v1/live**，只验证应用进程，不访问数据库；**/api/v1/health**验证实际数据库、迁移及业务初始化，供人工/API验收。暂停模拟及SSE订阅预算另在M6.5实现，当前不能据此宣称Neon已经可空闲休眠。云日志使用JSON字段白名单，不记录请求正文、Authorization、连接串、查询参数或异常正文；未知路由日志只记unmatched。
 
-| 环境变量                      | 平台与取值                                                                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| CAMPUS_DEPLOYMENT             | Render设为cloud；即使忘记此项，检测到RENDER=true也禁止SQLite回退                                                                     |
-| CAMPUS_DATABASE_URL           | Render私密变量：Neon同一数据库的-pooler运行连接，PostgreSQL URL，sslmode=require或verify-full；建议保留控制台channel_binding=require |
-| CAMPUS_MIGRATION_DATABASE_URL | Render私密变量：上述同一端点/数据库的直接连接，不含-pooler，TLS必需；仅用于Alembic与初始化                                           |
-| CAMPUS_CORS_ORIGINS           | Render：JSON数组，仅实际Pages HTTPS来源，无通配符、路径或尾斜杠                                                                      |
-| CAMPUS_ADMIN_USERNAME         | Render：默认demo-admin；单一演示管理员角色                                                                                           |
-| CAMPUS_ADMIN_PASSWORD         | Render私密变量：至少20字符，禁止VITE\_前缀或打包到前端                                                                               |
-| CAMPUS_SESSION_SECRET         | Render私密变量：至少32字符；蓝图generateValue生成，禁止客户端使用                                                                    |
-| CAMPUS_LOG_LEVEL              | Render：INFO                                                                                                                         |
-| PORT                          | Render平台提供；不得绑定127.0.0.1，程序支持动态端口                                                                                  |
-| VITE_API_BASE_URL             | Pages公开构建变量：Render服务HTTPS来源；本地为空保持/api代理。前端适配在M6.4实现                                                     |
+| 环境变量                        | 平台与取值                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| CAMPUS_DEPLOYMENT               | Render设为cloud；即使忘记此项，检测到RENDER=true也禁止SQLite回退                                                                     |
+| CAMPUS_DATABASE_URL             | Render私密变量：Neon同一数据库的-pooler运行连接，PostgreSQL URL，sslmode=require或verify-full；建议保留控制台channel_binding=require |
+| CAMPUS_MIGRATION_DATABASE_URL   | Render私密变量：上述同一端点/数据库的直接连接，不含-pooler，TLS必需；仅用于Alembic与初始化                                           |
+| CAMPUS_CORS_ORIGINS             | Render：JSON数组，仅实际Pages HTTPS来源，无通配符、路径或尾斜杠                                                                      |
+| CAMPUS_ADMIN_USERNAME           | Render：默认demo-admin；单一演示管理员角色                                                                                           |
+| CAMPUS_ADMIN_PASSWORD           | Render私密变量：至少20字符，禁止VITE\_前缀或打包到前端                                                                               |
+| CAMPUS_SESSION_SECRET           | Render私密变量：至少32字符；蓝图generateValue生成，禁止客户端使用                                                                    |
+| CAMPUS_LOG_LEVEL                | Render：INFO                                                                                                                         |
+| PORT                            | Render平台提供；不得绑定127.0.0.1，程序支持动态端口                                                                                  |
+| VITE_API_BASE_URL               | Pages公开构建变量：Render服务HTTPS来源；本地为空保持/api代理。只允许HTTPS、无凭证/路径/查询                                          |
+| CAMPUS_SESSION_MINUTES          | Render：管理员会话分钟数，默认30，范围1—60                                                                                           |
+| CAMPUS_LOGIN_LIMIT              | Render：每来源每分钟登录次数，默认5                                                                                                  |
+| CAMPUS_WRITE_LIMIT              | Render：每来源每分钟写请求，默认60                                                                                                   |
+| CAMPUS_RESET_LIMIT              | Render：每来源每分钟重置次数，默认3                                                                                                  |
+| CAMPUS_READ_LIMIT               | Render：每来源每分钟读请求，默认120                                                                                                  |
+| CAMPUS_TELEMETRY_LIMIT          | Render：遥测行数上限，默认10000                                                                                                      |
+| CAMPUS_OPERATION_LIMIT          | Render：操作记录上限，默认1000                                                                                                       |
+| CAMPUS_HISTORY_LIMIT            | Render：推演历史上限，默认200                                                                                                        |
+| CAMPUS_SIMULATION_LEASE_SECONDS | Render：恢复模拟租约秒数，默认120，范围15—300                                                                                        |
+| CAMPUS_STREAM_LIMIT             | Render：并发SSE订阅上限，默认8                                                                                                       |
+
+限流为单进程内存窗口，单实例Render下有效；忽略`X-Forwarded-For`等代理头，按平台看到的来源地址计数。扩容多实例前必须改为共享存储，否则各实例独立计数。
 
 render.yaml固定Free、单实例、Oregon、Dockerfile与存活探针，自动部署关闭以免半成品上线。部署时仅在新建CampusTwin项目中创建资源；先核对同名资源归属，不能让蓝图绑定未知既有服务。最终合并后将本项目服务切至main并手动部署指定提交。配置来源：[官方蓝图规范](https://render.com/docs/blueprint-spec)、[官方JSON Schema](https://render.com/schema/render.yaml.json)、[Web Service端口要求](https://render.com/docs/web-services)。这些配置通过不等同于Render公网验收。
 

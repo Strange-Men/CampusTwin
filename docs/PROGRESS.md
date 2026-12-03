@@ -4,7 +4,7 @@ M5 已封板：main/v0.6.0=772abe31d58b416f69aca8685d902138429172d7，[合并后
 
 **当前 M6：IN_PROGRESS / CLOUD_PENDING**，开发分支 codex/m6-cloud-deployment。按用户M6授权，在保留六模块和D01—D06的基础上适配Cloudflare Pages Free、Render Free和Neon Free。公网验收前不标记完成、不发布v0.7.0。详见[M6阶段记录](M6-REPORT.md)与[云部署说明](CLOUD-DEPLOYMENT.md)。
 
-M6.1审计已提交054a7c9；M6.2本地双数据库门禁通过：真实PostgreSQL16.16的95项、SQLite93项+2项PG专属跳过、Vitest9和Playwright20，以及完整check/OpenAPI/构建均通过。116个源码文件在验收前后哈希一致，历史迁移未改。M6.2提交e960858已推开发分支，完整CI46873209707已全绿，PG95/SQLite93+2/9/20原生/20Compose及真实恢复日志已核实。M6.3本地生产启动验收完成：SQLite/PG各4项真实启动测试、完整check（97+2/9/20）、OpenAPI、实际Compose生产20及重启/卷持久化通过，122源码哈希一致。下一步并行实现M6.4公网前端连接与M6.5后端权限/免费保护；实际公网验收仍未完成。
+M6.1审计已提交054a7c9；M6.2本地双数据库门禁通过：真实PostgreSQL16.16的95项、SQLite93项+2项PG专属跳过、Vitest9和Playwright20，以及完整check/OpenAPI/构建均通过。116个源码文件在验收前后哈希一致，历史迁移未改。M6.2提交e960858已推开发分支，完整CI46873209707已全绿，PG95/SQLite93+2/9/20原生/20Compose及真实恢复日志已核实。M6.3本地生产启动验收完成：SQLite/PG各4项真实启动测试、完整check（97+2/9/20）、OpenAPI、实际Compose生产20及重启/卷持久化通过，122源码哈希一致。M6.3提交0039ac3已推送开发分支，CI运行47055027396的verify与postgres两作业均成功。M6.4/M6.5本地实现与回归已完成：访客只读、管理员短期可撤销会话、Bearer写保护、Origin/JSON/重置确认、登录/写/读/重置限流、容量上限与自动暂停、云端模拟租约、SSE共享快照与心跳、暂停worker零轮询、页面隐藏/闲置断连、统一HTTPS API地址与75秒冷启动反馈；SQLite 111通过+2项PG专属跳过、真实PostgreSQL 113通过、Vitest 36、Playwright 20；完整check与OpenAPI退出码0，本机跨源生产构建1项通过，verify-runtime全项true，实际Compose生产20项与重启/卷持久化/reset/FK通过。真实Pages/Render/Neon、休眠恢复与公网截图仍未执行，整体保持CLOUD_PENDING。
 
 功能验收提交9faf5b59ca5aded13c9bfe2963641f5cd7cdb4a7，六模块共享数据/告警/三维，M5本机、实际Docker、干净远程检出全部门禁已通过。最终远程CI、审查、合并和版本发布以[M5 PR #6当前HEAD的Checks](https://github.com/Strange-Men/CampusTwin/pull/6/checks)及标签v0.6.0为准；这些发布动作必须在完整门禁通过后执行。
 

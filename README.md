@@ -38,6 +38,8 @@ python3 scripts/manage.py start
 
 访问 [演示](http://127.0.0.1:5173/overview)、[API 文档](http://127.0.0.1:8000/docs)、[健康检查](http://127.0.0.1:8000/api/v1/health)。端口 8000/5173 仅绑定本机；冲突会退出。日志与有创建时间校验的进程记录位于 `.runtime/`。
 
+默认访客只读。`setup` 会在被忽略的 `.env` 中生成 `CAMPUS_ADMIN_USERNAME`、`CAMPUS_ADMIN_PASSWORD` 和 `CAMPUS_SESSION_SECRET`（不打印）；本地演示使用 `.env` 中的管理员账号登录后才能执行模拟、告警处置和推演等写操作。所有写接口由服务端校验，不能仅靠隐藏按钮。
+
 ```sh
 python scripts/manage.py stop
 python scripts/manage.py reset
@@ -62,7 +64,7 @@ Linux CI 首次使用 `pnpm exec playwright install --with-deps chromium`。chec
 
 verify-runtime使用独立数据库和自有进程，保留同一浏览器页面停启API，核对SSE消息超时降级、重连、持久化及重置；verify-compose需要Docker，创建随机隔离项目，实际构建并验证生产页面、API/DB、重启和卷持久化，结束后删除该测试项目及其卷。两项拒绝接管已有8000/5173服务，报告在.runtime/。
 
-单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。
+单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。真实公网验收另用 `pnpm test:cloud`，只在配置真实 Pages/Render 地址和管理员环境变量后运行；缺少这些变量时测试明确跳过，不能用本机结果冒充公网通过。
 
 ## Docker Compose
 
@@ -95,4 +97,4 @@ assets/              可替换模型资产契约
 
 ### M6 云部署进展
 
-M5已封板v0.6.0；M6在codex/m6-cloud-deployment推进，当前**CLOUD_PENDING**，尚无经过验收的公网地址。SQLite/PostgreSQL本地完整回归通过；Render、Neon、Pages实际部署与权限边界仍在开发验证。免费方案与操作说明见[云部署文档](docs/CLOUD-DEPLOYMENT.md)，实际证据见[M6报告](docs/M6-REPORT.md)。v0.7.0仅在真实公网验收全部通过后发布。
+M5已封板v0.6.0；M6在codex/m6-cloud-deployment推进，当前**CLOUD_PENDING**，尚无经过验收的公网地址。本地已实现双数据库适配、生产启动、统一REST/SSE地址、访客只读、短期可撤销管理员会话、Origin校验、限流、重置确认、容量保护和模拟租约；Render、Neon、Pages实际部署、自然休眠与公网权限边界仍待实际验收。免费方案与操作说明见[云部署文档](docs/CLOUD-DEPLOYMENT.md)，实际证据见[M6报告](docs/M6-REPORT.md)。v0.7.0仅在真实公网验收全部通过后发布。
