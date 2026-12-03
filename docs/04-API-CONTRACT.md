@@ -78,3 +78,7 @@ D03触发/恢复现在在目标整点生成全校6×2条good水电采样，仅�
 API版本0.6.0，领域表与迁移头0004保持不变。REST/SSE共用原子快照，SSE每3秒发送snapshot；断开时5秒REST轮询。代理可能让已失效连接继续显示OPEN：超过9秒未收到有效快照后主动关闭重建；CLOSED也由轮询定时器重建，不能仅依赖浏览器自动重试。错误时保留最后有效快照并明确标记服务不可用，不以本地业务假数据补齐；网络错误和非JSON代理响应统一中文错误。
 
 CLI stop-api/restart-api仅操作带PID创建时间校验的自有API进程；前端保留连接。verify-runtime使用独立数据库验证同页断连/恢复，verify-compose创建独立项目验证生产构建与持久化，均拒绝接管已有端口。
+
+## M6 进程存活探针
+
+GET /api/v1/live返回统一Envelope，data={status:ok,process:alive}，不读取数据库，供Render平台健康检查；GET /api/v1/health仍执行数据库/迁移/初始化就绪校验，数据库不可用时返回既有503错误契约。不能用live替代业务数据就绪验收。OpenAPI快照同步新增只读端点，既有六模块路径保持。

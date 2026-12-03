@@ -57,3 +57,9 @@ verify-runtime通过本机Vite代理串行请求snapshot40次，固定6建筑/12
 PG新增验证：UTC偏移及微秒、真实条件唯一索引、全库外键孤儿检查、事务回滚、重置序列回滚、确定性采样ID、并发操作/告警/事件幂等、重复读快照以及仅终止自身连接后的pre_ping恢复。每例创建随机ct_test_schema，finally仅删除该schema；不会使用开发者云端.env。
 
 初轮SQLite专用PRAGMA在PG失败，已保留原SQLite断言并增加PG等价检查。运行中修改配置造成的一轮结果作废，随后固定源码重跑取得上述结果。云配置16项包括实际Render进程拒绝SQLite回退；详细范围见[M6报告](M6-REPORT.md)。本节不是公网、Neon实际休眠或M6最终验收证据。
+
+## M6.3 生产启动与实际Docker验证
+
+新的bootstrap在SQLite和真实PostgreSQL各4项定向测试通过：空库迁移/Seed、动态端口真实进程、重复启动不覆盖业务数据、实际停止/重启后保留描述标记、无数据库访问live探针及日志敏感字段排除。完整本地check为SQLite97通过+2项PG专属跳过、Vitest9、原生Playwright20，OpenAPI/静态/类型/格式/构建均通过；实际Compose生产20浏览器及backend重启、down/up卷持久化、Seed/重置/FK与幂等/冲突全部通过。122个源码与配置文件验收前后哈希一致；实际1920×1080应急截图已人工查看。
+
+M6.2提交e960858的[CI46873209707](https://github.com/Strange-Men/CampusTwin/actions/runs/46873209707)两个作业全绿；解码日志核实PG95、SQLite93+2、Vitest9、20原生和20Compose，以及真实原生API重启/同页SSE恢复/持久化。M6.3本地证据不代表Render/Neon公网或实际休眠已经通过。

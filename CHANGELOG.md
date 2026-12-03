@@ -4,7 +4,8 @@
 
 - 新增锁定psycopg驱动、PostgreSQL UTC/条件唯一索引及历史迁移方言适配，保留0001—0004文件。
 - 写事务在PostgreSQL串行共享Demo修改并锁定时钟，读快照使用重复读；重置序列与数据同事务回滚。
-- 新增真实PostgreSQL隔离测试及CI service；公网部署尚未验收。
+- 新增真实PostgreSQL隔离测试及CI service；M6.2远程完整CI通过。
+- 增加单进程生产启动、动态PORT、非破坏性Alembic/Seed、数据库无关存活探针与云JSON日志；SQLite/PG真实进程和完整原生/Compose生产回归通过。公网部署尚未验收。
 
 ## 0.6.0 — M5（2026-12-02）
 

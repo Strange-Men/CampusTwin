@@ -31,3 +31,26 @@ Render 免费小时由工作区共享，不能假设已有工作区有足够额�
 5. 验证公网六模块、鉴权、SSE/REST恢复、实际休眠唤醒、Render重启/重部署后的Neon数据与截图。全部通过才发布v0.7.0。
 
 完整环境变量、故障排查、重置与回滚操作在实现验证后补齐；目前未验证。
+
+## 后端启动与配置（M6.3）
+
+现有backend/Dockerfile继续使用锁定Python3.12.12/uv0.9.13/uv.lock，入口改为app.infrastructure.bootstrap。启动顺序为严格配置检查→直接连接上的迁移互斥锁→Alembic upgrade head→同事务幂等Seed→单进程Uvicorn；监听0.0.0.0及平台PORT（本地默认8000）。仅对幂等初始化的临时连接失败重试3次，业务写请求不自动重放。启动和重新部署均不执行reset。
+
+Render探针设为 **/api/v1/live**，只验证应用进程，不访问数据库；**/api/v1/health**验证实际数据库、迁移及业务初始化，供人工/API验收。暂停模拟及SSE订阅预算另在M6.5实现，当前不能据此宣称Neon已经可空闲休眠。云日志使用JSON字段白名单，不记录请求正文、Authorization、连接串、查询参数或异常正文；未知路由日志只记unmatched。
+
+| 环境变量                      | 平台与取值                                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| CAMPUS_DEPLOYMENT             | Render设为cloud；即使忘记此项，检测到RENDER=true也禁止SQLite回退                                                                     |
+| CAMPUS_DATABASE_URL           | Render私密变量：Neon同一数据库的-pooler运行连接，PostgreSQL URL，sslmode=require或verify-full；建议保留控制台channel_binding=require |
+| CAMPUS_MIGRATION_DATABASE_URL | Render私密变量：上述同一端点/数据库的直接连接，不含-pooler，TLS必需；仅用于Alembic与初始化                                           |
+| CAMPUS_CORS_ORIGINS           | Render：JSON数组，仅实际Pages HTTPS来源，无通配符、路径或尾斜杠                                                                      |
+| CAMPUS_ADMIN_USERNAME         | Render：默认demo-admin；单一演示管理员角色                                                                                           |
+| CAMPUS_ADMIN_PASSWORD         | Render私密变量：至少20字符，禁止VITE\_前缀或打包到前端                                                                               |
+| CAMPUS_SESSION_SECRET         | Render私密变量：至少32字符；蓝图generateValue生成，禁止客户端使用                                                                    |
+| CAMPUS_LOG_LEVEL              | Render：INFO                                                                                                                         |
+| PORT                          | Render平台提供；不得绑定127.0.0.1，程序支持动态端口                                                                                  |
+| VITE_API_BASE_URL             | Pages公开构建变量：Render服务HTTPS来源；本地为空保持/api代理。前端适配在M6.4实现                                                     |
+
+render.yaml固定Free、单实例、Oregon、Dockerfile与存活探针，自动部署关闭以免半成品上线。部署时仅在新建CampusTwin项目中创建资源；先核对同名资源归属，不能让蓝图绑定未知既有服务。最终合并后将本项目服务切至main并手动部署指定提交。配置来源：[官方蓝图规范](https://render.com/docs/blueprint-spec)、[官方JSON Schema](https://render.com/schema/render.yaml.json)、[Web Service端口要求](https://render.com/docs/web-services)。这些配置通过不等同于Render公网验收。
+
+管理员会话/权限尚在M6.5实施；在该项和全部本地门禁通过前，不创建公开演示服务。真实账号配置步骤、故障排查、重置与回滚将在最终部署前整合为一份操作清单。

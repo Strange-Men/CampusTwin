@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: campustwin-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: codex/m6-cloud-deployment
+    autoDeployTrigger: "off"
+    numInstances: 1
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/live
+    envVars:
+      - key: CAMPUS_DEPLOYMENT
+        value: cloud
+      - key: CAMPUS_DATABASE_URL
+        sync: false
+      - key: CAMPUS_MIGRATION_DATABASE_URL
+        sync: false
+      - key: CAMPUS_CORS_ORIGINS
+        sync: false
+      - key: CAMPUS_ADMIN_USERNAME
+        value: demo-admin
+      - key: CAMPUS_ADMIN_PASSWORD
+        sync: false
+      - key: CAMPUS_SESSION_SECRET
+        generateValue: true
+      - key: CAMPUS_LOG_LEVEL
+        value: INFO

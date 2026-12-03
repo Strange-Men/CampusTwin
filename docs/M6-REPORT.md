@@ -24,7 +24,7 @@
 
 ## 证据
 
-M6 各项测试：未验证。官方资料、配置、实际测试记录将在实施时补齐。
+M6.2双数据库及M6.3本地生产启动验证已通过，具体范围和结果见下文。M6.4—M6.7及最终公网门禁仍未完成；不能将本地证据当作公网验收。
 
 ## M6.1 审计结论
 
@@ -45,8 +45,14 @@ M6 各项测试：未验证。官方资料、配置、实际测试记录将在�
 | OpenAPI一致性               | manage openapi --test退出码0，业务契约未漂移                                                               |
 | 实际截图                    | 本轮Playwright总览1920×1080截图已人工查看，业务/三维布局正常；公网截图仍未验证                             |
 
-新增云配置验证包含Render进程实际拒绝创建临时SQLite文件、Neon池化/直接连接必须同库、TLS、精确HTTPS Pages来源与凭证脱敏。测试入口显式隔离开发者云端.env，迁移和Seed均指向自己的随机schema。真实PG测试、来源与驱动许可已加入CI/第三方说明；远程M6 CI尚未执行。
+新增云配置验证包含Render进程实际拒绝创建临时SQLite文件、Neon池化/直接连接必须同库、TLS、精确HTTPS Pages来源与凭证脱敏。测试入口显式隔离开发者云端.env，迁移和Seed均指向自己的随机schema。真实PG测试、来源与驱动许可已加入CI/第三方说明；e960858的远程CI46873209707已完整通过（PG95、SQLite93+2专属跳过、Vitest9、原生20和Compose20）。
 
 失败与修复：第一轮PG因测试末尾SQLite专用PRAGMA失败，保留SQLite原断言并增加PG全库外键孤儿检查后复验；另一次运行期间改动了动态导入配置，造成新旧Settings混用，该轮未作为验收证据。随后固定源码完整重跑，取得上述95/93+2/9/20结果。源码自审覆盖事务边界、索引谓词、时间和重置回滚；属于自审，不冒充独立审查批准。Starlette上游AnyIO弃用提示1项，无业务失败。
 
 本阶段仅通过本地双数据库门禁；云端资源、管理员会话、免费容量保护、实际HTTPS/SSE/冷启动/公网截图仍未完成，整体继续CLOUD_PENDING。
+
+## M6.3 本地生产启动验收通过
+
+M6.2源码已提交e9608580e8fb2849ffa1deff0822a2cbdb251d6e并推送开发分支；首次M6远程[CI46873209707](https://github.com/Strange-Men/CampusTwin/actions/runs/46873209707)的verify与postgres两作业均成功，已读取完整日志核实测试数量及原生重启/Compose持久化验收。
+
+已接入单进程生产bootstrap、动态PORT、直接连接迁移互斥、幂等Seed、JSON日志白名单及无数据库访问的live探针；Render蓝图Free/单实例/默认域名/关闭自动部署。真实SQLite和PostgreSQL上各4项启动定向测试通过，包含空库初始化和实际进程停止/重启后的持久化。固定122个源码与配置文件后完成完整check/OpenAPI及实际Docker生产产物验证，验收前后哈希一致。SQLite97通过、2项PG专属跳过，Vitest9、原生Playwright20、Compose生产Playwright20均通过；静态/格式/类型/构建全部通过。Compose实际验证新Docker入口、就绪、契约、幂等/409、backend restart与down/up卷持久化、重置和外键。1920×1080真实应急截图已查看，布局和风险/路径正常。尚未创建云资源，整体CLOUD_PENDING。

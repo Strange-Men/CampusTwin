@@ -54,6 +54,12 @@ def service(session: Session) -> CampusService:
     return CampusService(CampusRepository(session))
 
 
+@router.get("/live", response_model=Envelope[dict[str, str]])
+def live(request: Request) -> dict[str, object]:
+    # Render's probe must not wake an otherwise idle Neon compute.
+    return {"data": {"status": "ok", "process": "alive"}, "request_id": request.state.request_id}
+
+
 @router.get("/health", response_model=Envelope[dict[str, str]])
 def health(request: Request, session: DB) -> dict[str, object]:
     session.execute(text("SELECT 1"))
