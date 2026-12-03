@@ -111,7 +111,7 @@ let owned = false,
   browser,
   page;
 const report = {
-  version: "0.6.0",
+  version: "0.7.0",
   source: "simulator",
   database: relative(root, database),
   nativeStart: false,

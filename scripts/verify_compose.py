@@ -89,7 +89,7 @@ def main() -> None:
     for port in (8000, 5173):
         with socket.socket() as connection:
             assert connection.connect_ex(("127.0.0.1", port)) != 0, f"Port {port} occupied"
-    report: dict[str, object] = {"version": "0.6.0", "source": "simulator", "project": PROJECT}
+    report: dict[str, object] = {"version": "0.7.0", "source": "simulator", "project": PROJECT}
     owned = False
     try:
         owned = True
