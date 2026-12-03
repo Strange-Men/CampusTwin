@@ -1,0 +1,50 @@
+{
+  "version": "0.7.0",
+  "source": "Cloudflare Pages campustwin-4t8.pages.dev -> Render campustwin-api.onrender.com -> Neon Free",
+  "captured_at": "2026-12-03T18:09:00+08:00",
+  "renderer": "Playwright Chromium 141 + SwiftShader",
+  "images": [
+    {
+      "file": "D01-overview.png",
+      "bytes": 619831,
+      "sha256": "a73333c9a869a990892542e62d7483c9cab1c4fabc1ca6bb041cc8cd736f14dd",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "D05-emergency.png",
+      "bytes": 625590,
+      "sha256": "f8ff19e666f8e4cacd0acc57534934f0ca5d9330c8dd8c1567ed7338f9ff68ff",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "D02-safety.png",
+      "bytes": 618474,
+      "sha256": "2b71379ca936c04bc47252246e5bcf88aec0edb823bab3bd84a33e31f4bd294e",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "D04-devices.png",
+      "bytes": 610015,
+      "sha256": "c6087c857cd48065762dcefbebac948eaf1563226efdf77c4fbe72a4b9086fda",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "D06-guide.png",
+      "bytes": 604520,
+      "sha256": "59ee0d50db54c0445649c675488a6edceae4972bc5baa7d9bc09e04b7c707142",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "D03-energy.png",
+      "bytes": 653410,
+      "sha256": "2da1e451d09f4b83cfe107162609ee02ccc6ea3404d0ccc39eee4a66944bbfd6",
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+}

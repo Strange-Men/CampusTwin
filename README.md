@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-0.6.0提供六模块共享数据库、REST/SSE与可交互三维场景。M5本机、实际Docker生产页面和干净远程安装验收已通过；最终远程CI/合并/发布记录见docs/PROGRESS.md、M5报告和v0.6.0标签。
+0.7.0提供六模块共享数据库、REST/SSE与可交互三维场景，并已部署到 Cloudflare Pages Free + Render Free + Neon Free：[演示站点](https://campustwin-4t8.pages.dev)（API：https://campustwin-api.onrender.com）。公网六场景、跨源权限边界、restart/redeploy 数据持久化、自然休眠唤醒与 1920×1080 原图均通过；证据见 [M6 报告](docs/M6-REPORT.md)。
 
 ## 首次安装
 
@@ -99,4 +99,4 @@ assets/              可替换模型资产契约
 
 ### M6 云部署进展
 
-M5已封板v0.6.0；M6在codex/m6-cloud-deployment推进，当前**CLOUD_PENDING**，尚无经过验收的公网地址。本地已实现双数据库适配、生产启动、统一REST/SSE地址、访客只读、短期可撤销管理员会话、Origin校验、限流、重置确认、容量保护和模拟租约；Render、Neon、Pages实际部署、自然休眠与公网权限边界仍待实际验收。免费方案与操作说明见[云部署文档](docs/CLOUD-DEPLOYMENT.md)，实际证据见[M6报告](docs/M6-REPORT.md)。v0.7.0仅在真实公网验收全部通过后发布。
+M6 已于2026-12-03完成真实公网验收，状态**ACCEPTED**：Cloudflare Pages 项目 `campustwin`（https://campustwin-4t8.pages.dev）、Render Free 服务 `campustwin-api`（https://campustwin-api.onrender.com）、Neon Free 数据库（PostgreSQL 18.7）。公网 Playwright 六场景49.4秒通过，`/api/v1/health` 返回 `revision 0005`；Render restart 与 redeploy 后告警记录保留；空闲18.5分钟后 Neon 计算节点 `ENDPOINT INACTIVE`，首次冷启动唤醒28.02秒、随后 health 0.69秒返回数据库就绪；六张1920×1080公网原图见[证据说明](docs/screenshots/cloud-m6/README.md)。免费方案、变量与复现步骤见[云部署文档](docs/CLOUD-DEPLOYMENT.md)，完整证据与遗留边界见[M6报告](docs/M6-REPORT.md)。v0.7.0由合并后的标签发布。

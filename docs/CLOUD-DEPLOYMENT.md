@@ -1,6 +1,29 @@
 # CampusTwin 免费云部署
 
-状态：**CLOUD_PENDING**；尚无已验收的公网地址。部署目标仅为本项目 Cloudflare Pages Free、Render Free、Neon Free，禁止购买域名或升级套餐。
+状态：**ACCEPTED（2026-12-03 真实公网验收通过）**。公开演示为 Cloudflare Pages `campustwin-4t8.pages.dev` 直连 Render `campustwin-api.onrender.com`，数据库为 Neon Free。仅创建本项目三个 Free 资源；无付款方式、无自定义域名、无 Pages Functions、无保活 Ping。复现证据与遗留边界见下文和 [M6 报告](M6-REPORT.md)。
+
+## 实际部署与验收（2026-12-03）
+
+| 资源             | 标识与配置                                                                                                                                                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cloudflare Pages | 项目 `campustwin`，生产分支 `codex/m6-cloud-deployment`，提交 `5dc101b`，域名 `https://campustwin-4t8.pages.dev`；构建 `pnpm install --frozen-lockfile && pnpm build:cloud`，输出 `frontend/dist`，Node 22.22.0 / pnpm 11.25.0，构建变量 `VITE_API_BASE_URL=https://campustwin-api.onrender.com`；无根404.html、无 Functions。 |
+| Render           | 服务 `campustwin-api`（`srv-dc8j2mui0phs73crsqe0`），Blueprint `campustwin`，Free/Oregon/Docker/单实例，存活探针 `/api/v1/live`，自动部署关闭；私密变量为 Neon 池化运行 URL、直接迁移 URL、管理员密码与会话密钥，公开变量 `CAMPUS_ADMIN_USERNAME` 与 `CAMPUS_CORS_ORIGINS=["https://campustwin-4t8.pages.dev"]`。              |
+| Neon             | 项目 `campustwin`，分支 `production`，数据库 `neondb`，AWS US West 2，Free 计划，实际版本 PostgreSQL 18.7；运行用 `-pooler` 连接、Alembic 用直接连接，均 `sslmode=require&channel_binding=require`。连接串只存在于 Render 私密变量和本地被忽略的 `.private/cloud.env`，未入库、未写入日志。                                    |
+
+公网验收证据：
+
+| 项目             | 实际结果                                                                                                                                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages 构建与访问 | 首次构建成功，`5dc101b` 部署到生产域名；返回 `index.html` 与分包资源，六模块 SPA 路径可直接访问并刷新。                                                                                                                       |
+| Render 启动      | Docker 构建后 `Live`；`/api/v1/live` 返回 `{"status":"ok","process":"alive"}`；`/api/v1/health` 返回 `{"status":"ok","database":"ready","revision":"0005","source":"simulator"}`，Alembic 与 Seed 在 PostgreSQL 18.7 上成功。 |
+| 公网六场景       | `pnpm test:cloud`：**1 passed（49.4 秒）**；覆盖六建筑快照、恶意 Origin 403、未登录写 401、管理员登录/会话、D02/D03/D04/D05、重置、六页面刷新与 1920×1080 截图。                                                              |
+| 真实跨源         | Pages HTTPS 来源直连 Render HTTPS；浏览器内快照与 SSE 正常（页头显示 `SSE 已连接`、`访客只读`），CORS 仅允许精确 Pages 来源。                                                                                                 |
+| Render restart   | 控制台事件 `Service restarted by you`；重启后 health 立即就绪，重启前 D02 创建的唯一告警 `alt-7d5e91dacc8144f0bee25323f9dd827c` 保留，证明 Neon 持久化而非容器文件系统。                                                      |
+| Render redeploy  | 手动部署同一提交 `5dc101b`，构建 32.6 秒成功；部署后 health `revision 0005`，同一告警仍保留。                                                                                                                                 |
+| 自然休眠与唤醒   | 最后一次请求后空闲 **18.5 分钟**：Neon 控制台计算节点 `ENDPOINT INACTIVE`、ALLOCATED CU 0；Render 首次请求冷启动 **28.02 秒**返回 alive，随后 health **0.69 秒**返回数据库就绪，告警仍保留。                                  |
+| 公网原图         | 六张 1920×1080 PNG（D01—D06）已逐张查看，三维、业务面板、SSE 与访客只读标识完整；见 [cloud-m6 截图说明](screenshots/cloud-m6/README.md)。                                                                                     |
+
+边界与遗留：限流是单进程内存窗口，仅适用于当前单个 Render 实例；Render 免费实例休眠、Neon 自动暂停和 Free 额度均由平台策略决定，额度耗尽时接受暂停而不付费扩容；未创建自定义域名、Pages Functions、保活 Ping 或任何付费资源，也未改动工作区中其他项目。Render 账单页显示 Hobby 计划、`No card on file` 与免费实例小时 0.55/750，未产生费用。
 
 ## 已核实的实施选择
 
@@ -32,7 +55,7 @@ Render 免费小时由工作区共享，不能假设已有工作区有足够额�
 
 Pages构建使用根目录 `pnpm build:cloud`（等价于 `node scripts/build-cloud.mjs`）：只允许公开变量 `VITE_API_BASE_URL`，要求HTTPS Render默认域名，执行TypeScript检查、生产构建并写入CSP/安全响应头；不创建根`404.html`以保留SPA路由，不生成Functions或反向代理。缺少或非法变量时构建直接失败。
 
-### 管理员与保护（本地已实现，公网待验收）
+### 管理员与保护（已公网验收）
 
 - 访问者无需登录即可读取六模块；管理员在页头登录后执行模拟、告警处置、火灾推演和重置。会话默认30分钟，可退出即时撤销；凭证只来自服务端环境变量，前端仅保存短期令牌到`sessionStorage`。
 - 重置必须通过带会话的API并携带`X-Campus-Confirm: reset`；云端CLI `python -m app.services.seed --reset` 被拒绝。重置保留管理员会话，影响所有访客。
@@ -40,15 +63,17 @@ Pages构建使用根目录 `pnpm build:cloud`（等价于 `node scripts/build-cl
 - 暂停模拟后worker不再轮询数据库；页面隐藏或120秒无输入停止REST/SSE。容量到顶时写入409并暂停模拟，管理员重置后恢复。云端恢复模拟有120秒租约，到期自动暂停，禁止任何保活Ping。
 - 公网验收入口：`pnpm exec playwright test --config playwright.cloud.config.ts`，需要`CAMPUS_CLOUD_PAGE_URL`、`CAMPUS_CLOUD_API_URL`、`CAMPUS_CLOUD_ADMIN_USERNAME`、`CAMPUS_CLOUD_ADMIN_PASSWORD`；可选`CAMPUS_CLOUD_CAPTURE=1`把六模块截图写入被忽略的`.runtime/cloud-shots/`。该配置关闭trace/video/storageState，避免真实凭证落盘。未配置时用例跳过，不构成公网通过证据。
 
-### 尚未验证
+### 已验证边界
 
-真实Pages/Render/Neon资源尚未创建；自然休眠与唤醒、Neon连接恢复、Render restart与redeploy持久化、真实跨源浏览器安全反例、公网六场景原图均未执行。故障排查、回滚与额度核对步骤将在真实部署时按实际平台界面补充并记录，不得提前写成已完成。
+实际公网已执行：六模块访客读与 SPA 刷新、管理员登录/会话/写操作、恶意 Origin 403、未登录写 401、D02/D03/D04/D05 与重置、SSE 真实跨源、Render restart 与同提交 redeploy 后 Neon 数据保留、18.5 分钟空闲后 Neon `ENDPOINT INACTIVE` 与 28.02 秒冷启动恢复、六张 1920×1080 原图。`/api/v1/health` 在 PostgreSQL 18.7 上返回 `revision 0005`，证明历史 0001—0004 迁移与 Seed 在云端版本可用。
+
+未覆盖：多实例/水平扩容（限流为单进程内存窗口，扩前必须改共享存储）、自定义域名与付费套餐、长期额度耗尽场景、除 Chromium/SwiftShader 外的浏览器矩阵；Neon 连接恢复以平台自动休眠后的冷启动为准，未执行控制台主动删除计算节点等破坏性操作。
 
 ## 后端启动与配置（M6.3）
 
 现有backend/Dockerfile继续使用锁定Python3.12.12/uv0.9.13/uv.lock，入口改为app.infrastructure.bootstrap。启动顺序为严格配置检查→直接连接上的迁移互斥锁→Alembic upgrade head→同事务幂等Seed→单进程Uvicorn；监听0.0.0.0及平台PORT（本地默认8000）。仅对幂等初始化的临时连接失败重试3次，业务写请求不自动重放。启动和重新部署均不执行reset。
 
-Render探针设为 **/api/v1/live**，只验证应用进程，不访问数据库；**/api/v1/health**验证实际数据库、迁移及业务初始化，供人工/API验收。暂停模拟及SSE订阅预算另在M6.5实现，当前不能据此宣称Neon已经可空闲休眠。云日志使用JSON字段白名单，不记录请求正文、Authorization、连接串、查询参数或异常正文；未知路由日志只记unmatched。
+Render探针设为 **/api/v1/live**，只验证应用进程，不访问数据库；**/api/v1/health**验证实际数据库、迁移及业务初始化，供人工/API验收。Neon 空闲休眠已由控制台 `ENDPOINT INACTIVE` 与 18.5 分钟空闲后 28.02 秒冷启动恢复验证。云日志使用JSON字段白名单，不记录请求正文、Authorization、连接串、查询参数或异常正文；未知路由日志只记unmatched。
 
 | 环境变量                        | 平台与取值                                                                                                                           |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -77,4 +102,4 @@ Render探针设为 **/api/v1/live**，只验证应用进程，不访问数据库
 
 render.yaml固定Free、单实例、Oregon、Dockerfile与存活探针，自动部署关闭以免半成品上线。部署时仅在新建CampusTwin项目中创建资源；先核对同名资源归属，不能让蓝图绑定未知既有服务。最终合并后将本项目服务切至main并手动部署指定提交。配置来源：[官方蓝图规范](https://render.com/docs/blueprint-spec)、[官方JSON Schema](https://render.com/schema/render.yaml.json)、[Web Service端口要求](https://render.com/docs/web-services)。这些配置通过不等同于Render公网验收。
 
-管理员会话/权限尚在M6.5实施；在该项和全部本地门禁通过前，不创建公开演示服务。真实账号配置步骤、故障排查、重置与回滚将在最终部署前整合为一份操作清单。
+管理员会话、写保护与免费容量保护已随 M6.5 上线并完成公网验收。日常运维：Render 控制台执行 Restart service 或 Deploy latest commit；Neon 控制台查看计算节点与连接；Pages 对生产分支自动构建，合并 main 后需把生产分支切至 main 并重新部署。排障先看 `/api/v1/live`（仅进程）再看 `/api/v1/health`（数据库与迁移），两者均 200 才代表可用；回滚使用 Render 上一成功部署或 Neon 分支历史，重置仅通过带管理员会话的 API 并携带 `X-Campus-Confirm: reset`。
