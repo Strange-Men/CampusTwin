@@ -137,9 +137,8 @@ def test_concurrent_same_and_distinct_samples_are_serialized(
 
 
 def test_ingestion_failure_rolls_back_sample_state_and_alert(
-    client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch
+    client: TestClient, failing_client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from app.main import app
     from app.services import telemetry
 
     original = telemetry.refresh_building_status
@@ -149,9 +148,7 @@ def test_ingestion_failure_rolls_back_sample_state_and_alert(
         raise RuntimeError("injected failure after rule evaluation")
 
     monkeypatch.setattr(telemetry, "refresh_building_status", fail)
-    response = TestClient(app, raise_server_exceptions=False).post(
-        "/api/v1/telemetry", json=sample(value=960)
-    )
+    response = failing_client.post("/api/v1/telemetry", json=sample(value=960))
     assert response.status_code == 500
     db.expire_all()
     assert db.get(Building, "bld-library").status == "normal"

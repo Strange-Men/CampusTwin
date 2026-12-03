@@ -16,7 +16,6 @@ from app.domain.models import (
     SimulatorState,
 )
 from app.domain.routing import plan_route, segment_hits_circle
-from app.main import app
 from app.services.seed import BASE_TIME, crosses_building, seed
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
@@ -242,7 +241,7 @@ def test_concurrent_fire_retries_and_different_operations(client: TestClient, db
 
 
 def test_failed_result_write_rolls_back_event_alert_and_clock(
-    client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch
+    client: TestClient, failing_client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from app.services.emergencies import EmergencyService
 
@@ -250,9 +249,7 @@ def test_failed_result_write_rolls_back_event_alert_and_clock(
         raise RuntimeError("injected persistence failure")
 
     monkeypatch.setattr(EmergencyService, "record", fail)
-    response = TestClient(app, raise_server_exceptions=False).post(
-        "/api/v1/demo/scenarios/D05", json={"operation_id": "broken"}
-    )
+    response = failing_client.post("/api/v1/demo/scenarios/D05", json={"operation_id": "broken"})
     assert response.status_code == 500
     db.expire_all()
     assert db.get(SimulatorState, "main").clock == BASE_TIME
