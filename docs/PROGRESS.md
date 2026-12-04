@@ -4,7 +4,7 @@ M5 已封板：main/v0.6.0=772abe31d58b416f69aca8685d902138429172d7，[合并后
 
 **当前 M7：已合并 main 并上线（2026-12-04）**，`main` HEAD `ec214ee`（M6 `bdfc435`、M7 `ec214ee`），标签 `v0.7.0`/`v0.8.0` 已推送。Cloudflare Pages 生产分支已切 `main`，生产部署 `9d5991d4` 成功（2分41秒）；Render 已切 `main`，手动部署 `ec214ee` 成功（41.1秒），health `revision 0005`。生产数据原为 M6：已一次性校正 6 栋建筑名称/坐标、20 个导航节点，删除 46 条旧边，最终 20 节点/46 边/3 条不可通行边，保留遥测、告警与 occupancy；公网 API 已返回 M7 名称与导航规模。公网入口 `https://campustwin-4t8.pages.dev`，页头右上角“管理员登录”。未重新跑完整公网六场景；M7 本地/Compose/CI 证据见[M7报告](M7-REPORT.md)，上线详情见[云部署说明](CLOUD-DEPLOYMENT.md)。
 
-**M8：方案 v2，未开发（2026-12-04）**。范围是全部 30 栋建筑提升到可辨识精细体量：6 栋业务楼最高 Detail、8 栋建筑地标 LOD2、其余 16 栋 LOD1.5；路网新增 30 栋入口节点并连接道路中心线，路径终点到入口，不穿建筑/双湖。参考照片改为公开网络检索：学校官图、航拍、720° 全景、地图街景和学院页面，建立 30 栋来源矩阵，不依赖用户提供。已完成 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)，未建分支、未改代码。
+**M8：开发完成，待 PR/未部署（2026-12-04）**。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`。30 栋建筑按 6 业务 / 8 建筑地标 / 16 背景分层，30/30 有入口；6 个业务入口 ID 保持 `nav-library`/`nav-teaching`/`nav-lab`/`nav-sports`/`nav-canteen`/`nav-dorm`，24 个静态入口为 `ent-{building_id}` 且 `building_id=null`。统一导航图 280 节点 / 584 条有向边（560 可通行、24 历史/停用边），30/30 入口从至少一个校门可达，6 个业务入口从三个校门可达；任意可通行边不穿 30 栋 footprint、东湖或西湖。D05 默认起点、3 个集合点、6 条历史边 ID 与 D01—D06 规则不变；因校验背景 footprint，默认路径绕开第二教学楼/中专楼/办公楼组。`python scripts/build-campus-layout.py --check`、`manage.py check`、`openapi --test`、`verify-runtime`（Node 22.22.0）、`verify-compose` 均通过；后端 113 通过 + 2 项 PG 专属跳过、Vitest 41、Playwright 22（含新增 M8 2 项）通过。M8 截图与性能记录见 [M8 报告](M8-REPORT.md) 和 [screenshots/m8](screenshots/m8/README.md)；公网部署不在本阶段，未合并 `main`。
 
 **M6：COMPLETED / ACCEPTED（2026-12-03 真实公网验收通过）**，开发分支 codex/m6-cloud-deployment，PR #7 待按发布流程合并。公开演示 Pages `https://campustwin-4t8.pages.dev` → Render `https://campustwin-api.onrender.com` → Neon Free（PostgreSQL 18.7）。按用户M6授权，在保留六模块和D01—D06的基础上完成Cloudflare Pages Free、Render Free和Neon Free部署与公网验收；v0.7.0由合并后的标签发布。详见[M6阶段记录](M6-REPORT.md)与[云部署说明](CLOUD-DEPLOYMENT.md)。
 
@@ -22,6 +22,7 @@ M6.6/M6.7 已完成并实测：`python scripts/manage.py check` 退出码0（Ruf
 | M3   | 70后端/6前端/9浏览器，PR#4，CI46836495379，合并0254d01                                                                                                             |
 | M4   | 最终74后端/6前端/14浏览器，PR#5，修复后CI46846688111全绿，合并9995ec9                                                                                              |
 | M5   | 74后端/9前端/20浏览器、静态/格式/构建/OpenAPI；同页真实API断连恢复；实际Compose生产20浏览器、持久化/重置；全新远程安装完整check通过，最终远程记录见M5 PR与发布标签 |
+| M8   | 30栋/30入口/280节点/584边；build --check、manage check、OpenAPI、verify-runtime、verify-compose通过；后端113+2跳过、Vitest 41、Playwright 22；PR待创建，未部署     |
 
 M4首次CI46844214965暴露低帧率动画累计问题，修复37ac763并保持原5秒断言，最终本地74/6/14和完整CI46846688111通过后才合并。M5真实断连暴露OPEN静默失效及CLOSED不恢复，已修复并实测同页恢复/持久化；新增路径精度断言、矩阵格式和本机插件环境问题均修复复验，详细失败记录见TEST-REPORT。
 

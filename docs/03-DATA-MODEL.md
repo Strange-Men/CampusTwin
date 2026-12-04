@@ -111,6 +111,12 @@ PostgreSQL运行池为3连接+最多2溢出、15秒等待、pre*ping与240秒回
 
 M7不新增表、不修改0001—0005。`buildings` 六行的 name、x、z、width、depth、height、floors 依官方平面图重描更新，capacity/occupancy/status/阈值规则保持不变；`navigation_nodes/edges` 保持同一schema，坐标按真实道路重排。派生几何只存在于仓库数据文件，不进入数据库：`data/campus/derived/campus.geojson`（WGS84，FeatureCollection，properties含id/name/kind/source_id/confidence/floors/height_m/business_id）、`buildings.csv`、`transform.json`（比例尺 0.187805 m/px、原点像素、控制点与两项面积校验）。原始公开图片只在忽略的 `data/campus/raw/`，不随仓库分发。
 
+## M8 精细校园数据（无迁移）
+
+M8 不新增表、不新增列、不改写 0001—0005。`data/campus/m8/buildings.json` 记录 30 栋建筑（6 业务 / 8 建筑地标 / 16 背景）的 footprint、层数、高度、立面、入口、参考 ID 与置信度；`references.json` 登记 77 条公开来源；`navigation.json` 记录路口、校门与道路中心线。`scripts/build-campus-layout.py` 是唯一生成器，输出 `data/campus/derived/campus-buildings.json`、`building-references.json`、`entrances.csv`、`roads.geojson`、`campus.geojson`、`transform.json`、`buildings.csv`、`frontend/public/campus/campus-layout.json` 与 `backend/app/data/campus-navigation.json`；`--check` 在临时目录重建并语义比对。
+
+数据库中的 `navigation_nodes/edges` 仍保持原 schema：M8 当前 280 节点（3 集合点、19 路口、30 入口、228 道路采样）与 584 条有向边（560 可通行、24 历史/停用）。6 个业务入口 ID 固定，24 个静态入口为 `ent-{building_id}` 且 `building_id=null`；不新增 Building 记录。`seed.py` 只读生成的 `backend/app/data/campus-navigation.json`，按 M3/M7 精确坐标映射升级入口，人工调整坐标保留；失效的 M7 边保留 ID 并 `accessible=false`。M8 无 Alembic 迁移。
+
 ## M6 管理员会话与模拟租约（0005）
 
 - auth_sessions：token_hash str64 PK（会话令牌的HMAC-SHA256，不保存明文）；fingerprint str64（当前管理员账号与密码的HMAC指纹，凭证轮换后旧会话自动失效）；created_at UTC；expires_at UTC（有索引）。单进程最多保留5个会话，登录时清理过期和其他指纹的会话；退出删除对应行。
