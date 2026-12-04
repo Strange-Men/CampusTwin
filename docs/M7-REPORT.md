@@ -59,15 +59,15 @@
 
 ## 3. 执行的命令与结果
 
-| 命令                                                           | 结果                                                      |
-| -------------------------------------------------------------- | --------------------------------------------------------- |
-| `python scripts/build-campus-layout.py`                        | 39 要素 / 30 建筑 / 20 节点 / 40 条无向连接；内置校验通过 |
-| `python scripts/manage.py check`                               | 见第 5 节最终记录                                         |
-| `python scripts/manage.py openapi --test`                      | 见第 5 节最终记录                                         |
-| `backend/.venv/Scripts/python.exe -m pytest -q`                | 见第 5 节最终记录                                         |
-| `pnpm --filter frontend lint` / `typecheck` / `test` / `build` | 见第 5 节最终记录                                         |
-| Playwright 六场景回归                                          | 见第 5 节最终记录                                         |
-| `git diff --check`                                             | 无空白错误                                                |
+| 命令                                                           | 结果                                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `python scripts/build-campus-layout.py`                        | 39 要素 / 30 建筑 / 20 节点 / 20 组双向连接（40 条有向边）；内置校验通过 |
+| `python scripts/manage.py check`                               | 见第 5 节最终记录                                                        |
+| `python scripts/manage.py openapi --test`                      | 见第 5 节最终记录                                                        |
+| `backend/.venv/Scripts/python.exe -m pytest -q`                | 见第 5 节最终记录                                                        |
+| `pnpm --filter frontend lint` / `typecheck` / `test` / `build` | 见第 5 节最终记录                                                        |
+| Playwright 六场景回归                                          | 见第 5 节最终记录                                                        |
+| `git diff --check`                                             | 无空白错误                                                               |
 
 ## 4. 截图
 
