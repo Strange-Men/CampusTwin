@@ -40,9 +40,9 @@ def test_guide_uses_shared_building_metadata_navigation_and_is_read_only(
 def test_guide_respects_active_fire_and_recovers_without_rewriting_history(
     client: TestClient,
 ) -> None:
-    event = client.post("/api/v1/demo/scenarios/D05", json={"operation_id": "fire"}).json()["data"][
-        "event"
-    ]
+    event = client.post(
+        "/api/v1/demo/scenarios/D05", json={"operation_id": "fire", "risk_radius": 30}
+    ).json()["data"]["event"]
     blocked = client.get("/api/v1/guide").json()["data"]
     assert blocked["blocked_legs"] >= 2 and blocked["distance_m"] is None
     assert all(

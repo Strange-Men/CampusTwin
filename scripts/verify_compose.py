@@ -89,7 +89,7 @@ def main() -> None:
     for port in (8000, 5173):
         with socket.socket() as connection:
             assert connection.connect_ex(("127.0.0.1", port)) != 0, f"Port {port} occupied"
-    report: dict[str, object] = {"version": "0.7.0", "source": "simulator", "project": PROJECT}
+    report: dict[str, object] = {"version": "0.8.0", "source": "simulator", "project": PROJECT}
     owned = False
     try:
         owned = True
@@ -113,8 +113,8 @@ def main() -> None:
             devices=12,
             telemetry=306,
             energy_readings=288,
-            navigation_nodes=17,
-            navigation_edges=66,
+            navigation_nodes=20,
+            navigation_edges=46,
             alerts=0,
             emergency_events=0,
             simulation_runs=0,
@@ -143,7 +143,7 @@ def main() -> None:
         assert energy["anomalies"][0]["ratio"] == 2 and energy["anomalies"][0]["unit"] == "kWh"
         api("/demo/scenarios/D04", operation(mode="trigger"))
         assert len(api("/devices?status=fault")) == 2
-        fire_command = operation()
+        fire_command = operation(risk_radius=30)
         fire = api("/demo/scenarios/D05", fire_command)
         assert api("/demo/scenarios/D05", fire_command) == fire
         assert (

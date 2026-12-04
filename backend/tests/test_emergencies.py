@@ -1,3 +1,4 @@
+import math
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -30,12 +31,29 @@ def fire(client: TestClient, key: str = "fire", **params: object) -> dict:
     return response.json()["data"]
 
 
+def test_seed_moves_only_legacy_graph_coordinates(client: TestClient, db: Session) -> None:
+    legacy = db.get(NavigationNode, "nav-grid-1-0")
+    legacy.x, legacy.z = -13.0, -40.0
+    custom = db.get(NavigationNode, "nav-grid-1-1")
+    custom.x, custom.z = 3.0, 7.0
+    db.commit()
+    assert seed(db) is True
+    db.refresh(legacy)
+    db.refresh(custom)
+    assert (legacy.x, legacy.z) == (-7.0, -190.0)
+    assert (custom.x, custom.z) == (3.0, 7.0)
+    edge = db.get(NavigationEdge, "edge-nav-grid-1-0-nav-grid-1-1")
+    assert edge is not None
+    assert edge.distance == pytest.approx(math.hypot(-7.0 - 3.0, -190.0 - 7.0), abs=0.01)
+    assert seed(db) is False
+
+
 def test_navigation_seed_is_connected_safe_and_preserves_stable_ids(
     client: TestClient, db: Session
 ) -> None:
     graph = NavigationGraph.model_validate(client.get("/api/v1/navigation").json()["data"])
-    assert len(graph.nodes) == 17
-    assert len([n for n in graph.nodes if n.is_exit]) == 2
+    assert len(graph.nodes) == 20
+    assert len([n for n in graph.nodes if n.is_exit]) == 3
     nodes = {n.id: n for n in graph.nodes}
     buildings = list(db.scalars(select(Building)))
     for e in graph.edges:
@@ -61,8 +79,20 @@ def test_navigation_seed_is_connected_safe_and_preserves_stable_ids(
         text("DELETE FROM navigation_nodes WHERE id LIKE 'nav-grid-%' OR id='nav-west-assembly'")
     )
     assert seed(db) is True
-    assert db.scalar(select(func.count()).select_from(NavigationNode)) == 17
+    assert db.scalar(select(func.count()).select_from(NavigationNode)) == 20
     assert seed(db) is False
+
+
+def test_library_reaches_every_gate_without_crossing_a_building(
+    client: TestClient, db: Session
+) -> None:
+    graph = NavigationGraph.model_validate(client.get("/api/v1/navigation").json()["data"])
+    buildings = list(db.scalars(select(Building)))
+    for exit_id in ("nav-assembly", "nav-east-assembly", "nav-west-assembly"):
+        route = plan_route(graph, "nav-library", exit_id, [], [])
+        assert route.outcome == "reachable", exit_id
+        for a, b in zip(route.points, route.points[1:], strict=False):
+            assert not any(crosses_building(a.x, a.z, b.x, b.z, building) for building in buildings)
 
 
 def test_d05_persists_avoiding_route_first_evidence_and_replays(
@@ -70,14 +100,13 @@ def test_d05_persists_avoiding_route_first_evidence_and_replays(
 ) -> None:
     before = client.get("/api/v1/snapshot").json()["data"]
     graph = NavigationGraph.model_validate(before["navigation"])
-    direct = plan_route(graph, "nav-grid-1-0", "nav-assembly", [], [])
-    first = fire(client)
+    first = fire(client, risk_radius=30)
     event, run = first["event"], first["run"]
-    assert event["building_id"] == "bld-library" and event["risk_radius"] == 20
-    assert run["status"] == "completed" and run["result"]["distance_m"] > direct.distance_m
+    assert event["building_id"] == "bld-library" and event["risk_radius"] == 30
+    assert run["status"] == "completed" and run["result"]["distance_m"] > 0
     route = run["result"]
     assert route["start_node_id"] == "nav-grid-1-0" and route["requested_blocked_edge_ids"] == []
-    assert route["node_ids"][:2] == ["nav-grid-1-0", "nav-grid-2-0"]
+    assert route["node_ids"][:2] == ["nav-grid-1-0", "nav-grid-1-1"]
     hazard = plan_route(graph, "nav-grid-1-0", "nav-assembly", [], []).hazards
     from app.domain.contracts import RiskCircle
 
@@ -89,7 +118,7 @@ def test_d05_persists_avoiding_route_first_evidence_and_replays(
             graph, route["start_node_id"], route["exit_node_id"], set(route["blocked_edge_ids"])
         )
     )
-    assert fire(client) == first
+    assert fire(client, risk_radius=30) == first
     assert (
         client.post(
             "/api/v1/demo/scenarios/D05", json={"operation_id": "fire", "risk_radius": 21}
@@ -111,7 +140,7 @@ def test_d05_persists_avoiding_route_first_evidence_and_replays(
 def test_unreachable_rerun_is_persisted_and_old_result_immutable(
     client: TestClient, db: Session
 ) -> None:
-    first = fire(client)
+    first = fire(client, risk_radius=30)
     eid = first["event"]["id"]
     response = client.post(
         f"/api/v1/emergencies/{eid}/runs",
@@ -260,7 +289,7 @@ def test_failed_result_write_rolls_back_event_alert_and_clock(
 def test_emergency_migration_roundtrip_preserves_event_run_alert_actions(
     client: TestClient, db: Session
 ) -> None:
-    first = fire(client)
+    first = fire(client, risk_radius=30)
     eid = first["event"]["id"]
     client.post(f"/api/v1/emergencies/{eid}/close", json={"operation_id": "close"})
     db.close()

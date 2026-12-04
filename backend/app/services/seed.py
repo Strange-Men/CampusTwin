@@ -22,24 +22,156 @@ from app.services.telemetry import ingest
 
 BASE_TIME = datetime(2026, 12, 2, 0, 0, tzinfo=UTC)
 BUILDINGS = [
-    ("bld-library", "图书馆", "文化学习", -25, -20, 18, 14, 19, 5, 800, "校园公共学习与阅读空间"),
+    (
+        "bld-library",
+        "图书馆",
+        "文化学习",
+        -52.68,
+        111.84,
+        76.44,
+        45.45,
+        19,
+        5,
+        800,
+        "校园公共学习与阅读空间",
+    ),
     (
         "bld-teaching",
         "第一教学楼",
         "教学科研",
-        12,
-        -22,
-        26,
-        12,
-        15,
-        5,
+        70.15,
+        201.23,
+        105.36,
+        81.51,
+        24,
+        6,
         1200,
         "日常教学与学术交流中心",
     ),
-    ("bld-lab", "创新实验楼", "教学科研", 43, -12, 15, 18, 18, 6, 400, "创新实践与实验教学空间"),
-    ("bld-dorm", "学生公寓", "生活服务", -34, 21, 16, 22, 22, 7, 900, "学生生活与住宿空间"),
-    ("bld-canteen", "校园餐厅", "生活服务", 2, 28, 22, 14, 9, 3, 600, "校园餐饮与生活服务空间"),
-    ("bld-sports", "体育中心", "文体活动", 38, 25, 23, 20, 10, 2, 1000, "体育运动与文体活动场馆"),
+    (
+        "bld-lab",
+        "学科实验楼",
+        "教学科研",
+        143.01,
+        316.92,
+        85.83,
+        63.10,
+        24,
+        6,
+        400,
+        "创新实践与实验教学空间",
+    ),
+    (
+        "bld-dorm",
+        "学生宿舍一区",
+        "生活服务",
+        -79.72,
+        -23.95,
+        83.57,
+        67.61,
+        23,
+        7,
+        900,
+        "学生生活与住宿空间",
+    ),
+    (
+        "bld-canteen",
+        "第一食堂",
+        "生活服务",
+        -186.30,
+        3.29,
+        69.49,
+        65.73,
+        13,
+        3,
+        600,
+        "校园餐饮与生活服务空间",
+    ),
+    (
+        "bld-sports",
+        "体育馆",
+        "文体活动",
+        26.86,
+        44.60,
+        48.83,
+        31.93,
+        14,
+        2,
+        1000,
+        "体育运动与文体活动场馆",
+    ),
+]
+
+# Schematic outdoor navigation graph aligned to the traced campus replica (metres).
+# Six business entrances, three gates and eleven junctions keep every entrance connected
+# to the south gate; routes never cross a business footprint or the two lakes.
+NAV_NODES = [
+    ("nav-assembly", "南门集合点", 67.0, 363.0, True, None),
+    ("nav-west-assembly", "西门集合点", -151.0, 239.0, True, None),
+    ("nav-east-assembly", "东门集合点", 251.0, -221.0, True, None),
+    ("nav-library", "图书馆入口", -53.0, 137.0, False, "bld-library"),
+    ("nav-teaching", "第一教学楼入口", 71.0, 249.0, False, "bld-teaching"),
+    ("nav-lab", "学科实验楼入口", 99.0, 320.0, False, "bld-lab"),
+    ("nav-sports", "体育馆入口", 27.0, 66.0, False, "bld-sports"),
+    ("nav-canteen", "第一食堂入口", -150.0, 10.0, False, "bld-canteen"),
+    ("nav-dorm", "学生宿舍一区入口", -34.0, -20.0, False, "bld-dorm"),
+    ("nav-south-plaza", "南门广场路口", 64.0, 296.0, False, None),
+    ("nav-east-plaza", "东侧广场路口", 146.0, 252.0, False, None),
+    ("nav-grid-0-0", "西环北路口", -140.0, 180.0, False, None),
+    ("nav-grid-0-1", "西环南路口", -120.0, 70.0, False, None),
+    ("nav-grid-0-2", "西连接路口", -70.0, 170.0, False, None),
+    ("nav-grid-1-0", "中轴北路口", -7.0, -190.0, False, None),
+    ("nav-grid-1-1", "中轴中路口", -7.0, -84.0, False, None),
+    ("nav-grid-1-2", "中轴南路口", -7.0, 160.0, False, None),
+    ("nav-grid-2-0", "东环北路口", 215.0, -160.0, False, None),
+    ("nav-grid-2-1", "东环中路口", 215.0, 130.0, False, None),
+    ("nav-grid-2-2", "东环南路口", 215.0, 300.0, False, None),
+]
+
+
+# M3 seed coordinates. Nodes still sitting exactly here are moved to the M7 replica layout
+# on upgrade; any operator-adjusted position is left untouched.
+LEGACY_POSITIONS = {
+    "nav-assembly": (0.0, 55.0),
+    "nav-west-assembly": (-65.0, 65.0),
+    "nav-library": (-25.0, -10.0),
+    "nav-teaching": (12.0, -13.0),
+    "nav-lab": (43.0, 0.0),
+    "nav-dorm": (-34.0, 35.0),
+    "nav-canteen": (2.0, 38.0),
+    "nav-sports": (38.0, 38.0),
+    "nav-grid-0-0": (-60.0, -40.0),
+    "nav-grid-0-1": (-60.0, 5.0),
+    "nav-grid-0-2": (-60.0, 50.0),
+    "nav-grid-1-0": (-13.0, -40.0),
+    "nav-grid-1-1": (-13.0, 5.0),
+    "nav-grid-1-2": (-13.0, 50.0),
+    "nav-grid-2-0": (65.0, -40.0),
+    "nav-grid-2-1": (65.0, 5.0),
+    "nav-grid-2-2": (65.0, 50.0),
+}
+
+NAV_LINKS = [
+    ("nav-assembly", "nav-south-plaza"),
+    ("nav-south-plaza", "nav-teaching"),
+    ("nav-south-plaza", "nav-lab"),
+    ("nav-south-plaza", "nav-east-plaza"),
+    ("nav-south-plaza", "nav-grid-0-2"),
+    ("nav-east-plaza", "nav-grid-2-2"),
+    ("nav-grid-2-2", "nav-grid-2-1"),
+    ("nav-grid-2-1", "nav-grid-2-0"),
+    ("nav-grid-2-0", "nav-east-assembly"),
+    ("nav-grid-2-1", "nav-grid-1-2"),
+    ("nav-grid-1-2", "nav-grid-1-1"),
+    ("nav-grid-1-1", "nav-grid-1-0"),
+    ("nav-grid-1-2", "nav-grid-0-2"),
+    ("nav-grid-0-2", "nav-grid-0-0"),
+    ("nav-grid-0-0", "nav-west-assembly"),
+    ("nav-grid-0-0", "nav-grid-0-1"),
+    ("nav-grid-0-1", "nav-canteen"),
+    ("nav-grid-0-2", "nav-library"),
+    ("nav-grid-1-2", "nav-sports"),
+    ("nav-grid-1-1", "nav-dorm"),
 ]
 
 
@@ -159,41 +291,6 @@ def seed(session: Session, seed_number: int = 25, reset: bool = False) -> bool:
                     energy_baseline=value,
                 )
 
-        session.add(
-            NavigationNode(
-                id=f"nav-{bid[4:]}",
-                campus_id="campus-demo",
-                building_id=bid,
-                name=f"{name}入口",
-                x=x,
-                z=z + depth / 2 + 3,
-                is_exit=False,
-            )
-        )
-    session.add(
-        NavigationNode(
-            id="nav-assembly",
-            campus_id="campus-demo",
-            building_id=None,
-            name="南门集合点",
-            x=0,
-            z=55,
-            is_exit=True,
-        )
-    )
-    session.flush()
-    nodes = list(session.scalars(select(NavigationNode).where(NavigationNode.is_exit.is_(False))))
-    for node in nodes:
-        session.add(
-            NavigationEdge(
-                id=f"edge-{node.id}-assembly",
-                from_node_id=node.id,
-                to_node_id="nav-assembly",
-                distance=round(math.hypot(node.x, node.z - 55), 2),
-                accessible=True,
-            )
-        )
-    session.flush()
     ensure_navigation(session)
     return True
 
@@ -216,93 +313,98 @@ def crosses_building(ax: float, az: float, bx: float, bz: float, building: Build
 
 
 def ensure_navigation(session: Session) -> bool:
-    """Append the M3 outdoor graph; preserve IDs and disable unsafe M0 placeholder edges."""
+    """Create missing nodes/edges of the schematic graph; never overwrite existing records.
+
+    Existing node coordinates are preserved so an upgrade does not rewrite operator data.
+    Accessible edges that would cross a business building are disabled in place.
+    """
     if session.get(Campus, "campus-demo") is None:
         return False
     changed = False
+    moved: set[str] = set()
     nodes = {n.id: n for n in session.scalars(select(NavigationNode))}
-    for ix, x in enumerate((-60.0, -13.0, 65.0)):
-        for iz, z in enumerate((-40.0, 5.0, 50.0)):
-            node_id = f"nav-grid-{ix}-{iz}"
-            if node_id not in nodes:
-                node = NavigationNode(
-                    id=node_id,
-                    campus_id="campus-demo",
-                    building_id=None,
-                    name=f"{('西侧', '中轴', '东侧')[ix]}{('北路口', '中庭路口', '南路口')[iz]}",
-                    x=x,
-                    z=z,
-                    is_exit=False,
-                )
-                session.add(node)
-                nodes[node_id] = node
+    for node_id, name, x, z, is_exit, building_id in NAV_NODES:
+        if node_id in nodes:
+            existing = nodes[node_id]
+            legacy = LEGACY_POSITIONS.get(node_id)
+            if legacy and (round(existing.x, 2), round(existing.z, 2)) == legacy:
+                existing.x, existing.z = x, z
+                moved.add(node_id)
                 changed = True
-    if "nav-west-assembly" not in nodes:
+            continue
         node = NavigationNode(
-            id="nav-west-assembly",
+            id=node_id,
             campus_id="campus-demo",
-            building_id=None,
-            name="西门集合点",
-            x=-65,
-            z=65,
-            is_exit=True,
+            building_id=building_id,
+            name=name,
+            x=x,
+            z=z,
+            is_exit=is_exit,
         )
         session.add(node)
-        nodes[node.id] = node
+        nodes[node_id] = node
         changed = True
     session.flush()
-    buildings = list(session.scalars(select(Building).order_by(Building.id)))
-    edges = list(session.scalars(select(NavigationEdge)))
-    pairs = {(e.from_node_id, e.to_node_id) for e in edges}
-    edge_ids = {e.id for e in edges}
+    edges = {e.id: e for e in session.scalars(select(NavigationEdge))}
+    pairs = {(e.from_node_id, e.to_node_id) for e in edges.values()}
 
-    def connect(aid: str, bid: str) -> None:
+    def connect(a_id: str, b_id: str) -> None:
         nonlocal changed
-        for start, end in ((aid, bid), (bid, aid)):
+        for start, end in ((a_id, b_id), (b_id, a_id)):
             if (start, end) in pairs:
                 continue
-            a, b = nodes[start], nodes[end]
             edge_id = f"edge-{start}-{end}"
-            if edge_id in edge_ids:
+            if edge_id in edges:
                 raise ValueError("navigation seed edge ID conflicts with an existing edge")
+            a, b = nodes[start], nodes[end]
             edge = NavigationEdge(
                 id=edge_id,
                 from_node_id=start,
                 to_node_id=end,
-                distance=math.hypot(a.x - b.x, a.z - b.z),
+                distance=round(math.hypot(a.x - b.x, a.z - b.z), 2),
                 accessible=True,
             )
             session.add(edge)
-            edges.append(edge)
+            edges[edge_id] = edge
             pairs.add((start, end))
-            edge_ids.add(edge_id)
             changed = True
 
-    for ix in range(3):
-        for iz in range(3):
-            if ix < 2:
-                connect(f"nav-grid-{ix}-{iz}", f"nav-grid-{ix + 1}-{iz}")
-            if iz < 2:
-                connect(f"nav-grid-{ix}-{iz}", f"nav-grid-{ix}-{iz + 1}")
-    grid = [n for n in nodes.values() if n.id.startswith("nav-grid-")]
-    for entrance in sorted((n for n in nodes.values() if n.building_id), key=lambda n: n.id):
-        candidates = [
-            n
-            for n in grid
-            if n.z >= entrance.z
-            and not any(crosses_building(entrance.x, entrance.z, n.x, n.z, b) for b in buildings)
-        ]
-        for node in sorted(
-            candidates, key=lambda n: (math.hypot(n.x - entrance.x, n.z - entrance.z), n.id)
-        )[:2]:
-            connect(entrance.id, node.id)
-    for exit_id in ("nav-assembly", "nav-west-assembly"):
-        for ix in range(3):
-            connect(exit_id, f"nav-grid-{ix}-2")
-    for edge in edges:
-        a, b = nodes[edge.from_node_id], nodes[edge.to_node_id]
+    for a, b in NAV_LINKS:
+        connect(a, b)
+    # M0 evidence edges keep their historical IDs (edge-nav-library-assembly, ...); they
+    # are disabled below when the straight line is unsafe. Historical runs reference them.
+    for node_id, _name, _x, _z, _exit, building_id in NAV_NODES:
+        if not building_id or (node_id, "nav-assembly") in pairs:
+            continue
+        legacy_id = f"edge-{node_id}-assembly"
+        if legacy_id in edges:
+            continue
+        start_node, end_node = nodes[node_id], nodes["nav-assembly"]
+        edge = NavigationEdge(
+            id=legacy_id,
+            from_node_id=node_id,
+            to_node_id="nav-assembly",
+            distance=round(math.hypot(start_node.x - end_node.x, start_node.z - end_node.z), 2),
+            accessible=True,
+        )
+        session.add(edge)
+        edges[legacy_id] = edge
+        pairs.add((node_id, "nav-assembly"))
+        changed = True
+    session.flush()
+    for edge in edges.values():
+        if not (moved & {edge.from_node_id, edge.to_node_id}):
+            continue
+        start_node = nodes[edge.from_node_id]
+        end_node = nodes[edge.to_node_id]
+        edge.distance = round(math.hypot(start_node.x - end_node.x, start_node.z - end_node.z), 2)
+    buildings = list(session.scalars(select(Building)))
+    for edge in edges.values():
+        start_node = nodes[edge.from_node_id]
+        end_node = nodes[edge.to_node_id]
         if edge.accessible and any(
-            crosses_building(a.x, a.z, b.x, b.z, building) for building in buildings
+            crosses_building(start_node.x, start_node.z, end_node.x, end_node.z, building)
+            for building in buildings
         ):
             edge.accessible = False
             changed = True

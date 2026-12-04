@@ -67,7 +67,7 @@ A\*用欧氏启发并按所有边权/几何长度最小比缩放，兼容旧边�
 
 ## M4 共享校园导览
 
-GET /guide在同一读事务返回GuidePlan：source=simulator、simulated_at、stops（order、完整BuildingView、共享node_id）、legs（from_node_id/target_node_id、outcome、reason、distance_m、points）、总distance_m、blocked_legs、assumptions。路线南门出发，经图书馆/教学楼/实验楼/体育中心/餐厅/公寓后返回南门，介绍及状态直接读取buildings，无前端业务副本。
+GET /guide在同一读事务返回GuidePlan：source=simulator、simulated_at、stops（order、完整BuildingView、共享node_id）、legs（from_node_id/target_node_id、outcome、reason、distance_m、points）、总distance_m、blocked_legs、assumptions。路线南门出发，经图书馆/第一教学楼/学科实验楼/体育馆/第一食堂/学生宿舍一区后返回南门，介绍及状态直接读取buildings，无前端业务副本。
 
 复用M3 A\*，仅导览调用显式允许目标为普通建筑入口；火灾推演仍必须以集合点为目标。当前活动火灾风险同样阻断导览，失败段无点/无距离；有阻断段时总距离为null，不用直线伪造完整路线。缺少建筑入口/校园数据503 GUIDE_UNAVAILABLE；查询不创建采样、告警或操作记录。相机导览是虚拟观察，不作为实际步行或消防疏散指引。
 
@@ -75,7 +75,7 @@ D03触发/恢复现在在目标整点生成全校6×2条good水电采样，仅�
 
 ## M5 交付与连接恢复约束
 
-API版本0.7.0，迁移头0005（0001—0004历史文件不变，0005新增会话与租约列）。REST/SSE共用原子快照，SSE每3秒发送snapshot；断开时5秒REST轮询。代理可能让已失效连接继续显示OPEN：超过9秒未收到有效快照后主动关闭重建；CLOSED也由轮询定时器重建，不能仅依赖浏览器自动重试。错误时保留最后有效快照并明确标记服务不可用，不以本地业务假数据补齐；网络错误和非JSON代理响应统一中文错误。
+API版本0.7.0，迁移头0005（0001—0004历史文件不变，0005新增会话与租约列）。M7将版本元数据升至0.8.0，路径、错误码与迁移头均不变。REST/SSE共用原子快照，SSE每3秒发送snapshot；断开时5秒REST轮询。代理可能让已失效连接继续显示OPEN：超过9秒未收到有效快照后主动关闭重建；CLOSED也由轮询定时器重建，不能仅依赖浏览器自动重试。错误时保留最后有效快照并明确标记服务不可用，不以本地业务假数据补齐；网络错误和非JSON代理响应统一中文错误。
 
 CLI stop-api/restart-api仅操作带PID创建时间校验的自有API进程；前端保留连接。verify-runtime使用独立数据库验证同页断连/恢复，verify-compose创建独立项目验证生产构建与持久化，均拒绝接管已有端口。
 
@@ -100,3 +100,12 @@ GET /api/v1/live返回统一Envelope，data={status:ok,process:alive}，不读�
 容量保护：遥测10000、操作1000、历史推演200（可配置）。超限写入409 `DEMO_CAPACITY_REACHED`，整个业务事务回滚，已记录的证据和幂等结果不删除；模拟器自动暂停，管理员重置后可继续。云端恢复模拟租约默认120秒，到期自动暂停，不依赖外部保活Ping。
 
 上述契约已同步到OpenAPI快照；鉴权使用自定义Bearer依赖，因此OpenAPI不声明security scheme，调用约束以本节和错误响应为准。
+
+## M7 校园复刻（数据更新，契约不变）
+
+路径、请求/响应结构、错误码、D01—D06 业务规则与迁移头 0005 均不变；仅 `GET /buildings`、`/snapshot`、`/guide` 中的建筑名称与几何数值更新，`GET /navigation` 的节点/边集合按真实道路重排。
+
+- 六栋建筑稳定 ID 不变，name 改为 图书馆、第一教学楼、学科实验楼、体育馆、第一食堂、学生宿舍一区；x/z/width/depth/height/floors 依 2020 官方平面图重描。capacity、occupancy、status、阈值与告警规则不变，D01 `building_count` 仍为 6。
+- 导航图 20 节点、46 条有向边、3 个集合点（南门 `nav-assembly`、东门 `nav-east-assembly`、西门 `nav-west-assembly`）。`nav-grid-1-0` 仍为 D05 默认起点，M0 六条 `edge-nav-*-assembly` ID 保留，穿越业务建筑者 `accessible=false`。A\* 规则、风险阻断、不可达语义均不变。
+- `POST /demo/scenarios/D05` 的默认 `risk_radius` 仍为 20；演示界面表单默认值调整为 30（仍在 0<r≤40 内），使扩大后的图书馆平面入口落入风险圈。API 行为不因此改变，显式传入 20 仍按 20 计算。
+- 静态复刻层只存在于前端 `campus-layout.json` 与 `data/campus/derived/`，不新增 API、不新增数据库对象；接口无需鉴权变化。
