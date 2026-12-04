@@ -143,7 +143,7 @@ def main() -> None:
         assert energy["anomalies"][0]["ratio"] == 2 and energy["anomalies"][0]["unit"] == "kWh"
         api("/demo/scenarios/D04", operation(mode="trigger"))
         assert len(api("/devices?status=fault")) == 2
-        fire_command = operation()
+        fire_command = operation(risk_radius=30)
         fire = api("/demo/scenarios/D05", fire_command)
         assert api("/demo/scenarios/D05", fire_command) == fire
         assert (
