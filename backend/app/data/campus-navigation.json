@@ -1,0 +1,6677 @@
+{
+  "meta": {
+    "version": "m8-1",
+    "unit": "m",
+    "disclaimer": "展示级示意复刻，非测绘成果",
+    "source": "scripts/build-campus-layout.py <- data/campus/m8/{buildings,navigation}.json",
+    "business_entrance_ids": [
+      "nav-library",
+      "nav-teaching",
+      "nav-lab",
+      "nav-sports",
+      "nav-canteen",
+      "nav-dorm"
+    ],
+    "d05_default_start_id": "nav-grid-1-0",
+    "d05_assembly_ids": [
+      "nav-assembly",
+      "nav-west-assembly",
+      "nav-east-assembly"
+    ],
+    "legacy_assembly_edge_ids": [
+      "edge-nav-canteen-assembly",
+      "edge-nav-dorm-assembly",
+      "edge-nav-lab-assembly",
+      "edge-nav-library-assembly",
+      "edge-nav-sports-assembly",
+      "edge-nav-teaching-assembly"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "ent-canteen-2",
+      "name": "第二食堂入口",
+      "x": 17.47,
+      "z": -280.78,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-canteen-4",
+      "name": "第四食堂入口",
+      "x": -245.09,
+      "z": 28.16,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-computer-college",
+      "name": "计算机学院楼入口",
+      "x": -126.68,
+      "z": 98.13,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-computer-lab-1",
+      "name": "计算机学院实验楼1入口",
+      "x": -126.68,
+      "z": 146.02,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-computer-lab-2",
+      "name": "计算机学院实验楼2入口",
+      "x": -144.52,
+      "z": 174.19,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-construction-lab",
+      "name": "建工实验楼入口",
+      "x": -9.3,
+      "z": -176.07,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-dorm-2",
+      "name": "学生宿舍二区入口",
+      "x": -135.13,
+      "z": 65.64,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-dorm-3",
+      "name": "学生宿舍三区入口",
+      "x": -181.61,
+      "z": -261.06,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-dorm-3d",
+      "name": "学生宿舍三区D栋入口",
+      "x": -75.97,
+      "z": -269.88,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-dorm-4",
+      "name": "学生宿舍四区入口",
+      "x": -150.16,
+      "z": -79.35,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-dorm-5",
+      "name": "学生宿舍五区入口",
+      "x": 137.95,
+      "z": 67.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-maintenance",
+      "name": "维修与能源管理中心入口",
+      "x": 157.86,
+      "z": 166.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-office-1",
+      "name": "办公楼1入口",
+      "x": 10.22,
+      "z": 78.89,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-office-2",
+      "name": "办公楼2入口",
+      "x": 4.32,
+      "z": 92.97,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-office-3",
+      "name": "办公楼3入口",
+      "x": 4.32,
+      "z": 128.64,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-office-4",
+      "name": "办公楼4入口",
+      "x": 2.92,
+      "z": 146.02,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-office-complex",
+      "name": "综合办公楼入口",
+      "x": 87.33,
+      "z": 47.88,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-secondary-school",
+      "name": "中专楼入口",
+      "x": -64.6,
+      "z": 190.61,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-staff-18",
+      "name": "教工18栋入口",
+      "x": -28.36,
+      "z": -304.24,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-staff-7",
+      "name": "教工7栋入口",
+      "x": 23.85,
+      "z": -192.87,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-staff-dorm",
+      "name": "教工宿舍区入口",
+      "x": 232.78,
+      "z": -280.16,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-teaching-2",
+      "name": "第二教学楼入口",
+      "x": -74.56,
+      "z": 281.7,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-tech-building",
+      "name": "科技楼入口",
+      "x": 24.52,
+      "z": -23.01,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "ent-tech-hall",
+      "name": "科技会堂入口",
+      "x": 24.52,
+      "z": -65.26,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-assembly",
+      "name": "南门集合点",
+      "x": 67.0,
+      "z": 363.0,
+      "is_exit": true,
+      "building_id": null,
+      "kind": "exit"
+    },
+    {
+      "id": "nav-canteen",
+      "name": "第一食堂入口",
+      "x": -150.16,
+      "z": 0.47,
+      "is_exit": false,
+      "building_id": "bld-canteen",
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-dorm",
+      "name": "学生宿舍一区入口",
+      "x": -36.54,
+      "z": -23.95,
+      "is_exit": false,
+      "building_id": "bld-dorm",
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-east-assembly",
+      "name": "东门集合点",
+      "x": 251.0,
+      "z": -221.0,
+      "is_exit": true,
+      "building_id": null,
+      "kind": "exit"
+    },
+    {
+      "id": "nav-east-bypass",
+      "name": "东门外辅路口",
+      "x": 250.0,
+      "z": -180.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-east-plaza",
+      "name": "东侧广场路口",
+      "x": 146.0,
+      "z": 252.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-0-0",
+      "name": "西环北路口",
+      "x": -140.0,
+      "z": 180.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-0-1",
+      "name": "西环南路口",
+      "x": -120.0,
+      "z": 70.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-0-2",
+      "name": "西连接路口",
+      "x": -70.0,
+      "z": 170.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-1-0",
+      "name": "中轴北路口",
+      "x": -7.0,
+      "z": -190.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-1-1",
+      "name": "中轴中路口",
+      "x": -7.0,
+      "z": -84.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-1-2",
+      "name": "中轴南路口",
+      "x": -7.0,
+      "z": 160.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-2-0",
+      "name": "东环北路口",
+      "x": 215.0,
+      "z": -160.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-2-1",
+      "name": "东环中路口",
+      "x": 215.0,
+      "z": 130.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-grid-2-2",
+      "name": "东环南路口",
+      "x": 215.0,
+      "z": 300.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-lab",
+      "name": "学科实验楼入口",
+      "x": 98.7,
+      "z": 317.3,
+      "is_exit": false,
+      "building_id": "bld-lab",
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-library",
+      "name": "图书馆入口",
+      "x": -51.74,
+      "z": 139.25,
+      "is_exit": false,
+      "building_id": "bld-library",
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-north-gate",
+      "name": "北门辅路口",
+      "x": 68.0,
+      "z": -200.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-office-bypass",
+      "name": "办公楼南辅路口",
+      "x": 215.0,
+      "z": 150.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-south-plaza",
+      "name": "南门广场路口",
+      "x": 64.0,
+      "z": 296.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-sports",
+      "name": "体育馆入口",
+      "x": 25.35,
+      "z": 52.58,
+      "is_exit": false,
+      "building_id": "bld-sports",
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-teaching",
+      "name": "第一教学楼入口",
+      "x": 68.17,
+      "z": 241.32,
+      "is_exit": false,
+      "building_id": "bld-teaching",
+      "kind": "entrance"
+    },
+    {
+      "id": "nav-west-assembly",
+      "name": "西门集合点",
+      "x": -151.0,
+      "z": 239.0,
+      "is_exit": true,
+      "building_id": null,
+      "kind": "exit"
+    },
+    {
+      "id": "nav-west-bypass",
+      "name": "西环辅路口",
+      "x": -120.0,
+      "z": 160.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-west-canteen",
+      "name": "第四食堂西路口",
+      "x": -225.0,
+      "z": 60.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-west-corridor",
+      "name": "西侧走廊路口",
+      "x": -225.0,
+      "z": 115.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-west-corridor2",
+      "name": "西侧走廊南路口",
+      "x": -120.0,
+      "z": 115.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "nav-west-south",
+      "name": "西环南辅路口",
+      "x": -115.0,
+      "z": 140.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "junction"
+    },
+    {
+      "id": "road-road-central-000",
+      "name": "中干道节点1",
+      "x": -5.07,
+      "z": -267.15,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-001",
+      "name": "中干道节点2",
+      "x": -5.07,
+      "z": -248.94,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-002",
+      "name": "中干道节点3",
+      "x": -5.07,
+      "z": -230.72,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-003",
+      "name": "中干道节点4",
+      "x": -5.07,
+      "z": -212.5,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-004",
+      "name": "中干道节点5",
+      "x": -5.07,
+      "z": -194.28,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-005",
+      "name": "中干道节点6",
+      "x": -5.07,
+      "z": -176.07,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-006",
+      "name": "中干道节点7",
+      "x": -5.07,
+      "z": -157.85,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-007",
+      "name": "中干道节点8",
+      "x": -5.07,
+      "z": -139.63,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-008",
+      "name": "中干道节点9",
+      "x": -5.07,
+      "z": -121.42,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-009",
+      "name": "中干道节点10",
+      "x": -5.07,
+      "z": -103.2,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-010",
+      "name": "中干道节点11",
+      "x": -5.07,
+      "z": -84.98,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-011",
+      "name": "中干道节点12",
+      "x": -5.07,
+      "z": -65.5,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-012",
+      "name": "中干道节点13",
+      "x": -5.07,
+      "z": -46.01,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-013",
+      "name": "中干道节点14",
+      "x": -5.07,
+      "z": -26.53,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-014",
+      "name": "中干道节点15",
+      "x": -5.07,
+      "z": -7.04,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-015",
+      "name": "中干道节点16",
+      "x": -5.07,
+      "z": 12.44,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-016",
+      "name": "中干道节点17",
+      "x": -5.07,
+      "z": 31.93,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-017",
+      "name": "中干道节点18",
+      "x": -5.07,
+      "z": 51.41,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-018",
+      "name": "中干道节点19",
+      "x": -5.07,
+      "z": 70.9,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-019",
+      "name": "中干道节点20",
+      "x": -5.07,
+      "z": 89.68,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-020",
+      "name": "中干道节点21",
+      "x": -5.07,
+      "z": 108.46,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-021",
+      "name": "中干道节点22",
+      "x": -5.07,
+      "z": 127.24,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-022",
+      "name": "中干道节点23",
+      "x": -5.07,
+      "z": 146.02,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-023",
+      "name": "中干道节点24",
+      "x": -5.07,
+      "z": 164.8,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-024",
+      "name": "中干道节点25",
+      "x": -5.07,
+      "z": 183.58,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-025",
+      "name": "中干道节点26",
+      "x": -5.07,
+      "z": 202.36,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-026",
+      "name": "中干道节点27",
+      "x": -5.07,
+      "z": 221.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-027",
+      "name": "中干道节点28",
+      "x": -5.07,
+      "z": 239.92,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-028",
+      "name": "中干道节点29",
+      "x": -0.69,
+      "z": 255.57,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-029",
+      "name": "中干道节点30",
+      "x": 3.69,
+      "z": 271.22,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-030",
+      "name": "中干道节点31",
+      "x": 8.08,
+      "z": 286.87,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-031",
+      "name": "中干道节点32",
+      "x": 19.34,
+      "z": 299.08,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-032",
+      "name": "中干道节点33",
+      "x": 30.61,
+      "z": 311.29,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-033",
+      "name": "中干道节点34",
+      "x": 38.12,
+      "z": 327.25,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-034",
+      "name": "中干道节点35",
+      "x": 45.64,
+      "z": 343.21,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-035",
+      "name": "中干道节点36",
+      "x": 51.27,
+      "z": 352.6,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-central-036",
+      "name": "中干道节点37",
+      "x": 56.9,
+      "z": 361.99,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-000",
+      "name": "大园路节点1",
+      "x": -214.85,
+      "z": -344.53,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-001",
+      "name": "大园路节点2",
+      "x": -195.5,
+      "z": -343.55,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-002",
+      "name": "大园路节点3",
+      "x": -176.16,
+      "z": -342.57,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-003",
+      "name": "大园路节点4",
+      "x": -156.82,
+      "z": -341.59,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-004",
+      "name": "大园路节点5",
+      "x": -137.47,
+      "z": -340.6,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-005",
+      "name": "大园路节点6",
+      "x": -118.13,
+      "z": -339.62,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-006",
+      "name": "大园路节点7",
+      "x": -98.79,
+      "z": -338.64,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-007",
+      "name": "大园路节点8",
+      "x": -79.44,
+      "z": -337.66,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-008",
+      "name": "大园路节点9",
+      "x": -60.1,
+      "z": -336.68,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-009",
+      "name": "大园路节点10",
+      "x": -40.75,
+      "z": -335.7,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-010",
+      "name": "大园路节点11",
+      "x": -21.97,
+      "z": -334.41,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-011",
+      "name": "大园路节点12",
+      "x": -3.19,
+      "z": -333.12,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-012",
+      "name": "大园路节点13",
+      "x": 15.59,
+      "z": -331.83,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-013",
+      "name": "大园路节点14",
+      "x": 34.37,
+      "z": -330.54,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-014",
+      "name": "大园路节点15",
+      "x": 53.15,
+      "z": -329.25,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-015",
+      "name": "大园路节点16",
+      "x": 71.93,
+      "z": -327.95,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-016",
+      "name": "大园路节点17",
+      "x": 90.71,
+      "z": -326.66,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-017",
+      "name": "大园路节点18",
+      "x": 109.49,
+      "z": -325.37,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-018",
+      "name": "大园路节点19",
+      "x": 126.9,
+      "z": -323.95,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-019",
+      "name": "大园路节点20",
+      "x": 144.31,
+      "z": -322.53,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-020",
+      "name": "大园路节点21",
+      "x": 161.73,
+      "z": -321.11,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-021",
+      "name": "大园路节点22",
+      "x": 179.14,
+      "z": -319.68,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-022",
+      "name": "大园路节点23",
+      "x": 196.55,
+      "z": -318.26,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-023",
+      "name": "大园路节点24",
+      "x": 213.96,
+      "z": -316.84,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-dayuan-024",
+      "name": "大园路节点25",
+      "x": 231.38,
+      "z": -315.42,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-000",
+      "name": "东干道节点1",
+      "x": 121.13,
+      "z": -201.42,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-001",
+      "name": "东干道节点2",
+      "x": 121.13,
+      "z": -181.79,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-002",
+      "name": "东干道节点3",
+      "x": 121.13,
+      "z": -162.15,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-003",
+      "name": "东干道节点4",
+      "x": 121.13,
+      "z": -142.52,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-004",
+      "name": "东干道节点5",
+      "x": 121.13,
+      "z": -122.88,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-005",
+      "name": "东干道节点6",
+      "x": 121.13,
+      "z": -103.25,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-006",
+      "name": "东干道节点7",
+      "x": 121.13,
+      "z": -83.62,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-007",
+      "name": "东干道节点8",
+      "x": 121.13,
+      "z": -63.98,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-008",
+      "name": "东干道节点9",
+      "x": 121.13,
+      "z": -44.35,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-009",
+      "name": "东干道节点10",
+      "x": 121.13,
+      "z": -24.71,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-010",
+      "name": "东干道节点11",
+      "x": 121.13,
+      "z": -5.08,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-011",
+      "name": "东干道节点12",
+      "x": 121.13,
+      "z": 14.55,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-012",
+      "name": "东干道节点13",
+      "x": 121.13,
+      "z": 30.21,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-013",
+      "name": "东干道节点14",
+      "x": 121.13,
+      "z": 45.86,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-014",
+      "name": "东干道节点15",
+      "x": 121.13,
+      "z": 61.51,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-015",
+      "name": "东干道节点16",
+      "x": 121.13,
+      "z": 78.95,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-016",
+      "name": "东干道节点17",
+      "x": 121.13,
+      "z": 96.38,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-017",
+      "name": "东干道节点18",
+      "x": 121.13,
+      "z": 113.82,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-018",
+      "name": "东干道节点19",
+      "x": 121.13,
+      "z": 131.26,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-019",
+      "name": "东干道节点20",
+      "x": 121.13,
+      "z": 148.7,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-020",
+      "name": "东干道节点21",
+      "x": 121.13,
+      "z": 166.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-021",
+      "name": "东干道节点22",
+      "x": 121.13,
+      "z": 183.58,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-022",
+      "name": "东干道节点23",
+      "x": 121.13,
+      "z": 200.01,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-023",
+      "name": "东干道节点24",
+      "x": 121.13,
+      "z": 216.45,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-024",
+      "name": "东干道节点25",
+      "x": 121.13,
+      "z": 232.88,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-025",
+      "name": "东干道节点26",
+      "x": 121.13,
+      "z": 249.31,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-026",
+      "name": "东干道节点27",
+      "x": 121.13,
+      "z": 268.09,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-000",
+      "name": "东门路节点1",
+      "x": 113.25,
+      "z": -192.97,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-001",
+      "name": "东门路节点2",
+      "x": 130.77,
+      "z": -193.28,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-002",
+      "name": "东门路节点3",
+      "x": 148.3,
+      "z": -193.6,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-003",
+      "name": "东门路节点4",
+      "x": 165.83,
+      "z": -193.91,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-004",
+      "name": "东门路节点5",
+      "x": 185.55,
+      "z": -194.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-005",
+      "name": "东门路节点6",
+      "x": 205.27,
+      "z": -194.38,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-006",
+      "name": "东门路节点7",
+      "x": 224.99,
+      "z": -194.61,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-east-gate-007",
+      "name": "东门路节点8",
+      "x": 244.71,
+      "z": -194.85,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-000",
+      "name": "官渡路节点1",
+      "x": -254.29,
+      "z": 368.57,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-001",
+      "name": "官渡路节点2",
+      "x": -234.64,
+      "z": 368.33,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-002",
+      "name": "官渡路节点3",
+      "x": -214.99,
+      "z": 368.1,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-003",
+      "name": "官渡路节点4",
+      "x": -195.34,
+      "z": 367.86,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-004",
+      "name": "官渡路节点5",
+      "x": -175.69,
+      "z": 367.63,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-005",
+      "name": "官渡路节点6",
+      "x": -156.04,
+      "z": 367.39,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-006",
+      "name": "官渡路节点7",
+      "x": -136.39,
+      "z": 367.16,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-007",
+      "name": "官渡路节点8",
+      "x": -116.74,
+      "z": 366.92,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-008",
+      "name": "官渡路节点9",
+      "x": -97.1,
+      "z": 366.69,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-009",
+      "name": "官渡路节点10",
+      "x": -78.31,
+      "z": 366.48,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-010",
+      "name": "官渡路节点11",
+      "x": -59.53,
+      "z": 366.27,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-011",
+      "name": "官渡路节点12",
+      "x": -40.75,
+      "z": 366.06,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-012",
+      "name": "官渡路节点13",
+      "x": -21.97,
+      "z": 365.85,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-013",
+      "name": "官渡路节点14",
+      "x": -3.19,
+      "z": 365.65,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-014",
+      "name": "官渡路节点15",
+      "x": 15.59,
+      "z": 365.44,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-015",
+      "name": "官渡路节点16",
+      "x": 34.37,
+      "z": 365.23,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-016",
+      "name": "官渡路节点17",
+      "x": 53.15,
+      "z": 365.02,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-017",
+      "name": "官渡路节点18",
+      "x": 71.93,
+      "z": 364.81,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-018",
+      "name": "官渡路节点19",
+      "x": 91.61,
+      "z": 364.53,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-019",
+      "name": "官渡路节点20",
+      "x": 111.29,
+      "z": 364.25,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-020",
+      "name": "官渡路节点21",
+      "x": 130.98,
+      "z": 363.97,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-021",
+      "name": "官渡路节点22",
+      "x": 150.66,
+      "z": 363.68,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-022",
+      "name": "官渡路节点23",
+      "x": 170.34,
+      "z": 363.4,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-023",
+      "name": "官渡路节点24",
+      "x": 190.02,
+      "z": 363.12,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-024",
+      "name": "官渡路节点25",
+      "x": 209.7,
+      "z": 362.84,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-025",
+      "name": "官渡路节点26",
+      "x": 229.38,
+      "z": 362.56,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-026",
+      "name": "官渡路节点27",
+      "x": 249.07,
+      "z": 362.28,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guandu-027",
+      "name": "官渡路节点28",
+      "x": 268.75,
+      "z": 361.99,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-000",
+      "name": "光华路节点1",
+      "x": 231.38,
+      "z": -315.42,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-001",
+      "name": "光华路节点2",
+      "x": 232.21,
+      "z": -297.79,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-002",
+      "name": "光华路节点3",
+      "x": 233.04,
+      "z": -280.16,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-003",
+      "name": "光华路节点4",
+      "x": 233.87,
+      "z": -262.54,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-004",
+      "name": "光华路节点5",
+      "x": 234.7,
+      "z": -244.91,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-005",
+      "name": "光华路节点6",
+      "x": 235.53,
+      "z": -227.28,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-006",
+      "name": "光华路节点7",
+      "x": 236.37,
+      "z": -209.66,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-007",
+      "name": "光华路节点8",
+      "x": 237.2,
+      "z": -192.03,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-008",
+      "name": "光华路节点9",
+      "x": 238.45,
+      "z": -173.25,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-009",
+      "name": "光华路节点10",
+      "x": 239.7,
+      "z": -154.47,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-010",
+      "name": "光华路节点11",
+      "x": 240.95,
+      "z": -135.69,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-011",
+      "name": "光华路节点12",
+      "x": 242.21,
+      "z": -116.91,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-012",
+      "name": "光华路节点13",
+      "x": 243.46,
+      "z": -98.13,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-013",
+      "name": "光华路节点14",
+      "x": 244.71,
+      "z": -79.35,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-014",
+      "name": "光华路节点15",
+      "x": 245.96,
+      "z": -60.57,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-015",
+      "name": "光华路节点16",
+      "x": 247.21,
+      "z": -41.79,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-016",
+      "name": "光华路节点17",
+      "x": 248.47,
+      "z": -23.01,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-017",
+      "name": "光华路节点18",
+      "x": 249.72,
+      "z": -4.23,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-018",
+      "name": "光华路节点19",
+      "x": 250.97,
+      "z": 14.55,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-019",
+      "name": "光华路节点20",
+      "x": 252.22,
+      "z": 33.34,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-020",
+      "name": "光华路节点21",
+      "x": 253.32,
+      "z": 52.83,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-021",
+      "name": "光华路节点22",
+      "x": 254.43,
+      "z": 72.32,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-022",
+      "name": "光华路节点23",
+      "x": 255.53,
+      "z": 91.82,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-023",
+      "name": "光华路节点24",
+      "x": 256.63,
+      "z": 111.31,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-024",
+      "name": "光华路节点25",
+      "x": 257.73,
+      "z": 130.81,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-025",
+      "name": "光华路节点26",
+      "x": 258.83,
+      "z": 150.3,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-026",
+      "name": "光华路节点27",
+      "x": 259.93,
+      "z": 169.79,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-027",
+      "name": "光华路节点28",
+      "x": 261.04,
+      "z": 189.29,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-028",
+      "name": "光华路节点29",
+      "x": 262.14,
+      "z": 208.78,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-029",
+      "name": "光华路节点30",
+      "x": 263.24,
+      "z": 228.28,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-030",
+      "name": "光华路节点31",
+      "x": 264.34,
+      "z": 247.77,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-031",
+      "name": "光华路节点32",
+      "x": 265.44,
+      "z": 267.27,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-032",
+      "name": "光华路节点33",
+      "x": 266.55,
+      "z": 286.76,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-033",
+      "name": "光华路节点34",
+      "x": 267.65,
+      "z": 306.25,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-guanghua-034",
+      "name": "光华路节点35",
+      "x": 268.75,
+      "z": 325.75,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-000",
+      "name": "中横路节点1",
+      "x": -147.8,
+      "z": -79.35,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-001",
+      "name": "中横路节点2",
+      "x": -130.2,
+      "z": -80.05,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-002",
+      "name": "中横路节点3",
+      "x": -112.59,
+      "z": -80.76,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-003",
+      "name": "中横路节点4",
+      "x": -94.98,
+      "z": -81.46,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-004",
+      "name": "中横路节点5",
+      "x": -77.38,
+      "z": -82.16,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-005",
+      "name": "中横路节点6",
+      "x": -59.77,
+      "z": -82.87,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-006",
+      "name": "中横路节点7",
+      "x": -42.16,
+      "z": -83.57,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-007",
+      "name": "中横路节点8",
+      "x": -24.56,
+      "z": -84.28,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-008",
+      "name": "中横路节点9",
+      "x": -6.95,
+      "z": -84.98,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-009",
+      "name": "中横路节点10",
+      "x": 10.22,
+      "z": -85.52,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-010",
+      "name": "中横路节点11",
+      "x": 27.39,
+      "z": -86.05,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-011",
+      "name": "中横路节点12",
+      "x": 44.56,
+      "z": -86.59,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-012",
+      "name": "中横路节点13",
+      "x": 61.73,
+      "z": -87.13,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-013",
+      "name": "中横路节点14",
+      "x": 78.9,
+      "z": -87.66,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-014",
+      "name": "中横路节点15",
+      "x": 96.08,
+      "z": -88.2,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-015",
+      "name": "中横路节点16",
+      "x": 113.25,
+      "z": -88.74,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-016",
+      "name": "中横路节点17",
+      "x": 129.4,
+      "z": -89.49,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-017",
+      "name": "中横路节点18",
+      "x": 145.55,
+      "z": -90.24,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-018",
+      "name": "中横路节点19",
+      "x": 161.7,
+      "z": -90.99,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-019",
+      "name": "中横路节点20",
+      "x": 177.85,
+      "z": -91.74,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-middle-020",
+      "name": "中横路节点21",
+      "x": 194.0,
+      "z": -92.49,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-000",
+      "name": "北横路节点1",
+      "x": -181.61,
+      "z": -259.64,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-001",
+      "name": "北横路节点2",
+      "x": -164.0,
+      "z": -259.41,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-002",
+      "name": "北横路节点3",
+      "x": -146.39,
+      "z": -259.17,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-003",
+      "name": "北横路节点4",
+      "x": -128.79,
+      "z": -258.94,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-004",
+      "name": "北横路节点5",
+      "x": -111.18,
+      "z": -258.7,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-005",
+      "name": "北横路节点6",
+      "x": -93.57,
+      "z": -258.47,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-006",
+      "name": "北横路节点7",
+      "x": -75.97,
+      "z": -258.23,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-007",
+      "name": "北横路节点8",
+      "x": -58.36,
+      "z": -258.0,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-008",
+      "name": "北横路节点9",
+      "x": -40.75,
+      "z": -257.76,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-009",
+      "name": "北横路节点10",
+      "x": -22.6,
+      "z": -257.45,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-010",
+      "name": "北横路节点11",
+      "x": -4.44,
+      "z": -257.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-011",
+      "name": "北横路节点12",
+      "x": 13.71,
+      "z": -256.82,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-012",
+      "name": "北横路节点13",
+      "x": 31.86,
+      "z": -256.51,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-013",
+      "name": "北横路节点14",
+      "x": 50.02,
+      "z": -256.2,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-north-014",
+      "name": "北横路节点15",
+      "x": 68.17,
+      "z": -255.88,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-000",
+      "name": "南横路节点1",
+      "x": -129.02,
+      "z": 73.71,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-001",
+      "name": "南横路节点2",
+      "x": -111.58,
+      "z": 73.31,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-002",
+      "name": "南横路节点3",
+      "x": -94.14,
+      "z": 72.91,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-003",
+      "name": "南横路节点4",
+      "x": -76.7,
+      "z": 72.51,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-004",
+      "name": "南横路节点5",
+      "x": -59.27,
+      "z": 72.1,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-005",
+      "name": "南横路节点6",
+      "x": -41.83,
+      "z": 71.7,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-006",
+      "name": "南横路节点7",
+      "x": -24.39,
+      "z": 71.3,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-007",
+      "name": "南横路节点8",
+      "x": -6.95,
+      "z": 70.9,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-008",
+      "name": "南横路节点9",
+      "x": 10.22,
+      "z": 70.49,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-009",
+      "name": "南横路节点10",
+      "x": 27.39,
+      "z": 70.09,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-010",
+      "name": "南横路节点11",
+      "x": 44.56,
+      "z": 69.69,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-011",
+      "name": "南横路节点12",
+      "x": 61.73,
+      "z": 69.29,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-012",
+      "name": "南横路节点13",
+      "x": 78.9,
+      "z": 68.88,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-013",
+      "name": "南横路节点14",
+      "x": 96.08,
+      "z": 68.48,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-014",
+      "name": "南横路节点15",
+      "x": 113.25,
+      "z": 68.08,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-south-015",
+      "name": "南横路节点16",
+      "x": 121.13,
+      "z": 67.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-000",
+      "name": "西干道节点1",
+      "x": -112.12,
+      "z": 52.12,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-001",
+      "name": "西干道节点2",
+      "x": -114.37,
+      "z": 70.9,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-002",
+      "name": "西干道节点3",
+      "x": -116.63,
+      "z": 89.68,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-003",
+      "name": "西干道节点4",
+      "x": -118.88,
+      "z": 108.46,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-004",
+      "name": "西干道节点5",
+      "x": -121.13,
+      "z": 127.24,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-005",
+      "name": "西干道节点6",
+      "x": -123.39,
+      "z": 146.02,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-006",
+      "name": "西干道节点7",
+      "x": -131.84,
+      "z": 160.1,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-007",
+      "name": "西干道节点8",
+      "x": -140.29,
+      "z": 174.19,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-008",
+      "name": "西干道节点9",
+      "x": -148.74,
+      "z": 188.27,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-009",
+      "name": "西干道节点10",
+      "x": -157.19,
+      "z": 202.36,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-010",
+      "name": "西干道节点11",
+      "x": -163.45,
+      "z": 221.14,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-011",
+      "name": "西干道节点12",
+      "x": -169.71,
+      "z": 239.92,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-012",
+      "name": "西干道节点13",
+      "x": -175.97,
+      "z": 258.7,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-013",
+      "name": "西干道节点14",
+      "x": -177.85,
+      "z": 277.48,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-014",
+      "name": "西干道节点15",
+      "x": -179.73,
+      "z": 296.26,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    },
+    {
+      "id": "road-road-west-015",
+      "name": "西干道节点16",
+      "x": -181.61,
+      "z": 315.04,
+      "is_exit": false,
+      "building_id": null,
+      "kind": "road"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-ent-canteen-2-road-road-north-011",
+      "from_node_id": "ent-canteen-2",
+      "to_node_id": "road-road-north-011",
+      "distance": 24.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-canteen-4-nav-west-canteen",
+      "from_node_id": "ent-canteen-4",
+      "to_node_id": "nav-west-canteen",
+      "distance": 37.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-computer-college-road-road-west-003",
+      "from_node_id": "ent-computer-college",
+      "to_node_id": "road-road-west-003",
+      "distance": 12.94,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-computer-lab-1-road-road-west-005",
+      "from_node_id": "ent-computer-lab-1",
+      "to_node_id": "road-road-west-005",
+      "distance": 3.29,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-computer-lab-2-road-road-west-007",
+      "from_node_id": "ent-computer-lab-2",
+      "to_node_id": "road-road-west-007",
+      "distance": 4.23,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-construction-lab-road-road-central-005",
+      "from_node_id": "ent-construction-lab",
+      "to_node_id": "road-road-central-005",
+      "distance": 4.23,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-dorm-2-road-road-south-000",
+      "from_node_id": "ent-dorm-2",
+      "to_node_id": "road-road-south-000",
+      "distance": 10.12,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-dorm-3-road-road-north-000",
+      "from_node_id": "ent-dorm-3",
+      "to_node_id": "road-road-north-000",
+      "distance": 1.42,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-dorm-3d-road-road-north-006",
+      "from_node_id": "ent-dorm-3d",
+      "to_node_id": "road-road-north-006",
+      "distance": 11.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-dorm-4-road-road-middle-000",
+      "from_node_id": "ent-dorm-4",
+      "to_node_id": "road-road-middle-000",
+      "distance": 2.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-dorm-5-road-road-south-015",
+      "from_node_id": "ent-dorm-5",
+      "to_node_id": "road-road-south-015",
+      "distance": 16.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-maintenance-road-road-east-020",
+      "from_node_id": "ent-maintenance",
+      "to_node_id": "road-road-east-020",
+      "distance": 36.73,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-office-1-road-road-south-008",
+      "from_node_id": "ent-office-1",
+      "to_node_id": "road-road-south-008",
+      "distance": 8.4,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-office-2-road-road-central-019",
+      "from_node_id": "ent-office-2",
+      "to_node_id": "road-road-central-019",
+      "distance": 9.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-office-3-road-road-central-021",
+      "from_node_id": "ent-office-3",
+      "to_node_id": "road-road-central-021",
+      "distance": 9.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-office-4-road-road-central-022",
+      "from_node_id": "ent-office-4",
+      "to_node_id": "road-road-central-022",
+      "distance": 7.99,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-office-complex-road-road-south-013",
+      "from_node_id": "ent-office-complex",
+      "to_node_id": "road-road-south-013",
+      "distance": 22.38,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-secondary-school-road-road-central-025",
+      "from_node_id": "ent-secondary-school",
+      "to_node_id": "road-road-central-025",
+      "distance": 60.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-staff-18-road-road-dayuan-010",
+      "from_node_id": "ent-staff-18",
+      "to_node_id": "road-road-dayuan-010",
+      "distance": 30.84,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-staff-7-road-road-central-004",
+      "from_node_id": "ent-staff-7",
+      "to_node_id": "road-road-central-004",
+      "distance": 28.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-staff-dorm-road-road-guanghua-002",
+      "from_node_id": "ent-staff-dorm",
+      "to_node_id": "road-road-guanghua-002",
+      "distance": 0.26,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-teaching-2-road-road-central-030",
+      "from_node_id": "ent-teaching-2",
+      "to_node_id": "road-road-central-030",
+      "distance": 82.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-tech-building-road-road-central-013",
+      "from_node_id": "ent-tech-building",
+      "to_node_id": "road-road-central-013",
+      "distance": 29.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-ent-tech-hall-road-road-middle-009",
+      "from_node_id": "ent-tech-hall",
+      "to_node_id": "road-road-middle-009",
+      "distance": 24.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-assembly-nav-south-plaza",
+      "from_node_id": "nav-assembly",
+      "to_node_id": "nav-south-plaza",
+      "distance": 67.07,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-assembly-road-road-guandu-017",
+      "from_node_id": "nav-assembly",
+      "to_node_id": "road-road-guandu-017",
+      "distance": 5.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-canteen-assembly",
+      "from_node_id": "nav-canteen",
+      "to_node_id": "nav-assembly",
+      "distance": 422.59,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-canteen-nav-grid-0-1",
+      "from_node_id": "nav-canteen",
+      "to_node_id": "nav-grid-0-1",
+      "distance": 75.79,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-canteen-road-road-west-000",
+      "from_node_id": "nav-canteen",
+      "to_node_id": "road-road-west-000",
+      "distance": 64.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-dorm-assembly",
+      "from_node_id": "nav-dorm",
+      "to_node_id": "nav-assembly",
+      "distance": 400.56,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-dorm-nav-grid-1-1",
+      "from_node_id": "nav-dorm",
+      "to_node_id": "nav-grid-1-1",
+      "distance": 66.92,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-dorm-road-road-central-013",
+      "from_node_id": "nav-dorm",
+      "to_node_id": "road-road-central-013",
+      "distance": 31.58,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-assembly-nav-east-bypass",
+      "from_node_id": "nav-east-assembly",
+      "to_node_id": "nav-east-bypass",
+      "distance": 41.01,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-assembly-nav-grid-2-0",
+      "from_node_id": "nav-east-assembly",
+      "to_node_id": "nav-grid-2-0",
+      "distance": 70.83,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-east-assembly-road-road-dayuan-024",
+      "from_node_id": "nav-east-assembly",
+      "to_node_id": "road-road-dayuan-024",
+      "distance": 96.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-bypass-nav-east-assembly",
+      "from_node_id": "nav-east-bypass",
+      "to_node_id": "nav-east-assembly",
+      "distance": 41.01,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-bypass-nav-grid-2-0",
+      "from_node_id": "nav-east-bypass",
+      "to_node_id": "nav-grid-2-0",
+      "distance": 40.31,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-bypass-road-road-east-gate-007",
+      "from_node_id": "nav-east-bypass",
+      "to_node_id": "road-road-east-gate-007",
+      "distance": 15.76,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-bypass-road-road-guanghua-008",
+      "from_node_id": "nav-east-bypass",
+      "to_node_id": "road-road-guanghua-008",
+      "distance": 13.38,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-plaza-nav-grid-2-2",
+      "from_node_id": "nav-east-plaza",
+      "to_node_id": "nav-grid-2-2",
+      "distance": 84.05,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-plaza-nav-south-plaza",
+      "from_node_id": "nav-east-plaza",
+      "to_node_id": "nav-south-plaza",
+      "distance": 93.06,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-east-plaza-road-road-east-025",
+      "from_node_id": "nav-east-plaza",
+      "to_node_id": "road-road-east-025",
+      "distance": 25.02,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-0-nav-grid-0-1",
+      "from_node_id": "nav-grid-0-0",
+      "to_node_id": "nav-grid-0-1",
+      "distance": 111.8,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-0-0-nav-grid-0-2",
+      "from_node_id": "nav-grid-0-0",
+      "to_node_id": "nav-grid-0-2",
+      "distance": 70.71,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-0-0-nav-west-assembly",
+      "from_node_id": "nav-grid-0-0",
+      "to_node_id": "nav-west-assembly",
+      "distance": 60.02,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-0-nav-west-bypass",
+      "from_node_id": "nav-grid-0-0",
+      "to_node_id": "nav-west-bypass",
+      "distance": 28.28,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-0-nav-west-south",
+      "from_node_id": "nav-grid-0-0",
+      "to_node_id": "nav-west-south",
+      "distance": 47.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-1-nav-canteen",
+      "from_node_id": "nav-grid-0-1",
+      "to_node_id": "nav-canteen",
+      "distance": 75.79,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-0-1-nav-grid-0-0",
+      "from_node_id": "nav-grid-0-1",
+      "to_node_id": "nav-grid-0-0",
+      "distance": 111.8,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-0-1-nav-west-corridor2",
+      "from_node_id": "nav-grid-0-1",
+      "to_node_id": "nav-west-corridor2",
+      "distance": 45.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-1-nav-west-south",
+      "from_node_id": "nav-grid-0-1",
+      "to_node_id": "nav-west-south",
+      "distance": 70.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-1-road-road-south-001",
+      "from_node_id": "nav-grid-0-1",
+      "to_node_id": "road-road-south-001",
+      "distance": 9.05,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-1-road-road-west-001",
+      "from_node_id": "nav-grid-0-1",
+      "to_node_id": "road-road-west-001",
+      "distance": 5.7,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-2-nav-grid-0-0",
+      "from_node_id": "nav-grid-0-2",
+      "to_node_id": "nav-grid-0-0",
+      "distance": 70.71,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-0-2-nav-grid-1-2",
+      "from_node_id": "nav-grid-0-2",
+      "to_node_id": "nav-grid-1-2",
+      "distance": 63.79,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-2-nav-library",
+      "from_node_id": "nav-grid-0-2",
+      "to_node_id": "nav-library",
+      "distance": 35.76,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-0-2-nav-south-plaza",
+      "from_node_id": "nav-grid-0-2",
+      "to_node_id": "nav-south-plaza",
+      "distance": 183.93,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-0-2-nav-west-bypass",
+      "from_node_id": "nav-grid-0-2",
+      "to_node_id": "nav-west-bypass",
+      "distance": 50.99,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-0-nav-grid-1-1",
+      "from_node_id": "nav-grid-1-0",
+      "to_node_id": "nav-grid-1-1",
+      "distance": 106.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-1-nav-dorm",
+      "from_node_id": "nav-grid-1-1",
+      "to_node_id": "nav-dorm",
+      "distance": 66.92,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-1-1-nav-grid-1-0",
+      "from_node_id": "nav-grid-1-1",
+      "to_node_id": "nav-grid-1-0",
+      "distance": 106.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-1-nav-grid-1-2",
+      "from_node_id": "nav-grid-1-1",
+      "to_node_id": "nav-grid-1-2",
+      "distance": 244.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-1-nav-north-gate",
+      "from_node_id": "nav-grid-1-1",
+      "to_node_id": "nav-north-gate",
+      "distance": 138.13,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-2-nav-grid-0-2",
+      "from_node_id": "nav-grid-1-2",
+      "to_node_id": "nav-grid-0-2",
+      "distance": 63.79,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-2-nav-grid-1-1",
+      "from_node_id": "nav-grid-1-2",
+      "to_node_id": "nav-grid-1-1",
+      "distance": 244.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-2-nav-grid-2-1",
+      "from_node_id": "nav-grid-1-2",
+      "to_node_id": "nav-grid-2-1",
+      "distance": 224.02,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-1-2-nav-office-bypass",
+      "from_node_id": "nav-grid-1-2",
+      "to_node_id": "nav-office-bypass",
+      "distance": 222.23,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-1-2-nav-sports",
+      "from_node_id": "nav-grid-1-2",
+      "to_node_id": "nav-sports",
+      "distance": 112.19,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-1-2-road-road-central-023",
+      "from_node_id": "nav-grid-1-2",
+      "to_node_id": "road-road-central-023",
+      "distance": 5.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-0-nav-east-assembly",
+      "from_node_id": "nav-grid-2-0",
+      "to_node_id": "nav-east-assembly",
+      "distance": 70.83,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-2-0-nav-east-bypass",
+      "from_node_id": "nav-grid-2-0",
+      "to_node_id": "nav-east-bypass",
+      "distance": 40.31,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-0-nav-grid-2-1",
+      "from_node_id": "nav-grid-2-0",
+      "to_node_id": "nav-grid-2-1",
+      "distance": 290.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-0-nav-north-gate",
+      "from_node_id": "nav-grid-2-0",
+      "to_node_id": "nav-north-gate",
+      "distance": 152.35,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-0-road-road-middle-020",
+      "from_node_id": "nav-grid-2-0",
+      "to_node_id": "road-road-middle-020",
+      "distance": 70.7,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-1-nav-grid-1-2",
+      "from_node_id": "nav-grid-2-1",
+      "to_node_id": "nav-grid-1-2",
+      "distance": 224.02,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-grid-2-1-nav-grid-2-0",
+      "from_node_id": "nav-grid-2-1",
+      "to_node_id": "nav-grid-2-0",
+      "distance": 290.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-1-nav-grid-2-2",
+      "from_node_id": "nav-grid-2-1",
+      "to_node_id": "nav-grid-2-2",
+      "distance": 170.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-1-nav-office-bypass",
+      "from_node_id": "nav-grid-2-1",
+      "to_node_id": "nav-office-bypass",
+      "distance": 20.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-2-nav-east-plaza",
+      "from_node_id": "nav-grid-2-2",
+      "to_node_id": "nav-east-plaza",
+      "distance": 84.05,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-grid-2-2-nav-grid-2-1",
+      "from_node_id": "nav-grid-2-2",
+      "to_node_id": "nav-grid-2-1",
+      "distance": 170.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-lab-assembly",
+      "from_node_id": "nav-lab",
+      "to_node_id": "nav-assembly",
+      "distance": 55.62,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-lab-nav-south-plaza",
+      "from_node_id": "nav-lab",
+      "to_node_id": "nav-south-plaza",
+      "distance": 40.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-library-assembly",
+      "from_node_id": "nav-library",
+      "to_node_id": "nav-assembly",
+      "distance": 253.3,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-library-nav-grid-0-2",
+      "from_node_id": "nav-library",
+      "to_node_id": "nav-grid-0-2",
+      "distance": 35.76,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-north-gate-nav-grid-1-1",
+      "from_node_id": "nav-north-gate",
+      "to_node_id": "nav-grid-1-1",
+      "distance": 138.13,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-north-gate-nav-grid-2-0",
+      "from_node_id": "nav-north-gate",
+      "to_node_id": "nav-grid-2-0",
+      "distance": 152.35,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-north-gate-road-road-north-014",
+      "from_node_id": "nav-north-gate",
+      "to_node_id": "road-road-north-014",
+      "distance": 55.88,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-office-bypass-nav-grid-1-2",
+      "from_node_id": "nav-office-bypass",
+      "to_node_id": "nav-grid-1-2",
+      "distance": 222.23,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-office-bypass-nav-grid-2-1",
+      "from_node_id": "nav-office-bypass",
+      "to_node_id": "nav-grid-2-1",
+      "distance": 20.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-south-plaza-nav-assembly",
+      "from_node_id": "nav-south-plaza",
+      "to_node_id": "nav-assembly",
+      "distance": 67.07,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-south-plaza-nav-east-plaza",
+      "from_node_id": "nav-south-plaza",
+      "to_node_id": "nav-east-plaza",
+      "distance": 93.06,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-south-plaza-nav-grid-0-2",
+      "from_node_id": "nav-south-plaza",
+      "to_node_id": "nav-grid-0-2",
+      "distance": 183.93,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-south-plaza-nav-lab",
+      "from_node_id": "nav-south-plaza",
+      "to_node_id": "nav-lab",
+      "distance": 40.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-south-plaza-nav-teaching",
+      "from_node_id": "nav-south-plaza",
+      "to_node_id": "nav-teaching",
+      "distance": 54.84,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-sports-assembly",
+      "from_node_id": "nav-sports",
+      "to_node_id": "nav-assembly",
+      "distance": 313.2,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-sports-nav-grid-1-2",
+      "from_node_id": "nav-sports",
+      "to_node_id": "nav-grid-1-2",
+      "distance": 112.19,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-sports-road-road-south-009",
+      "from_node_id": "nav-sports",
+      "to_node_id": "road-road-south-009",
+      "distance": 17.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-teaching-assembly",
+      "from_node_id": "nav-teaching",
+      "to_node_id": "nav-assembly",
+      "distance": 121.69,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-teaching-nav-south-plaza",
+      "from_node_id": "nav-teaching",
+      "to_node_id": "nav-south-plaza",
+      "distance": 54.84,
+      "accessible": false
+    },
+    {
+      "id": "edge-nav-teaching-road-road-east-025",
+      "from_node_id": "nav-teaching",
+      "to_node_id": "road-road-east-025",
+      "distance": 53.56,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-assembly-nav-grid-0-0",
+      "from_node_id": "nav-west-assembly",
+      "to_node_id": "nav-grid-0-0",
+      "distance": 60.02,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-bypass-nav-grid-0-0",
+      "from_node_id": "nav-west-bypass",
+      "to_node_id": "nav-grid-0-0",
+      "distance": 28.28,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-bypass-nav-grid-0-2",
+      "from_node_id": "nav-west-bypass",
+      "to_node_id": "nav-grid-0-2",
+      "distance": 50.99,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-canteen-ent-canteen-4",
+      "from_node_id": "nav-west-canteen",
+      "to_node_id": "ent-canteen-4",
+      "distance": 37.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-canteen-nav-west-corridor",
+      "from_node_id": "nav-west-canteen",
+      "to_node_id": "nav-west-corridor",
+      "distance": 55.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-corridor-nav-west-canteen",
+      "from_node_id": "nav-west-corridor",
+      "to_node_id": "nav-west-canteen",
+      "distance": 55.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-corridor-nav-west-corridor2",
+      "from_node_id": "nav-west-corridor",
+      "to_node_id": "nav-west-corridor2",
+      "distance": 105.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-corridor2-nav-grid-0-1",
+      "from_node_id": "nav-west-corridor2",
+      "to_node_id": "nav-grid-0-1",
+      "distance": 45.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-corridor2-nav-west-corridor",
+      "from_node_id": "nav-west-corridor2",
+      "to_node_id": "nav-west-corridor",
+      "distance": 105.0,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-south-nav-grid-0-0",
+      "from_node_id": "nav-west-south",
+      "to_node_id": "nav-grid-0-0",
+      "distance": 47.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-nav-west-south-nav-grid-0-1",
+      "from_node_id": "nav-west-south",
+      "to_node_id": "nav-grid-0-1",
+      "distance": 70.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-000-road-road-central-001",
+      "from_node_id": "road-road-central-000",
+      "to_node_id": "road-road-central-001",
+      "distance": 18.21,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-001-road-road-central-000",
+      "from_node_id": "road-road-central-001",
+      "to_node_id": "road-road-central-000",
+      "distance": 18.21,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-001-road-road-central-002",
+      "from_node_id": "road-road-central-001",
+      "to_node_id": "road-road-central-002",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-002-road-road-central-001",
+      "from_node_id": "road-road-central-002",
+      "to_node_id": "road-road-central-001",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-002-road-road-central-003",
+      "from_node_id": "road-road-central-002",
+      "to_node_id": "road-road-central-003",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-003-road-road-central-002",
+      "from_node_id": "road-road-central-003",
+      "to_node_id": "road-road-central-002",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-003-road-road-central-004",
+      "from_node_id": "road-road-central-003",
+      "to_node_id": "road-road-central-004",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-004-ent-staff-7",
+      "from_node_id": "road-road-central-004",
+      "to_node_id": "ent-staff-7",
+      "distance": 28.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-004-road-road-central-003",
+      "from_node_id": "road-road-central-004",
+      "to_node_id": "road-road-central-003",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-004-road-road-central-005",
+      "from_node_id": "road-road-central-004",
+      "to_node_id": "road-road-central-005",
+      "distance": 18.21,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-005-ent-construction-lab",
+      "from_node_id": "road-road-central-005",
+      "to_node_id": "ent-construction-lab",
+      "distance": 4.23,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-005-road-road-central-004",
+      "from_node_id": "road-road-central-005",
+      "to_node_id": "road-road-central-004",
+      "distance": 18.21,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-005-road-road-central-006",
+      "from_node_id": "road-road-central-005",
+      "to_node_id": "road-road-central-006",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-006-road-road-central-005",
+      "from_node_id": "road-road-central-006",
+      "to_node_id": "road-road-central-005",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-006-road-road-central-007",
+      "from_node_id": "road-road-central-006",
+      "to_node_id": "road-road-central-007",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-007-road-road-central-006",
+      "from_node_id": "road-road-central-007",
+      "to_node_id": "road-road-central-006",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-007-road-road-central-008",
+      "from_node_id": "road-road-central-007",
+      "to_node_id": "road-road-central-008",
+      "distance": 18.21,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-008-road-road-central-007",
+      "from_node_id": "road-road-central-008",
+      "to_node_id": "road-road-central-007",
+      "distance": 18.21,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-008-road-road-central-009",
+      "from_node_id": "road-road-central-008",
+      "to_node_id": "road-road-central-009",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-009-road-road-central-008",
+      "from_node_id": "road-road-central-009",
+      "to_node_id": "road-road-central-008",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-009-road-road-central-010",
+      "from_node_id": "road-road-central-009",
+      "to_node_id": "road-road-central-010",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-010-road-road-central-009",
+      "from_node_id": "road-road-central-010",
+      "to_node_id": "road-road-central-009",
+      "distance": 18.22,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-010-road-road-central-011",
+      "from_node_id": "road-road-central-010",
+      "to_node_id": "road-road-central-011",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-011-road-road-central-010",
+      "from_node_id": "road-road-central-011",
+      "to_node_id": "road-road-central-010",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-011-road-road-central-012",
+      "from_node_id": "road-road-central-011",
+      "to_node_id": "road-road-central-012",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-012-road-road-central-011",
+      "from_node_id": "road-road-central-012",
+      "to_node_id": "road-road-central-011",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-012-road-road-central-013",
+      "from_node_id": "road-road-central-012",
+      "to_node_id": "road-road-central-013",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-013-ent-tech-building",
+      "from_node_id": "road-road-central-013",
+      "to_node_id": "ent-tech-building",
+      "distance": 29.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-013-nav-dorm",
+      "from_node_id": "road-road-central-013",
+      "to_node_id": "nav-dorm",
+      "distance": 31.58,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-013-road-road-central-012",
+      "from_node_id": "road-road-central-013",
+      "to_node_id": "road-road-central-012",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-013-road-road-central-014",
+      "from_node_id": "road-road-central-013",
+      "to_node_id": "road-road-central-014",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-014-road-road-central-013",
+      "from_node_id": "road-road-central-014",
+      "to_node_id": "road-road-central-013",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-014-road-road-central-015",
+      "from_node_id": "road-road-central-014",
+      "to_node_id": "road-road-central-015",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-015-road-road-central-014",
+      "from_node_id": "road-road-central-015",
+      "to_node_id": "road-road-central-014",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-015-road-road-central-016",
+      "from_node_id": "road-road-central-015",
+      "to_node_id": "road-road-central-016",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-016-road-road-central-015",
+      "from_node_id": "road-road-central-016",
+      "to_node_id": "road-road-central-015",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-016-road-road-central-017",
+      "from_node_id": "road-road-central-016",
+      "to_node_id": "road-road-central-017",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-017-road-road-central-016",
+      "from_node_id": "road-road-central-017",
+      "to_node_id": "road-road-central-016",
+      "distance": 19.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-017-road-road-central-018",
+      "from_node_id": "road-road-central-017",
+      "to_node_id": "road-road-central-018",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-018-road-road-central-017",
+      "from_node_id": "road-road-central-018",
+      "to_node_id": "road-road-central-017",
+      "distance": 19.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-018-road-road-central-019",
+      "from_node_id": "road-road-central-018",
+      "to_node_id": "road-road-central-019",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-019-ent-office-2",
+      "from_node_id": "road-road-central-019",
+      "to_node_id": "ent-office-2",
+      "distance": 9.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-019-road-road-central-018",
+      "from_node_id": "road-road-central-019",
+      "to_node_id": "road-road-central-018",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-019-road-road-central-020",
+      "from_node_id": "road-road-central-019",
+      "to_node_id": "road-road-central-020",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-020-road-road-central-019",
+      "from_node_id": "road-road-central-020",
+      "to_node_id": "road-road-central-019",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-020-road-road-central-021",
+      "from_node_id": "road-road-central-020",
+      "to_node_id": "road-road-central-021",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-021-ent-office-3",
+      "from_node_id": "road-road-central-021",
+      "to_node_id": "ent-office-3",
+      "distance": 9.49,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-021-road-road-central-020",
+      "from_node_id": "road-road-central-021",
+      "to_node_id": "road-road-central-020",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-021-road-road-central-022",
+      "from_node_id": "road-road-central-021",
+      "to_node_id": "road-road-central-022",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-022-ent-office-4",
+      "from_node_id": "road-road-central-022",
+      "to_node_id": "ent-office-4",
+      "distance": 7.99,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-022-road-road-central-021",
+      "from_node_id": "road-road-central-022",
+      "to_node_id": "road-road-central-021",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-022-road-road-central-023",
+      "from_node_id": "road-road-central-022",
+      "to_node_id": "road-road-central-023",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-023-nav-grid-1-2",
+      "from_node_id": "road-road-central-023",
+      "to_node_id": "nav-grid-1-2",
+      "distance": 5.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-023-road-road-central-022",
+      "from_node_id": "road-road-central-023",
+      "to_node_id": "road-road-central-022",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-023-road-road-central-024",
+      "from_node_id": "road-road-central-023",
+      "to_node_id": "road-road-central-024",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-024-road-road-central-023",
+      "from_node_id": "road-road-central-024",
+      "to_node_id": "road-road-central-023",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-024-road-road-central-025",
+      "from_node_id": "road-road-central-024",
+      "to_node_id": "road-road-central-025",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-025-ent-secondary-school",
+      "from_node_id": "road-road-central-025",
+      "to_node_id": "ent-secondary-school",
+      "distance": 60.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-025-road-road-central-024",
+      "from_node_id": "road-road-central-025",
+      "to_node_id": "road-road-central-024",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-025-road-road-central-026",
+      "from_node_id": "road-road-central-025",
+      "to_node_id": "road-road-central-026",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-026-road-road-central-025",
+      "from_node_id": "road-road-central-026",
+      "to_node_id": "road-road-central-025",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-026-road-road-central-027",
+      "from_node_id": "road-road-central-026",
+      "to_node_id": "road-road-central-027",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-027-road-road-central-026",
+      "from_node_id": "road-road-central-027",
+      "to_node_id": "road-road-central-026",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-027-road-road-central-028",
+      "from_node_id": "road-road-central-027",
+      "to_node_id": "road-road-central-028",
+      "distance": 16.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-028-road-road-central-027",
+      "from_node_id": "road-road-central-028",
+      "to_node_id": "road-road-central-027",
+      "distance": 16.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-028-road-road-central-029",
+      "from_node_id": "road-road-central-028",
+      "to_node_id": "road-road-central-029",
+      "distance": 16.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-029-road-road-central-028",
+      "from_node_id": "road-road-central-029",
+      "to_node_id": "road-road-central-028",
+      "distance": 16.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-029-road-road-central-030",
+      "from_node_id": "road-road-central-029",
+      "to_node_id": "road-road-central-030",
+      "distance": 16.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-030-ent-teaching-2",
+      "from_node_id": "road-road-central-030",
+      "to_node_id": "ent-teaching-2",
+      "distance": 82.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-030-road-road-central-029",
+      "from_node_id": "road-road-central-030",
+      "to_node_id": "road-road-central-029",
+      "distance": 16.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-030-road-road-central-031",
+      "from_node_id": "road-road-central-030",
+      "to_node_id": "road-road-central-031",
+      "distance": 16.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-031-road-road-central-030",
+      "from_node_id": "road-road-central-031",
+      "to_node_id": "road-road-central-030",
+      "distance": 16.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-031-road-road-central-032",
+      "from_node_id": "road-road-central-031",
+      "to_node_id": "road-road-central-032",
+      "distance": 16.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-032-road-road-central-031",
+      "from_node_id": "road-road-central-032",
+      "to_node_id": "road-road-central-031",
+      "distance": 16.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-032-road-road-central-033",
+      "from_node_id": "road-road-central-032",
+      "to_node_id": "road-road-central-033",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-033-road-road-central-032",
+      "from_node_id": "road-road-central-033",
+      "to_node_id": "road-road-central-032",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-033-road-road-central-034",
+      "from_node_id": "road-road-central-033",
+      "to_node_id": "road-road-central-034",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-034-road-road-central-033",
+      "from_node_id": "road-road-central-034",
+      "to_node_id": "road-road-central-033",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-034-road-road-central-035",
+      "from_node_id": "road-road-central-034",
+      "to_node_id": "road-road-central-035",
+      "distance": 10.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-035-road-road-central-034",
+      "from_node_id": "road-road-central-035",
+      "to_node_id": "road-road-central-034",
+      "distance": 10.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-035-road-road-central-036",
+      "from_node_id": "road-road-central-035",
+      "to_node_id": "road-road-central-036",
+      "distance": 10.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-central-036-road-road-central-035",
+      "from_node_id": "road-road-central-036",
+      "to_node_id": "road-road-central-035",
+      "distance": 10.95,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-000-road-road-dayuan-001",
+      "from_node_id": "road-road-dayuan-000",
+      "to_node_id": "road-road-dayuan-001",
+      "distance": 19.37,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-001-road-road-dayuan-000",
+      "from_node_id": "road-road-dayuan-001",
+      "to_node_id": "road-road-dayuan-000",
+      "distance": 19.37,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-001-road-road-dayuan-002",
+      "from_node_id": "road-road-dayuan-001",
+      "to_node_id": "road-road-dayuan-002",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-002-road-road-dayuan-001",
+      "from_node_id": "road-road-dayuan-002",
+      "to_node_id": "road-road-dayuan-001",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-002-road-road-dayuan-003",
+      "from_node_id": "road-road-dayuan-002",
+      "to_node_id": "road-road-dayuan-003",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-003-road-road-dayuan-002",
+      "from_node_id": "road-road-dayuan-003",
+      "to_node_id": "road-road-dayuan-002",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-003-road-road-dayuan-004",
+      "from_node_id": "road-road-dayuan-003",
+      "to_node_id": "road-road-dayuan-004",
+      "distance": 19.38,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-004-road-road-dayuan-003",
+      "from_node_id": "road-road-dayuan-004",
+      "to_node_id": "road-road-dayuan-003",
+      "distance": 19.38,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-004-road-road-dayuan-005",
+      "from_node_id": "road-road-dayuan-004",
+      "to_node_id": "road-road-dayuan-005",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-005-road-road-dayuan-004",
+      "from_node_id": "road-road-dayuan-005",
+      "to_node_id": "road-road-dayuan-004",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-005-road-road-dayuan-006",
+      "from_node_id": "road-road-dayuan-005",
+      "to_node_id": "road-road-dayuan-006",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-006-road-road-dayuan-005",
+      "from_node_id": "road-road-dayuan-006",
+      "to_node_id": "road-road-dayuan-005",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-006-road-road-dayuan-007",
+      "from_node_id": "road-road-dayuan-006",
+      "to_node_id": "road-road-dayuan-007",
+      "distance": 19.37,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-007-road-road-dayuan-006",
+      "from_node_id": "road-road-dayuan-007",
+      "to_node_id": "road-road-dayuan-006",
+      "distance": 19.37,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-007-road-road-dayuan-008",
+      "from_node_id": "road-road-dayuan-007",
+      "to_node_id": "road-road-dayuan-008",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-008-road-road-dayuan-007",
+      "from_node_id": "road-road-dayuan-008",
+      "to_node_id": "road-road-dayuan-007",
+      "distance": 19.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-008-road-road-dayuan-009",
+      "from_node_id": "road-road-dayuan-008",
+      "to_node_id": "road-road-dayuan-009",
+      "distance": 19.37,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-009-road-road-dayuan-008",
+      "from_node_id": "road-road-dayuan-009",
+      "to_node_id": "road-road-dayuan-008",
+      "distance": 19.37,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-009-road-road-dayuan-010",
+      "from_node_id": "road-road-dayuan-009",
+      "to_node_id": "road-road-dayuan-010",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-010-ent-staff-18",
+      "from_node_id": "road-road-dayuan-010",
+      "to_node_id": "ent-staff-18",
+      "distance": 30.84,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-010-road-road-dayuan-009",
+      "from_node_id": "road-road-dayuan-010",
+      "to_node_id": "road-road-dayuan-009",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-010-road-road-dayuan-011",
+      "from_node_id": "road-road-dayuan-010",
+      "to_node_id": "road-road-dayuan-011",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-011-road-road-dayuan-010",
+      "from_node_id": "road-road-dayuan-011",
+      "to_node_id": "road-road-dayuan-010",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-011-road-road-dayuan-012",
+      "from_node_id": "road-road-dayuan-011",
+      "to_node_id": "road-road-dayuan-012",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-012-road-road-dayuan-011",
+      "from_node_id": "road-road-dayuan-012",
+      "to_node_id": "road-road-dayuan-011",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-012-road-road-dayuan-013",
+      "from_node_id": "road-road-dayuan-012",
+      "to_node_id": "road-road-dayuan-013",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-013-road-road-dayuan-012",
+      "from_node_id": "road-road-dayuan-013",
+      "to_node_id": "road-road-dayuan-012",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-013-road-road-dayuan-014",
+      "from_node_id": "road-road-dayuan-013",
+      "to_node_id": "road-road-dayuan-014",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-014-road-road-dayuan-013",
+      "from_node_id": "road-road-dayuan-014",
+      "to_node_id": "road-road-dayuan-013",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-014-road-road-dayuan-015",
+      "from_node_id": "road-road-dayuan-014",
+      "to_node_id": "road-road-dayuan-015",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-015-road-road-dayuan-014",
+      "from_node_id": "road-road-dayuan-015",
+      "to_node_id": "road-road-dayuan-014",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-015-road-road-dayuan-016",
+      "from_node_id": "road-road-dayuan-015",
+      "to_node_id": "road-road-dayuan-016",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-016-road-road-dayuan-015",
+      "from_node_id": "road-road-dayuan-016",
+      "to_node_id": "road-road-dayuan-015",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-016-road-road-dayuan-017",
+      "from_node_id": "road-road-dayuan-016",
+      "to_node_id": "road-road-dayuan-017",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-017-road-road-dayuan-016",
+      "from_node_id": "road-road-dayuan-017",
+      "to_node_id": "road-road-dayuan-016",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-017-road-road-dayuan-018",
+      "from_node_id": "road-road-dayuan-017",
+      "to_node_id": "road-road-dayuan-018",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-018-road-road-dayuan-017",
+      "from_node_id": "road-road-dayuan-018",
+      "to_node_id": "road-road-dayuan-017",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-018-road-road-dayuan-019",
+      "from_node_id": "road-road-dayuan-018",
+      "to_node_id": "road-road-dayuan-019",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-019-road-road-dayuan-018",
+      "from_node_id": "road-road-dayuan-019",
+      "to_node_id": "road-road-dayuan-018",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-019-road-road-dayuan-020",
+      "from_node_id": "road-road-dayuan-019",
+      "to_node_id": "road-road-dayuan-020",
+      "distance": 17.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-020-road-road-dayuan-019",
+      "from_node_id": "road-road-dayuan-020",
+      "to_node_id": "road-road-dayuan-019",
+      "distance": 17.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-020-road-road-dayuan-021",
+      "from_node_id": "road-road-dayuan-020",
+      "to_node_id": "road-road-dayuan-021",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-021-road-road-dayuan-020",
+      "from_node_id": "road-road-dayuan-021",
+      "to_node_id": "road-road-dayuan-020",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-021-road-road-dayuan-022",
+      "from_node_id": "road-road-dayuan-021",
+      "to_node_id": "road-road-dayuan-022",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-022-road-road-dayuan-021",
+      "from_node_id": "road-road-dayuan-022",
+      "to_node_id": "road-road-dayuan-021",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-022-road-road-dayuan-023",
+      "from_node_id": "road-road-dayuan-022",
+      "to_node_id": "road-road-dayuan-023",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-023-road-road-dayuan-022",
+      "from_node_id": "road-road-dayuan-023",
+      "to_node_id": "road-road-dayuan-022",
+      "distance": 17.47,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-023-road-road-dayuan-024",
+      "from_node_id": "road-road-dayuan-023",
+      "to_node_id": "road-road-dayuan-024",
+      "distance": 17.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-024-nav-east-assembly",
+      "from_node_id": "road-road-dayuan-024",
+      "to_node_id": "nav-east-assembly",
+      "distance": 96.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-dayuan-024-road-road-dayuan-023",
+      "from_node_id": "road-road-dayuan-024",
+      "to_node_id": "road-road-dayuan-023",
+      "distance": 17.48,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-000-road-road-east-001",
+      "from_node_id": "road-road-east-000",
+      "to_node_id": "road-road-east-001",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-001-road-road-east-000",
+      "from_node_id": "road-road-east-001",
+      "to_node_id": "road-road-east-000",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-001-road-road-east-002",
+      "from_node_id": "road-road-east-001",
+      "to_node_id": "road-road-east-002",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-002-road-road-east-001",
+      "from_node_id": "road-road-east-002",
+      "to_node_id": "road-road-east-001",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-002-road-road-east-003",
+      "from_node_id": "road-road-east-002",
+      "to_node_id": "road-road-east-003",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-003-road-road-east-002",
+      "from_node_id": "road-road-east-003",
+      "to_node_id": "road-road-east-002",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-003-road-road-east-004",
+      "from_node_id": "road-road-east-003",
+      "to_node_id": "road-road-east-004",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-004-road-road-east-003",
+      "from_node_id": "road-road-east-004",
+      "to_node_id": "road-road-east-003",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-004-road-road-east-005",
+      "from_node_id": "road-road-east-004",
+      "to_node_id": "road-road-east-005",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-005-road-road-east-004",
+      "from_node_id": "road-road-east-005",
+      "to_node_id": "road-road-east-004",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-005-road-road-east-006",
+      "from_node_id": "road-road-east-005",
+      "to_node_id": "road-road-east-006",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-006-road-road-east-005",
+      "from_node_id": "road-road-east-006",
+      "to_node_id": "road-road-east-005",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-006-road-road-east-007",
+      "from_node_id": "road-road-east-006",
+      "to_node_id": "road-road-east-007",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-007-road-road-east-006",
+      "from_node_id": "road-road-east-007",
+      "to_node_id": "road-road-east-006",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-007-road-road-east-008",
+      "from_node_id": "road-road-east-007",
+      "to_node_id": "road-road-east-008",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-008-road-road-east-007",
+      "from_node_id": "road-road-east-008",
+      "to_node_id": "road-road-east-007",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-008-road-road-east-009",
+      "from_node_id": "road-road-east-008",
+      "to_node_id": "road-road-east-009",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-009-road-road-east-008",
+      "from_node_id": "road-road-east-009",
+      "to_node_id": "road-road-east-008",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-009-road-road-east-010",
+      "from_node_id": "road-road-east-009",
+      "to_node_id": "road-road-east-010",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-010-road-road-east-009",
+      "from_node_id": "road-road-east-010",
+      "to_node_id": "road-road-east-009",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-010-road-road-east-011",
+      "from_node_id": "road-road-east-010",
+      "to_node_id": "road-road-east-011",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-011-road-road-east-010",
+      "from_node_id": "road-road-east-011",
+      "to_node_id": "road-road-east-010",
+      "distance": 19.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-011-road-road-east-012",
+      "from_node_id": "road-road-east-011",
+      "to_node_id": "road-road-east-012",
+      "distance": 15.66,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-012-road-road-east-011",
+      "from_node_id": "road-road-east-012",
+      "to_node_id": "road-road-east-011",
+      "distance": 15.66,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-012-road-road-east-013",
+      "from_node_id": "road-road-east-012",
+      "to_node_id": "road-road-east-013",
+      "distance": 15.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-013-road-road-east-012",
+      "from_node_id": "road-road-east-013",
+      "to_node_id": "road-road-east-012",
+      "distance": 15.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-013-road-road-east-014",
+      "from_node_id": "road-road-east-013",
+      "to_node_id": "road-road-east-014",
+      "distance": 15.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-014-road-road-east-013",
+      "from_node_id": "road-road-east-014",
+      "to_node_id": "road-road-east-013",
+      "distance": 15.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-014-road-road-east-015",
+      "from_node_id": "road-road-east-014",
+      "to_node_id": "road-road-east-015",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-015-road-road-east-014",
+      "from_node_id": "road-road-east-015",
+      "to_node_id": "road-road-east-014",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-015-road-road-east-016",
+      "from_node_id": "road-road-east-015",
+      "to_node_id": "road-road-east-016",
+      "distance": 17.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-016-road-road-east-015",
+      "from_node_id": "road-road-east-016",
+      "to_node_id": "road-road-east-015",
+      "distance": 17.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-016-road-road-east-017",
+      "from_node_id": "road-road-east-016",
+      "to_node_id": "road-road-east-017",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-017-road-road-east-016",
+      "from_node_id": "road-road-east-017",
+      "to_node_id": "road-road-east-016",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-017-road-road-east-018",
+      "from_node_id": "road-road-east-017",
+      "to_node_id": "road-road-east-018",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-018-road-road-east-017",
+      "from_node_id": "road-road-east-018",
+      "to_node_id": "road-road-east-017",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-018-road-road-east-019",
+      "from_node_id": "road-road-east-018",
+      "to_node_id": "road-road-east-019",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-019-road-road-east-018",
+      "from_node_id": "road-road-east-019",
+      "to_node_id": "road-road-east-018",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-019-road-road-east-020",
+      "from_node_id": "road-road-east-019",
+      "to_node_id": "road-road-east-020",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-020-ent-maintenance",
+      "from_node_id": "road-road-east-020",
+      "to_node_id": "ent-maintenance",
+      "distance": 36.73,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-020-road-road-east-019",
+      "from_node_id": "road-road-east-020",
+      "to_node_id": "road-road-east-019",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-020-road-road-east-021",
+      "from_node_id": "road-road-east-020",
+      "to_node_id": "road-road-east-021",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-021-road-road-east-020",
+      "from_node_id": "road-road-east-021",
+      "to_node_id": "road-road-east-020",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-021-road-road-east-022",
+      "from_node_id": "road-road-east-021",
+      "to_node_id": "road-road-east-022",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-022-road-road-east-021",
+      "from_node_id": "road-road-east-022",
+      "to_node_id": "road-road-east-021",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-022-road-road-east-023",
+      "from_node_id": "road-road-east-022",
+      "to_node_id": "road-road-east-023",
+      "distance": 16.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-023-road-road-east-022",
+      "from_node_id": "road-road-east-023",
+      "to_node_id": "road-road-east-022",
+      "distance": 16.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-023-road-road-east-024",
+      "from_node_id": "road-road-east-023",
+      "to_node_id": "road-road-east-024",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-024-road-road-east-023",
+      "from_node_id": "road-road-east-024",
+      "to_node_id": "road-road-east-023",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-024-road-road-east-025",
+      "from_node_id": "road-road-east-024",
+      "to_node_id": "road-road-east-025",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-025-nav-east-plaza",
+      "from_node_id": "road-road-east-025",
+      "to_node_id": "nav-east-plaza",
+      "distance": 25.02,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-025-nav-teaching",
+      "from_node_id": "road-road-east-025",
+      "to_node_id": "nav-teaching",
+      "distance": 53.56,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-025-road-road-east-024",
+      "from_node_id": "road-road-east-025",
+      "to_node_id": "road-road-east-024",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-025-road-road-east-026",
+      "from_node_id": "road-road-east-025",
+      "to_node_id": "road-road-east-026",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-026-road-road-east-025",
+      "from_node_id": "road-road-east-026",
+      "to_node_id": "road-road-east-025",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-000-road-road-east-gate-001",
+      "from_node_id": "road-road-east-gate-000",
+      "to_node_id": "road-road-east-gate-001",
+      "distance": 17.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-001-road-road-east-gate-000",
+      "from_node_id": "road-road-east-gate-001",
+      "to_node_id": "road-road-east-gate-000",
+      "distance": 17.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-001-road-road-east-gate-002",
+      "from_node_id": "road-road-east-gate-001",
+      "to_node_id": "road-road-east-gate-002",
+      "distance": 17.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-002-road-road-east-gate-001",
+      "from_node_id": "road-road-east-gate-002",
+      "to_node_id": "road-road-east-gate-001",
+      "distance": 17.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-002-road-road-east-gate-003",
+      "from_node_id": "road-road-east-gate-002",
+      "to_node_id": "road-road-east-gate-003",
+      "distance": 17.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-003-road-road-east-gate-002",
+      "from_node_id": "road-road-east-gate-003",
+      "to_node_id": "road-road-east-gate-002",
+      "distance": 17.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-003-road-road-east-gate-004",
+      "from_node_id": "road-road-east-gate-003",
+      "to_node_id": "road-road-east-gate-004",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-004-road-road-east-gate-003",
+      "from_node_id": "road-road-east-gate-004",
+      "to_node_id": "road-road-east-gate-003",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-004-road-road-east-gate-005",
+      "from_node_id": "road-road-east-gate-004",
+      "to_node_id": "road-road-east-gate-005",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-005-road-road-east-gate-004",
+      "from_node_id": "road-road-east-gate-005",
+      "to_node_id": "road-road-east-gate-004",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-005-road-road-east-gate-006",
+      "from_node_id": "road-road-east-gate-005",
+      "to_node_id": "road-road-east-gate-006",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-006-road-road-east-gate-005",
+      "from_node_id": "road-road-east-gate-006",
+      "to_node_id": "road-road-east-gate-005",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-006-road-road-east-gate-007",
+      "from_node_id": "road-road-east-gate-006",
+      "to_node_id": "road-road-east-gate-007",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-007-nav-east-bypass",
+      "from_node_id": "road-road-east-gate-007",
+      "to_node_id": "nav-east-bypass",
+      "distance": 15.76,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-east-gate-007-road-road-east-gate-006",
+      "from_node_id": "road-road-east-gate-007",
+      "to_node_id": "road-road-east-gate-006",
+      "distance": 19.72,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-000-road-road-guandu-001",
+      "from_node_id": "road-road-guandu-000",
+      "to_node_id": "road-road-guandu-001",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-001-road-road-guandu-000",
+      "from_node_id": "road-road-guandu-001",
+      "to_node_id": "road-road-guandu-000",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-001-road-road-guandu-002",
+      "from_node_id": "road-road-guandu-001",
+      "to_node_id": "road-road-guandu-002",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-002-road-road-guandu-001",
+      "from_node_id": "road-road-guandu-002",
+      "to_node_id": "road-road-guandu-001",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-002-road-road-guandu-003",
+      "from_node_id": "road-road-guandu-002",
+      "to_node_id": "road-road-guandu-003",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-003-road-road-guandu-002",
+      "from_node_id": "road-road-guandu-003",
+      "to_node_id": "road-road-guandu-002",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-003-road-road-guandu-004",
+      "from_node_id": "road-road-guandu-003",
+      "to_node_id": "road-road-guandu-004",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-004-road-road-guandu-003",
+      "from_node_id": "road-road-guandu-004",
+      "to_node_id": "road-road-guandu-003",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-004-road-road-guandu-005",
+      "from_node_id": "road-road-guandu-004",
+      "to_node_id": "road-road-guandu-005",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-005-road-road-guandu-004",
+      "from_node_id": "road-road-guandu-005",
+      "to_node_id": "road-road-guandu-004",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-005-road-road-guandu-006",
+      "from_node_id": "road-road-guandu-005",
+      "to_node_id": "road-road-guandu-006",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-006-road-road-guandu-005",
+      "from_node_id": "road-road-guandu-006",
+      "to_node_id": "road-road-guandu-005",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-006-road-road-guandu-007",
+      "from_node_id": "road-road-guandu-006",
+      "to_node_id": "road-road-guandu-007",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-007-road-road-guandu-006",
+      "from_node_id": "road-road-guandu-007",
+      "to_node_id": "road-road-guandu-006",
+      "distance": 19.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-007-road-road-guandu-008",
+      "from_node_id": "road-road-guandu-007",
+      "to_node_id": "road-road-guandu-008",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-008-road-road-guandu-007",
+      "from_node_id": "road-road-guandu-008",
+      "to_node_id": "road-road-guandu-007",
+      "distance": 19.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-008-road-road-guandu-009",
+      "from_node_id": "road-road-guandu-008",
+      "to_node_id": "road-road-guandu-009",
+      "distance": 18.79,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-009-road-road-guandu-008",
+      "from_node_id": "road-road-guandu-009",
+      "to_node_id": "road-road-guandu-008",
+      "distance": 18.79,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-009-road-road-guandu-010",
+      "from_node_id": "road-road-guandu-009",
+      "to_node_id": "road-road-guandu-010",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-010-road-road-guandu-009",
+      "from_node_id": "road-road-guandu-010",
+      "to_node_id": "road-road-guandu-009",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-010-road-road-guandu-011",
+      "from_node_id": "road-road-guandu-010",
+      "to_node_id": "road-road-guandu-011",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-011-road-road-guandu-010",
+      "from_node_id": "road-road-guandu-011",
+      "to_node_id": "road-road-guandu-010",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-011-road-road-guandu-012",
+      "from_node_id": "road-road-guandu-011",
+      "to_node_id": "road-road-guandu-012",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-012-road-road-guandu-011",
+      "from_node_id": "road-road-guandu-012",
+      "to_node_id": "road-road-guandu-011",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-012-road-road-guandu-013",
+      "from_node_id": "road-road-guandu-012",
+      "to_node_id": "road-road-guandu-013",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-013-road-road-guandu-012",
+      "from_node_id": "road-road-guandu-013",
+      "to_node_id": "road-road-guandu-012",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-013-road-road-guandu-014",
+      "from_node_id": "road-road-guandu-013",
+      "to_node_id": "road-road-guandu-014",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-014-road-road-guandu-013",
+      "from_node_id": "road-road-guandu-014",
+      "to_node_id": "road-road-guandu-013",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-014-road-road-guandu-015",
+      "from_node_id": "road-road-guandu-014",
+      "to_node_id": "road-road-guandu-015",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-015-road-road-guandu-014",
+      "from_node_id": "road-road-guandu-015",
+      "to_node_id": "road-road-guandu-014",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-015-road-road-guandu-016",
+      "from_node_id": "road-road-guandu-015",
+      "to_node_id": "road-road-guandu-016",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-016-road-road-guandu-015",
+      "from_node_id": "road-road-guandu-016",
+      "to_node_id": "road-road-guandu-015",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-016-road-road-guandu-017",
+      "from_node_id": "road-road-guandu-016",
+      "to_node_id": "road-road-guandu-017",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-017-nav-assembly",
+      "from_node_id": "road-road-guandu-017",
+      "to_node_id": "nav-assembly",
+      "distance": 5.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-017-road-road-guandu-016",
+      "from_node_id": "road-road-guandu-017",
+      "to_node_id": "road-road-guandu-016",
+      "distance": 18.78,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-017-road-road-guandu-018",
+      "from_node_id": "road-road-guandu-017",
+      "to_node_id": "road-road-guandu-018",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-018-road-road-guandu-017",
+      "from_node_id": "road-road-guandu-018",
+      "to_node_id": "road-road-guandu-017",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-018-road-road-guandu-019",
+      "from_node_id": "road-road-guandu-018",
+      "to_node_id": "road-road-guandu-019",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-019-road-road-guandu-018",
+      "from_node_id": "road-road-guandu-019",
+      "to_node_id": "road-road-guandu-018",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-019-road-road-guandu-020",
+      "from_node_id": "road-road-guandu-019",
+      "to_node_id": "road-road-guandu-020",
+      "distance": 19.69,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-020-road-road-guandu-019",
+      "from_node_id": "road-road-guandu-020",
+      "to_node_id": "road-road-guandu-019",
+      "distance": 19.69,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-020-road-road-guandu-021",
+      "from_node_id": "road-road-guandu-020",
+      "to_node_id": "road-road-guandu-021",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-021-road-road-guandu-020",
+      "from_node_id": "road-road-guandu-021",
+      "to_node_id": "road-road-guandu-020",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-021-road-road-guandu-022",
+      "from_node_id": "road-road-guandu-021",
+      "to_node_id": "road-road-guandu-022",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-022-road-road-guandu-021",
+      "from_node_id": "road-road-guandu-022",
+      "to_node_id": "road-road-guandu-021",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-022-road-road-guandu-023",
+      "from_node_id": "road-road-guandu-022",
+      "to_node_id": "road-road-guandu-023",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-023-road-road-guandu-022",
+      "from_node_id": "road-road-guandu-023",
+      "to_node_id": "road-road-guandu-022",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-023-road-road-guandu-024",
+      "from_node_id": "road-road-guandu-023",
+      "to_node_id": "road-road-guandu-024",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-024-road-road-guandu-023",
+      "from_node_id": "road-road-guandu-024",
+      "to_node_id": "road-road-guandu-023",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-024-road-road-guandu-025",
+      "from_node_id": "road-road-guandu-024",
+      "to_node_id": "road-road-guandu-025",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-025-road-road-guandu-024",
+      "from_node_id": "road-road-guandu-025",
+      "to_node_id": "road-road-guandu-024",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-025-road-road-guandu-026",
+      "from_node_id": "road-road-guandu-025",
+      "to_node_id": "road-road-guandu-026",
+      "distance": 19.69,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-026-road-road-guandu-025",
+      "from_node_id": "road-road-guandu-026",
+      "to_node_id": "road-road-guandu-025",
+      "distance": 19.69,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-026-road-road-guandu-027",
+      "from_node_id": "road-road-guandu-026",
+      "to_node_id": "road-road-guandu-027",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guandu-027-road-road-guandu-026",
+      "from_node_id": "road-road-guandu-027",
+      "to_node_id": "road-road-guandu-026",
+      "distance": 19.68,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-000-road-road-guanghua-001",
+      "from_node_id": "road-road-guanghua-000",
+      "to_node_id": "road-road-guanghua-001",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-001-road-road-guanghua-000",
+      "from_node_id": "road-road-guanghua-001",
+      "to_node_id": "road-road-guanghua-000",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-001-road-road-guanghua-002",
+      "from_node_id": "road-road-guanghua-001",
+      "to_node_id": "road-road-guanghua-002",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-002-ent-staff-dorm",
+      "from_node_id": "road-road-guanghua-002",
+      "to_node_id": "ent-staff-dorm",
+      "distance": 0.26,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-002-road-road-guanghua-001",
+      "from_node_id": "road-road-guanghua-002",
+      "to_node_id": "road-road-guanghua-001",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-002-road-road-guanghua-003",
+      "from_node_id": "road-road-guanghua-002",
+      "to_node_id": "road-road-guanghua-003",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-003-road-road-guanghua-002",
+      "from_node_id": "road-road-guanghua-003",
+      "to_node_id": "road-road-guanghua-002",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-003-road-road-guanghua-004",
+      "from_node_id": "road-road-guanghua-003",
+      "to_node_id": "road-road-guanghua-004",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-004-road-road-guanghua-003",
+      "from_node_id": "road-road-guanghua-004",
+      "to_node_id": "road-road-guanghua-003",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-004-road-road-guanghua-005",
+      "from_node_id": "road-road-guanghua-004",
+      "to_node_id": "road-road-guanghua-005",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-005-road-road-guanghua-004",
+      "from_node_id": "road-road-guanghua-005",
+      "to_node_id": "road-road-guanghua-004",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-005-road-road-guanghua-006",
+      "from_node_id": "road-road-guanghua-005",
+      "to_node_id": "road-road-guanghua-006",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-006-road-road-guanghua-005",
+      "from_node_id": "road-road-guanghua-006",
+      "to_node_id": "road-road-guanghua-005",
+      "distance": 17.64,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-006-road-road-guanghua-007",
+      "from_node_id": "road-road-guanghua-006",
+      "to_node_id": "road-road-guanghua-007",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-007-road-road-guanghua-006",
+      "from_node_id": "road-road-guanghua-007",
+      "to_node_id": "road-road-guanghua-006",
+      "distance": 17.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-007-road-road-guanghua-008",
+      "from_node_id": "road-road-guanghua-007",
+      "to_node_id": "road-road-guanghua-008",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-008-nav-east-bypass",
+      "from_node_id": "road-road-guanghua-008",
+      "to_node_id": "nav-east-bypass",
+      "distance": 13.38,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-008-road-road-guanghua-007",
+      "from_node_id": "road-road-guanghua-008",
+      "to_node_id": "road-road-guanghua-007",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-008-road-road-guanghua-009",
+      "from_node_id": "road-road-guanghua-008",
+      "to_node_id": "road-road-guanghua-009",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-009-road-road-guanghua-008",
+      "from_node_id": "road-road-guanghua-009",
+      "to_node_id": "road-road-guanghua-008",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-009-road-road-guanghua-010",
+      "from_node_id": "road-road-guanghua-009",
+      "to_node_id": "road-road-guanghua-010",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-010-road-road-guanghua-009",
+      "from_node_id": "road-road-guanghua-010",
+      "to_node_id": "road-road-guanghua-009",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-010-road-road-guanghua-011",
+      "from_node_id": "road-road-guanghua-010",
+      "to_node_id": "road-road-guanghua-011",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-011-road-road-guanghua-010",
+      "from_node_id": "road-road-guanghua-011",
+      "to_node_id": "road-road-guanghua-010",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-011-road-road-guanghua-012",
+      "from_node_id": "road-road-guanghua-011",
+      "to_node_id": "road-road-guanghua-012",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-012-road-road-guanghua-011",
+      "from_node_id": "road-road-guanghua-012",
+      "to_node_id": "road-road-guanghua-011",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-012-road-road-guanghua-013",
+      "from_node_id": "road-road-guanghua-012",
+      "to_node_id": "road-road-guanghua-013",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-013-road-road-guanghua-012",
+      "from_node_id": "road-road-guanghua-013",
+      "to_node_id": "road-road-guanghua-012",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-013-road-road-guanghua-014",
+      "from_node_id": "road-road-guanghua-013",
+      "to_node_id": "road-road-guanghua-014",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-014-road-road-guanghua-013",
+      "from_node_id": "road-road-guanghua-014",
+      "to_node_id": "road-road-guanghua-013",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-014-road-road-guanghua-015",
+      "from_node_id": "road-road-guanghua-014",
+      "to_node_id": "road-road-guanghua-015",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-015-road-road-guanghua-014",
+      "from_node_id": "road-road-guanghua-015",
+      "to_node_id": "road-road-guanghua-014",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-015-road-road-guanghua-016",
+      "from_node_id": "road-road-guanghua-015",
+      "to_node_id": "road-road-guanghua-016",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-016-road-road-guanghua-015",
+      "from_node_id": "road-road-guanghua-016",
+      "to_node_id": "road-road-guanghua-015",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-016-road-road-guanghua-017",
+      "from_node_id": "road-road-guanghua-016",
+      "to_node_id": "road-road-guanghua-017",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-017-road-road-guanghua-016",
+      "from_node_id": "road-road-guanghua-017",
+      "to_node_id": "road-road-guanghua-016",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-017-road-road-guanghua-018",
+      "from_node_id": "road-road-guanghua-017",
+      "to_node_id": "road-road-guanghua-018",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-018-road-road-guanghua-017",
+      "from_node_id": "road-road-guanghua-018",
+      "to_node_id": "road-road-guanghua-017",
+      "distance": 18.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-018-road-road-guanghua-019",
+      "from_node_id": "road-road-guanghua-018",
+      "to_node_id": "road-road-guanghua-019",
+      "distance": 18.83,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-019-road-road-guanghua-018",
+      "from_node_id": "road-road-guanghua-019",
+      "to_node_id": "road-road-guanghua-018",
+      "distance": 18.83,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-019-road-road-guanghua-020",
+      "from_node_id": "road-road-guanghua-019",
+      "to_node_id": "road-road-guanghua-020",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-020-road-road-guanghua-019",
+      "from_node_id": "road-road-guanghua-020",
+      "to_node_id": "road-road-guanghua-019",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-020-road-road-guanghua-021",
+      "from_node_id": "road-road-guanghua-020",
+      "to_node_id": "road-road-guanghua-021",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-021-road-road-guanghua-020",
+      "from_node_id": "road-road-guanghua-021",
+      "to_node_id": "road-road-guanghua-020",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-021-road-road-guanghua-022",
+      "from_node_id": "road-road-guanghua-021",
+      "to_node_id": "road-road-guanghua-022",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-022-road-road-guanghua-021",
+      "from_node_id": "road-road-guanghua-022",
+      "to_node_id": "road-road-guanghua-021",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-022-road-road-guanghua-023",
+      "from_node_id": "road-road-guanghua-022",
+      "to_node_id": "road-road-guanghua-023",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-023-road-road-guanghua-022",
+      "from_node_id": "road-road-guanghua-023",
+      "to_node_id": "road-road-guanghua-022",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-023-road-road-guanghua-024",
+      "from_node_id": "road-road-guanghua-023",
+      "to_node_id": "road-road-guanghua-024",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-024-road-road-guanghua-023",
+      "from_node_id": "road-road-guanghua-024",
+      "to_node_id": "road-road-guanghua-023",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-024-road-road-guanghua-025",
+      "from_node_id": "road-road-guanghua-024",
+      "to_node_id": "road-road-guanghua-025",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-025-road-road-guanghua-024",
+      "from_node_id": "road-road-guanghua-025",
+      "to_node_id": "road-road-guanghua-024",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-025-road-road-guanghua-026",
+      "from_node_id": "road-road-guanghua-025",
+      "to_node_id": "road-road-guanghua-026",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-026-road-road-guanghua-025",
+      "from_node_id": "road-road-guanghua-026",
+      "to_node_id": "road-road-guanghua-025",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-026-road-road-guanghua-027",
+      "from_node_id": "road-road-guanghua-026",
+      "to_node_id": "road-road-guanghua-027",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-027-road-road-guanghua-026",
+      "from_node_id": "road-road-guanghua-027",
+      "to_node_id": "road-road-guanghua-026",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-027-road-road-guanghua-028",
+      "from_node_id": "road-road-guanghua-027",
+      "to_node_id": "road-road-guanghua-028",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-028-road-road-guanghua-027",
+      "from_node_id": "road-road-guanghua-028",
+      "to_node_id": "road-road-guanghua-027",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-028-road-road-guanghua-029",
+      "from_node_id": "road-road-guanghua-028",
+      "to_node_id": "road-road-guanghua-029",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-029-road-road-guanghua-028",
+      "from_node_id": "road-road-guanghua-029",
+      "to_node_id": "road-road-guanghua-028",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-029-road-road-guanghua-030",
+      "from_node_id": "road-road-guanghua-029",
+      "to_node_id": "road-road-guanghua-030",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-030-road-road-guanghua-029",
+      "from_node_id": "road-road-guanghua-030",
+      "to_node_id": "road-road-guanghua-029",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-030-road-road-guanghua-031",
+      "from_node_id": "road-road-guanghua-030",
+      "to_node_id": "road-road-guanghua-031",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-031-road-road-guanghua-030",
+      "from_node_id": "road-road-guanghua-031",
+      "to_node_id": "road-road-guanghua-030",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-031-road-road-guanghua-032",
+      "from_node_id": "road-road-guanghua-031",
+      "to_node_id": "road-road-guanghua-032",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-032-road-road-guanghua-031",
+      "from_node_id": "road-road-guanghua-032",
+      "to_node_id": "road-road-guanghua-031",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-032-road-road-guanghua-033",
+      "from_node_id": "road-road-guanghua-032",
+      "to_node_id": "road-road-guanghua-033",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-033-road-road-guanghua-032",
+      "from_node_id": "road-road-guanghua-033",
+      "to_node_id": "road-road-guanghua-032",
+      "distance": 19.52,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-033-road-road-guanghua-034",
+      "from_node_id": "road-road-guanghua-033",
+      "to_node_id": "road-road-guanghua-034",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-guanghua-034-road-road-guanghua-033",
+      "from_node_id": "road-road-guanghua-034",
+      "to_node_id": "road-road-guanghua-033",
+      "distance": 19.53,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-000-ent-dorm-4",
+      "from_node_id": "road-road-middle-000",
+      "to_node_id": "ent-dorm-4",
+      "distance": 2.36,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-000-road-road-middle-001",
+      "from_node_id": "road-road-middle-000",
+      "to_node_id": "road-road-middle-001",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-001-road-road-middle-000",
+      "from_node_id": "road-road-middle-001",
+      "to_node_id": "road-road-middle-000",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-001-road-road-middle-002",
+      "from_node_id": "road-road-middle-001",
+      "to_node_id": "road-road-middle-002",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-002-road-road-middle-001",
+      "from_node_id": "road-road-middle-002",
+      "to_node_id": "road-road-middle-001",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-002-road-road-middle-003",
+      "from_node_id": "road-road-middle-002",
+      "to_node_id": "road-road-middle-003",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-003-road-road-middle-002",
+      "from_node_id": "road-road-middle-003",
+      "to_node_id": "road-road-middle-002",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-003-road-road-middle-004",
+      "from_node_id": "road-road-middle-003",
+      "to_node_id": "road-road-middle-004",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-004-road-road-middle-003",
+      "from_node_id": "road-road-middle-004",
+      "to_node_id": "road-road-middle-003",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-004-road-road-middle-005",
+      "from_node_id": "road-road-middle-004",
+      "to_node_id": "road-road-middle-005",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-005-road-road-middle-004",
+      "from_node_id": "road-road-middle-005",
+      "to_node_id": "road-road-middle-004",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-005-road-road-middle-006",
+      "from_node_id": "road-road-middle-005",
+      "to_node_id": "road-road-middle-006",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-006-road-road-middle-005",
+      "from_node_id": "road-road-middle-006",
+      "to_node_id": "road-road-middle-005",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-006-road-road-middle-007",
+      "from_node_id": "road-road-middle-006",
+      "to_node_id": "road-road-middle-007",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-007-road-road-middle-006",
+      "from_node_id": "road-road-middle-007",
+      "to_node_id": "road-road-middle-006",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-007-road-road-middle-008",
+      "from_node_id": "road-road-middle-007",
+      "to_node_id": "road-road-middle-008",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-008-road-road-middle-007",
+      "from_node_id": "road-road-middle-008",
+      "to_node_id": "road-road-middle-007",
+      "distance": 17.62,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-008-road-road-middle-009",
+      "from_node_id": "road-road-middle-008",
+      "to_node_id": "road-road-middle-009",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-009-ent-tech-hall",
+      "from_node_id": "road-road-middle-009",
+      "to_node_id": "ent-tech-hall",
+      "distance": 24.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-009-road-road-middle-008",
+      "from_node_id": "road-road-middle-009",
+      "to_node_id": "road-road-middle-008",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-009-road-road-middle-010",
+      "from_node_id": "road-road-middle-009",
+      "to_node_id": "road-road-middle-010",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-010-road-road-middle-009",
+      "from_node_id": "road-road-middle-010",
+      "to_node_id": "road-road-middle-009",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-010-road-road-middle-011",
+      "from_node_id": "road-road-middle-010",
+      "to_node_id": "road-road-middle-011",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-011-road-road-middle-010",
+      "from_node_id": "road-road-middle-011",
+      "to_node_id": "road-road-middle-010",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-011-road-road-middle-012",
+      "from_node_id": "road-road-middle-011",
+      "to_node_id": "road-road-middle-012",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-012-road-road-middle-011",
+      "from_node_id": "road-road-middle-012",
+      "to_node_id": "road-road-middle-011",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-012-road-road-middle-013",
+      "from_node_id": "road-road-middle-012",
+      "to_node_id": "road-road-middle-013",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-013-road-road-middle-012",
+      "from_node_id": "road-road-middle-013",
+      "to_node_id": "road-road-middle-012",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-013-road-road-middle-014",
+      "from_node_id": "road-road-middle-013",
+      "to_node_id": "road-road-middle-014",
+      "distance": 17.19,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-014-road-road-middle-013",
+      "from_node_id": "road-road-middle-014",
+      "to_node_id": "road-road-middle-013",
+      "distance": 17.19,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-014-road-road-middle-015",
+      "from_node_id": "road-road-middle-014",
+      "to_node_id": "road-road-middle-015",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-015-road-road-middle-014",
+      "from_node_id": "road-road-middle-015",
+      "to_node_id": "road-road-middle-014",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-015-road-road-middle-016",
+      "from_node_id": "road-road-middle-015",
+      "to_node_id": "road-road-middle-016",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-016-road-road-middle-015",
+      "from_node_id": "road-road-middle-016",
+      "to_node_id": "road-road-middle-015",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-016-road-road-middle-017",
+      "from_node_id": "road-road-middle-016",
+      "to_node_id": "road-road-middle-017",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-017-road-road-middle-016",
+      "from_node_id": "road-road-middle-017",
+      "to_node_id": "road-road-middle-016",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-017-road-road-middle-018",
+      "from_node_id": "road-road-middle-017",
+      "to_node_id": "road-road-middle-018",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-018-road-road-middle-017",
+      "from_node_id": "road-road-middle-018",
+      "to_node_id": "road-road-middle-017",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-018-road-road-middle-019",
+      "from_node_id": "road-road-middle-018",
+      "to_node_id": "road-road-middle-019",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-019-road-road-middle-018",
+      "from_node_id": "road-road-middle-019",
+      "to_node_id": "road-road-middle-018",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-019-road-road-middle-020",
+      "from_node_id": "road-road-middle-019",
+      "to_node_id": "road-road-middle-020",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-020-nav-grid-2-0",
+      "from_node_id": "road-road-middle-020",
+      "to_node_id": "nav-grid-2-0",
+      "distance": 70.7,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-middle-020-road-road-middle-019",
+      "from_node_id": "road-road-middle-020",
+      "to_node_id": "road-road-middle-019",
+      "distance": 16.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-000-ent-dorm-3",
+      "from_node_id": "road-road-north-000",
+      "to_node_id": "ent-dorm-3",
+      "distance": 1.42,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-000-road-road-north-001",
+      "from_node_id": "road-road-north-000",
+      "to_node_id": "road-road-north-001",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-001-road-road-north-000",
+      "from_node_id": "road-road-north-001",
+      "to_node_id": "road-road-north-000",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-001-road-road-north-002",
+      "from_node_id": "road-road-north-001",
+      "to_node_id": "road-road-north-002",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-002-road-road-north-001",
+      "from_node_id": "road-road-north-002",
+      "to_node_id": "road-road-north-001",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-002-road-road-north-003",
+      "from_node_id": "road-road-north-002",
+      "to_node_id": "road-road-north-003",
+      "distance": 17.6,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-003-road-road-north-002",
+      "from_node_id": "road-road-north-003",
+      "to_node_id": "road-road-north-002",
+      "distance": 17.6,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-003-road-road-north-004",
+      "from_node_id": "road-road-north-003",
+      "to_node_id": "road-road-north-004",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-004-road-road-north-003",
+      "from_node_id": "road-road-north-004",
+      "to_node_id": "road-road-north-003",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-004-road-road-north-005",
+      "from_node_id": "road-road-north-004",
+      "to_node_id": "road-road-north-005",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-005-road-road-north-004",
+      "from_node_id": "road-road-north-005",
+      "to_node_id": "road-road-north-004",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-005-road-road-north-006",
+      "from_node_id": "road-road-north-005",
+      "to_node_id": "road-road-north-006",
+      "distance": 17.6,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-006-ent-dorm-3d",
+      "from_node_id": "road-road-north-006",
+      "to_node_id": "ent-dorm-3d",
+      "distance": 11.65,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-006-road-road-north-005",
+      "from_node_id": "road-road-north-006",
+      "to_node_id": "road-road-north-005",
+      "distance": 17.6,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-006-road-road-north-007",
+      "from_node_id": "road-road-north-006",
+      "to_node_id": "road-road-north-007",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-007-road-road-north-006",
+      "from_node_id": "road-road-north-007",
+      "to_node_id": "road-road-north-006",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-007-road-road-north-008",
+      "from_node_id": "road-road-north-007",
+      "to_node_id": "road-road-north-008",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-008-road-road-north-007",
+      "from_node_id": "road-road-north-008",
+      "to_node_id": "road-road-north-007",
+      "distance": 17.61,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-008-road-road-north-009",
+      "from_node_id": "road-road-north-008",
+      "to_node_id": "road-road-north-009",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-009-road-road-north-008",
+      "from_node_id": "road-road-north-009",
+      "to_node_id": "road-road-north-008",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-009-road-road-north-010",
+      "from_node_id": "road-road-north-009",
+      "to_node_id": "road-road-north-010",
+      "distance": 18.16,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-010-road-road-north-009",
+      "from_node_id": "road-road-north-010",
+      "to_node_id": "road-road-north-009",
+      "distance": 18.16,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-010-road-road-north-011",
+      "from_node_id": "road-road-north-010",
+      "to_node_id": "road-road-north-011",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-011-ent-canteen-2",
+      "from_node_id": "road-road-north-011",
+      "to_node_id": "ent-canteen-2",
+      "distance": 24.25,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-011-road-road-north-010",
+      "from_node_id": "road-road-north-011",
+      "to_node_id": "road-road-north-010",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-011-road-road-north-012",
+      "from_node_id": "road-road-north-011",
+      "to_node_id": "road-road-north-012",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-012-road-road-north-011",
+      "from_node_id": "road-road-north-012",
+      "to_node_id": "road-road-north-011",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-012-road-road-north-013",
+      "from_node_id": "road-road-north-012",
+      "to_node_id": "road-road-north-013",
+      "distance": 18.16,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-013-road-road-north-012",
+      "from_node_id": "road-road-north-013",
+      "to_node_id": "road-road-north-012",
+      "distance": 18.16,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-013-road-road-north-014",
+      "from_node_id": "road-road-north-013",
+      "to_node_id": "road-road-north-014",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-014-nav-north-gate",
+      "from_node_id": "road-road-north-014",
+      "to_node_id": "nav-north-gate",
+      "distance": 55.88,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-north-014-road-road-north-013",
+      "from_node_id": "road-road-north-014",
+      "to_node_id": "road-road-north-013",
+      "distance": 18.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-000-ent-dorm-2",
+      "from_node_id": "road-road-south-000",
+      "to_node_id": "ent-dorm-2",
+      "distance": 10.12,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-000-road-road-south-001",
+      "from_node_id": "road-road-south-000",
+      "to_node_id": "road-road-south-001",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-001-nav-grid-0-1",
+      "from_node_id": "road-road-south-001",
+      "to_node_id": "nav-grid-0-1",
+      "distance": 9.05,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-001-road-road-south-000",
+      "from_node_id": "road-road-south-001",
+      "to_node_id": "road-road-south-000",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-001-road-road-south-002",
+      "from_node_id": "road-road-south-001",
+      "to_node_id": "road-road-south-002",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-002-road-road-south-001",
+      "from_node_id": "road-road-south-002",
+      "to_node_id": "road-road-south-001",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-002-road-road-south-003",
+      "from_node_id": "road-road-south-002",
+      "to_node_id": "road-road-south-003",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-003-road-road-south-002",
+      "from_node_id": "road-road-south-003",
+      "to_node_id": "road-road-south-002",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-003-road-road-south-004",
+      "from_node_id": "road-road-south-003",
+      "to_node_id": "road-road-south-004",
+      "distance": 17.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-004-road-road-south-003",
+      "from_node_id": "road-road-south-004",
+      "to_node_id": "road-road-south-003",
+      "distance": 17.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-004-road-road-south-005",
+      "from_node_id": "road-road-south-004",
+      "to_node_id": "road-road-south-005",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-005-road-road-south-004",
+      "from_node_id": "road-road-south-005",
+      "to_node_id": "road-road-south-004",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-005-road-road-south-006",
+      "from_node_id": "road-road-south-005",
+      "to_node_id": "road-road-south-006",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-006-road-road-south-005",
+      "from_node_id": "road-road-south-006",
+      "to_node_id": "road-road-south-005",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-006-road-road-south-007",
+      "from_node_id": "road-road-south-006",
+      "to_node_id": "road-road-south-007",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-007-road-road-south-006",
+      "from_node_id": "road-road-south-007",
+      "to_node_id": "road-road-south-006",
+      "distance": 17.44,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-007-road-road-south-008",
+      "from_node_id": "road-road-south-007",
+      "to_node_id": "road-road-south-008",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-008-ent-office-1",
+      "from_node_id": "road-road-south-008",
+      "to_node_id": "ent-office-1",
+      "distance": 8.4,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-008-road-road-south-007",
+      "from_node_id": "road-road-south-008",
+      "to_node_id": "road-road-south-007",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-008-road-road-south-009",
+      "from_node_id": "road-road-south-008",
+      "to_node_id": "road-road-south-009",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-009-nav-sports",
+      "from_node_id": "road-road-south-009",
+      "to_node_id": "nav-sports",
+      "distance": 17.63,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-009-road-road-south-008",
+      "from_node_id": "road-road-south-009",
+      "to_node_id": "road-road-south-008",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-009-road-road-south-010",
+      "from_node_id": "road-road-south-009",
+      "to_node_id": "road-road-south-010",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-010-road-road-south-009",
+      "from_node_id": "road-road-south-010",
+      "to_node_id": "road-road-south-009",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-010-road-road-south-011",
+      "from_node_id": "road-road-south-010",
+      "to_node_id": "road-road-south-011",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-011-road-road-south-010",
+      "from_node_id": "road-road-south-011",
+      "to_node_id": "road-road-south-010",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-011-road-road-south-012",
+      "from_node_id": "road-road-south-011",
+      "to_node_id": "road-road-south-012",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-012-road-road-south-011",
+      "from_node_id": "road-road-south-012",
+      "to_node_id": "road-road-south-011",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-012-road-road-south-013",
+      "from_node_id": "road-road-south-012",
+      "to_node_id": "road-road-south-013",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-013-ent-office-complex",
+      "from_node_id": "road-road-south-013",
+      "to_node_id": "ent-office-complex",
+      "distance": 22.38,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-013-road-road-south-012",
+      "from_node_id": "road-road-south-013",
+      "to_node_id": "road-road-south-012",
+      "distance": 17.18,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-013-road-road-south-014",
+      "from_node_id": "road-road-south-013",
+      "to_node_id": "road-road-south-014",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-014-road-road-south-013",
+      "from_node_id": "road-road-south-014",
+      "to_node_id": "road-road-south-013",
+      "distance": 17.17,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-014-road-road-south-015",
+      "from_node_id": "road-road-south-014",
+      "to_node_id": "road-road-south-015",
+      "distance": 7.94,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-015-ent-dorm-5",
+      "from_node_id": "road-road-south-015",
+      "to_node_id": "ent-dorm-5",
+      "distance": 16.82,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-south-015-road-road-south-014",
+      "from_node_id": "road-road-south-015",
+      "to_node_id": "road-road-south-014",
+      "distance": 7.94,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-000-nav-canteen",
+      "from_node_id": "road-road-west-000",
+      "to_node_id": "nav-canteen",
+      "distance": 64.15,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-000-road-road-west-001",
+      "from_node_id": "road-road-west-000",
+      "to_node_id": "road-road-west-001",
+      "distance": 18.91,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-001-nav-grid-0-1",
+      "from_node_id": "road-road-west-001",
+      "to_node_id": "nav-grid-0-1",
+      "distance": 5.7,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-001-road-road-west-000",
+      "from_node_id": "road-road-west-001",
+      "to_node_id": "road-road-west-000",
+      "distance": 18.91,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-001-road-road-west-002",
+      "from_node_id": "road-road-west-001",
+      "to_node_id": "road-road-west-002",
+      "distance": 18.92,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-002-road-road-west-001",
+      "from_node_id": "road-road-west-002",
+      "to_node_id": "road-road-west-001",
+      "distance": 18.92,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-002-road-road-west-003",
+      "from_node_id": "road-road-west-002",
+      "to_node_id": "road-road-west-003",
+      "distance": 18.91,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-003-ent-computer-college",
+      "from_node_id": "road-road-west-003",
+      "to_node_id": "ent-computer-college",
+      "distance": 12.94,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-003-road-road-west-002",
+      "from_node_id": "road-road-west-003",
+      "to_node_id": "road-road-west-002",
+      "distance": 18.91,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-003-road-road-west-004",
+      "from_node_id": "road-road-west-003",
+      "to_node_id": "road-road-west-004",
+      "distance": 18.91,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-004-road-road-west-003",
+      "from_node_id": "road-road-west-004",
+      "to_node_id": "road-road-west-003",
+      "distance": 18.91,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-004-road-road-west-005",
+      "from_node_id": "road-road-west-004",
+      "to_node_id": "road-road-west-005",
+      "distance": 18.92,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-005-ent-computer-lab-1",
+      "from_node_id": "road-road-west-005",
+      "to_node_id": "ent-computer-lab-1",
+      "distance": 3.29,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-005-road-road-west-004",
+      "from_node_id": "road-road-west-005",
+      "to_node_id": "road-road-west-004",
+      "distance": 18.92,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-005-road-road-west-006",
+      "from_node_id": "road-road-west-005",
+      "to_node_id": "road-road-west-006",
+      "distance": 16.42,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-006-road-road-west-005",
+      "from_node_id": "road-road-west-006",
+      "to_node_id": "road-road-west-005",
+      "distance": 16.42,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-006-road-road-west-007",
+      "from_node_id": "road-road-west-006",
+      "to_node_id": "road-road-west-007",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-007-ent-computer-lab-2",
+      "from_node_id": "road-road-west-007",
+      "to_node_id": "ent-computer-lab-2",
+      "distance": 4.23,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-007-road-road-west-006",
+      "from_node_id": "road-road-west-007",
+      "to_node_id": "road-road-west-006",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-007-road-road-west-008",
+      "from_node_id": "road-road-west-007",
+      "to_node_id": "road-road-west-008",
+      "distance": 16.42,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-008-road-road-west-007",
+      "from_node_id": "road-road-west-008",
+      "to_node_id": "road-road-west-007",
+      "distance": 16.42,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-008-road-road-west-009",
+      "from_node_id": "road-road-west-008",
+      "to_node_id": "road-road-west-009",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-009-road-road-west-008",
+      "from_node_id": "road-road-west-009",
+      "to_node_id": "road-road-west-008",
+      "distance": 16.43,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-009-road-road-west-010",
+      "from_node_id": "road-road-west-009",
+      "to_node_id": "road-road-west-010",
+      "distance": 19.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-010-road-road-west-009",
+      "from_node_id": "road-road-west-010",
+      "to_node_id": "road-road-west-009",
+      "distance": 19.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-010-road-road-west-011",
+      "from_node_id": "road-road-west-010",
+      "to_node_id": "road-road-west-011",
+      "distance": 19.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-011-road-road-west-010",
+      "from_node_id": "road-road-west-011",
+      "to_node_id": "road-road-west-010",
+      "distance": 19.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-011-road-road-west-012",
+      "from_node_id": "road-road-west-011",
+      "to_node_id": "road-road-west-012",
+      "distance": 19.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-012-road-road-west-011",
+      "from_node_id": "road-road-west-012",
+      "to_node_id": "road-road-west-011",
+      "distance": 19.8,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-012-road-road-west-013",
+      "from_node_id": "road-road-west-012",
+      "to_node_id": "road-road-west-013",
+      "distance": 18.87,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-013-road-road-west-012",
+      "from_node_id": "road-road-west-013",
+      "to_node_id": "road-road-west-012",
+      "distance": 18.87,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-013-road-road-west-014",
+      "from_node_id": "road-road-west-013",
+      "to_node_id": "road-road-west-014",
+      "distance": 18.87,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-014-road-road-west-013",
+      "from_node_id": "road-road-west-014",
+      "to_node_id": "road-road-west-013",
+      "distance": 18.87,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-014-road-road-west-015",
+      "from_node_id": "road-road-west-014",
+      "to_node_id": "road-road-west-015",
+      "distance": 18.87,
+      "accessible": true
+    },
+    {
+      "id": "edge-road-road-west-015-road-road-west-014",
+      "from_node_id": "road-road-west-015",
+      "to_node_id": "road-road-west-014",
+      "distance": 18.87,
+      "accessible": true
+    }
+  ],
+  "retired_edge_ids": [
+    "edge-nav-canteen-assembly",
+    "edge-nav-canteen-nav-grid-0-1",
+    "edge-nav-dorm-assembly",
+    "edge-nav-dorm-nav-grid-1-1",
+    "edge-nav-east-assembly-nav-grid-2-0",
+    "edge-nav-grid-0-0-nav-grid-0-1",
+    "edge-nav-grid-0-0-nav-grid-0-2",
+    "edge-nav-grid-0-1-nav-canteen",
+    "edge-nav-grid-0-1-nav-grid-0-0",
+    "edge-nav-grid-0-2-nav-grid-0-0",
+    "edge-nav-grid-0-2-nav-south-plaza",
+    "edge-nav-grid-1-1-nav-dorm",
+    "edge-nav-grid-1-2-nav-grid-2-1",
+    "edge-nav-grid-1-2-nav-sports",
+    "edge-nav-grid-2-0-nav-east-assembly",
+    "edge-nav-grid-2-1-nav-grid-1-2",
+    "edge-nav-lab-assembly",
+    "edge-nav-library-assembly",
+    "edge-nav-south-plaza-nav-grid-0-2",
+    "edge-nav-south-plaza-nav-teaching",
+    "edge-nav-sports-assembly",
+    "edge-nav-sports-nav-grid-1-2",
+    "edge-nav-teaching-assembly",
+    "edge-nav-teaching-nav-south-plaza"
+  ],
+  "checks": {
+    "buildings": 30,
+    "entrances": 30,
+    "static_entrances": 24,
+    "road_nodes": 228,
+    "nodes": 280,
+    "edges": 584,
+    "accessible_edges": 560
+  }
+}

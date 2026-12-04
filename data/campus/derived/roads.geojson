@@ -1,0 +1,336 @@
+{
+  "type": "FeatureCollection",
+  "name": "campus-guandu-roads",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "properties": {
+    "disclaimer": "展示级示意复刻，非测绘成果",
+    "version": "0.9.0"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9194759,
+            21.6794
+          ],
+          [
+            110.9209954,
+            21.679417
+          ],
+          [
+            110.9226293,
+            21.679434
+          ],
+          [
+            110.9245318,
+            21.6794594
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-guandu",
+        "name": "官渡路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9198572,
+            21.685849
+          ],
+          [
+            110.92154,
+            21.6857692
+          ],
+          [
+            110.9229924,
+            21.6856758
+          ],
+          [
+            110.9241706,
+            21.6855858
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-dayuan",
+        "name": "大园路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9241706,
+            21.6855858
+          ],
+          [
+            110.9242268,
+            21.6844699
+          ],
+          [
+            110.9243721,
+            21.6824317
+          ],
+          [
+            110.9245318,
+            21.6797872
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-guanghua",
+        "name": "光华路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9206868,
+            21.6820666
+          ],
+          [
+            110.9218668,
+            21.682092
+          ],
+          [
+            110.9230287,
+            21.6821175
+          ],
+          [
+            110.9231049,
+            21.682126
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-south",
+        "name": "南横路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9205053,
+            21.6834508
+          ],
+          [
+            110.9218668,
+            21.6835017
+          ],
+          [
+            110.9230287,
+            21.6835357
+          ],
+          [
+            110.9238093,
+            21.6835697
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-middle",
+        "name": "中横路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9201785,
+            21.6850813
+          ],
+          [
+            110.92154,
+            21.6850643
+          ],
+          [
+            110.922593,
+            21.6850473
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-north",
+        "name": "北横路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9230287,
+            21.6844784
+          ],
+          [
+            110.923537,
+            21.6844869
+          ],
+          [
+            110.9242994,
+            21.6844953
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-east-gate",
+        "name": "东门路",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.921885,
+            21.6851492
+          ],
+          [
+            110.921885,
+            21.6835017
+          ],
+          [
+            110.921885,
+            21.682092
+          ],
+          [
+            110.921885,
+            21.6805634
+          ],
+          [
+            110.922012,
+            21.6801388
+          ],
+          [
+            110.9222299,
+            21.679918
+          ],
+          [
+            110.9223751,
+            21.6796293
+          ],
+          [
+            110.922484,
+            21.6794594
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-central",
+        "name": "中干道",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9231049,
+            21.6845548
+          ],
+          [
+            110.9231049,
+            21.6826016
+          ],
+          [
+            110.9231049,
+            21.682177
+          ],
+          [
+            110.9231049,
+            21.681073
+          ],
+          [
+            110.9231049,
+            21.6804785
+          ],
+          [
+            110.9231049,
+            21.6803087
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-east",
+        "name": "东干道",
+        "kind": "road",
+        "confidence": "C"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.9208502,
+            21.6822619
+          ],
+          [
+            110.9207413,
+            21.6814127
+          ],
+          [
+            110.9204145,
+            21.6809031
+          ],
+          [
+            110.920233,
+            21.6803936
+          ],
+          [
+            110.9201785,
+            21.679884
+          ]
+        ]
+      },
+      "properties": {
+        "id": "road-west",
+        "name": "西干道",
+        "kind": "road",
+        "confidence": "C"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4086 @@
+{
+  "meta": {
+    "version": "0.9.0",
+    "disclaimer": "展示级示意复刻，非测绘成果",
+    "source": "data/campus/m8/buildings.json + references.json + navigation.json",
+    "tiers": {
+      "business": 6,
+      "landmark": 8,
+      "background": 16,
+      "scene": 4
+    },
+    "note": "30 栋建筑按 tier 分层；场景地标单独增强，不占 30 栋 LOD 配额。"
+  },
+  "boundary": [
+    [
+      -214.85,
+      -344.53
+    ],
+    [
+      -241.89,
+      -205.55
+    ],
+    [
+      -268.75,
+      56.06
+    ],
+    [
+      -262.55,
+      242.74
+    ],
+    [
+      -254.29,
+      344.53
+    ],
+    [
+      268.75,
+      325.75
+    ],
+    [
+      243.77,
+      -6.29
+    ],
+    [
+      231.38,
+      -315.42
+    ]
+  ],
+  "buildings": [
+    {
+      "id": "bld-library",
+      "name": "图书馆",
+      "kind": "building",
+      "tier": "business",
+      "lod": 3,
+      "category": "文化学习",
+      "business_id": "bld-library",
+      "floors": 5,
+      "height_m": 19,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "A",
+      "facade": {
+        "style": "podium",
+        "base_color": "#c8c3b2",
+        "window_color": "#2f6f8f"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -85.83,
+          86.86
+        ],
+        [
+          -21.97,
+          89.68
+        ],
+        [
+          -17.28,
+          119.73
+        ],
+        [
+          -31.36,
+          136.63
+        ],
+        [
+          -78.31,
+          139.45
+        ],
+        [
+          -90.52,
+          112.21
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9211043,
+          21.6819477
+        ],
+        [
+          110.9217216,
+          21.6819222
+        ],
+        [
+          110.921767,
+          21.6816504
+        ],
+        [
+          110.9216308,
+          21.6814976
+        ],
+        [
+          110.921177,
+          21.6814721
+        ],
+        [
+          110.921059,
+          21.6817184
+        ]
+      ],
+      "center": [
+        -54.46,
+        112.21
+      ],
+      "bbox": {
+        "x": -53.9,
+        "z": 113.15,
+        "width": 73.24,
+        "depth": 52.59
+      },
+      "reference_ids": [
+        "ref-bld-library-aerial",
+        "ref-bld-library-plan",
+        "ref-library-front",
+        "ref-library-atrium",
+        "ref-library-gallery"
+      ],
+      "notes": "图书馆正面照片确认南侧主入口与台阶；体量按2020平面图校正为八边形。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        1740,
+        2739
+      ],
+      "entrance_source": "photo",
+      "nav_node_id": "nav-library",
+      "entrance": {
+        "node_id": "nav-library",
+        "x": -51.79,
+        "z": 138.45,
+        "lon": 110.9214334,
+        "lat": 21.6814811,
+        "source": "photo",
+        "tier": "business"
+      }
+    },
+    {
+      "id": "bld-teaching",
+      "name": "第一教学楼",
+      "kind": "building",
+      "tier": "business",
+      "lod": 3,
+      "category": "教学科研",
+      "business_id": "bld-teaching",
+      "floors": 6,
+      "height_m": 24,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "B",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          17.47,
+          161.98
+        ],
+        [
+          118.88,
+          161.98
+        ],
+        [
+          118.88,
+          239.92
+        ],
+        [
+          49.39,
+          239.92
+        ],
+        [
+          49.39,
+          223.96
+        ],
+        [
+          17.47,
+          223.96
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9221028,
+          21.6812683
+        ],
+        [
+          110.9230831,
+          21.6812683
+        ],
+        [
+          110.9230831,
+          21.6805634
+        ],
+        [
+          110.9224114,
+          21.6805634
+        ],
+        [
+          110.9224114,
+          21.6807078
+        ],
+        [
+          110.9221028,
+          21.6807078
+        ]
+      ],
+      "center": [
+        70.57,
+        198.82
+      ],
+      "bbox": {
+        "x": 68.17,
+        "z": 200.95,
+        "width": 101.41,
+        "depth": 77.94
+      },
+      "reference_ids": [
+        "ref-bld-teaching-aerial",
+        "ref-bld-teaching-plan",
+        "ref-teaching-1-gallery",
+        "ref-main-teaching-lab"
+      ],
+      "notes": "南侧主入口面向南横路与广场；L形退台按平面图近似。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        2380,
+        3300
+      ],
+      "entrance_source": "plan",
+      "nav_node_id": "nav-teaching",
+      "entrance": {
+        "node_id": "nav-teaching",
+        "x": 68.17,
+        "z": 240.52,
+        "lon": 110.9225929,
+        "lat": 21.680558,
+        "source": "plan",
+        "tier": "business"
+      }
+    },
+    {
+      "id": "bld-lab",
+      "name": "学科实验楼",
+      "kind": "building",
+      "tier": "business",
+      "lod": 3,
+      "category": "教学科研",
+      "business_id": "bld-lab",
+      "floors": 6,
+      "height_m": 24,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "A",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          100.1,
+          284.99
+        ],
+        [
+          161.14,
+          284.99
+        ],
+        [
+          161.14,
+          349.79
+        ],
+        [
+          100.1,
+          349.79
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9229016,
+          21.6801558
+        ],
+        [
+          110.9234916,
+          21.6801558
+        ],
+        [
+          110.9234916,
+          21.6795698
+        ],
+        [
+          110.9229016,
+          21.6795698
+        ]
+      ],
+      "center": [
+        130.62,
+        317.39
+      ],
+      "bbox": {
+        "x": 130.62,
+        "z": 317.39,
+        "width": 61.04,
+        "depth": 64.79
+      },
+      "reference_ids": [
+        "ref-bld-lab-aerial",
+        "ref-bld-lab-plan",
+        "ref-lab-gallery",
+        "ref-main-teaching-lab"
+      ],
+      "notes": "官网学科实验楼照片确认西侧主入口；东界按平面图收至2875像素。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        2550,
+        3712
+      ],
+      "entrance_source": "photo",
+      "nav_node_id": "nav-lab",
+      "entrance": {
+        "node_id": "nav-lab",
+        "x": 99.5,
+        "z": 317.3,
+        "lon": 110.9228958,
+        "lat": 21.6798636,
+        "source": "photo",
+        "tier": "business"
+      }
+    },
+    {
+      "id": "bld-sports",
+      "name": "体育馆",
+      "kind": "building",
+      "tier": "business",
+      "lod": 3,
+      "category": "文体活动",
+      "business_id": "bld-sports",
+      "floors": 2,
+      "height_m": 14,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "B",
+      "facade": {
+        "style": "ribbon",
+        "base_color": "#93b0b4",
+        "window_color": "#2f6f84"
+      },
+      "roof": "dome",
+      "polygon": [
+        [
+          1.5,
+          23.01
+        ],
+        [
+          49.39,
+          23.01
+        ],
+        [
+          49.39,
+          51.18
+        ],
+        [
+          1.5,
+          51.18
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9219485,
+          21.6825251
+        ],
+        [
+          110.9224114,
+          21.6825251
+        ],
+        [
+          110.9224114,
+          21.6822704
+        ],
+        [
+          110.9219485,
+          21.6822704
+        ]
+      ],
+      "center": [
+        25.45,
+        37.09
+      ],
+      "bbox": {
+        "x": 25.45,
+        "z": 37.09,
+        "width": 47.89,
+        "depth": 28.17
+      },
+      "reference_ids": [
+        "ref-bld-sports-aerial",
+        "ref-bld-sports-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "体育馆南侧入口面向南横路；拱顶按体量近似。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        2152,
+        2295
+      ],
+      "entrance_source": "plan",
+      "nav_node_id": "nav-sports",
+      "entrance": {
+        "node_id": "nav-sports",
+        "x": 25.35,
+        "z": 51.78,
+        "lon": 110.922179,
+        "lat": 21.6822649,
+        "source": "plan",
+        "tier": "business"
+      }
+    },
+    {
+      "id": "bld-canteen",
+      "name": "第一食堂",
+      "kind": "building",
+      "tier": "business",
+      "lod": 3,
+      "category": "生活服务",
+      "business_id": "bld-canteen",
+      "floors": 3,
+      "height_m": 13,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "B",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "plan",
+      "polygon": [
+        [
+          -220.11,
+          -28.64
+        ],
+        [
+          -151.56,
+          -28.64
+        ],
+        [
+          -151.56,
+          30.52
+        ],
+        [
+          -183.49,
+          30.52
+        ],
+        [
+          -183.49,
+          16.43
+        ],
+        [
+          -198.51,
+          16.43
+        ],
+        [
+          -198.51,
+          30.52
+        ],
+        [
+          -220.11,
+          30.52
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9198063,
+          21.6829922
+        ],
+        [
+          110.920469,
+          21.6829922
+        ],
+        [
+          110.920469,
+          21.6824572
+        ],
+        [
+          110.9201603,
+          21.6824572
+        ],
+        [
+          110.9201603,
+          21.6825846
+        ],
+        [
+          110.9200151,
+          21.6825846
+        ],
+        [
+          110.9200151,
+          21.6824572
+        ],
+        [
+          110.9198063,
+          21.6824572
+        ]
+      ],
+      "center": [
+        -185.55,
+        -0.3
+      ],
+      "bbox": {
+        "x": -185.83,
+        "z": 0.94,
+        "width": 68.55,
+        "depth": 59.16
+      },
+      "reference_ids": [
+        "ref-bld-canteen-aerial",
+        "ref-bld-canteen-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "第一食堂东侧入口面向西干道；平面轮廓按2020平面图。",
+      "source_id": "S1/S3",
+      "entrance_px": [
+        1210,
+        2025
+      ],
+      "entrance_source": "photo",
+      "nav_node_id": "nav-canteen",
+      "entrance": {
+        "node_id": "nav-canteen",
+        "x": -150.96,
+        "z": 0.47,
+        "lon": 110.9204747,
+        "lat": 21.6827289,
+        "source": "photo",
+        "tier": "business"
+      }
+    },
+    {
+      "id": "bld-dorm",
+      "name": "学生宿舍一区",
+      "kind": "building",
+      "tier": "business",
+      "lod": 3,
+      "category": "生活服务",
+      "business_id": "bld-dorm",
+      "floors": 7,
+      "height_m": 23,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "B",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -121.51,
+          -57.75
+        ],
+        [
+          -37.94,
+          -57.75
+        ],
+        [
+          -37.94,
+          9.86
+        ],
+        [
+          -121.51,
+          9.86
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9207594,
+          21.6832555
+        ],
+        [
+          110.9215673,
+          21.6832555
+        ],
+        [
+          110.9215673,
+          21.682644
+        ],
+        [
+          110.9207594,
+          21.682644
+        ]
+      ],
+      "center": [
+        -79.72,
+        -23.95
+      ],
+      "bbox": {
+        "x": -79.72,
+        "z": -23.95,
+        "width": 83.57,
+        "depth": 67.61
+      },
+      "reference_ids": [
+        "ref-bld-dorm-aerial",
+        "ref-bld-dorm-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "学生宿舍一区东侧入口面向中横路；A—F栋整体按平面图外廓。",
+      "source_id": "S1/S3",
+      "entrance_px": [
+        1815,
+        1895
+      ],
+      "entrance_source": "photo",
+      "nav_node_id": "nav-dorm",
+      "entrance": {
+        "node_id": "nav-dorm",
+        "x": -37.34,
+        "z": -23.95,
+        "lon": 110.921573,
+        "lat": 21.6829498,
+        "source": "photo",
+        "tier": "business"
+      }
+    },
+    {
+      "id": "teaching-2",
+      "name": "第二教学楼",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 20,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "A",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -121.51,
+          202.36
+        ],
+        [
+          -21.03,
+          202.36
+        ],
+        [
+          -21.03,
+          280.3
+        ],
+        [
+          -121.51,
+          280.3
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9207594,
+          21.6809031
+        ],
+        [
+          110.9217307,
+          21.6809031
+        ],
+        [
+          110.9217307,
+          21.6801983
+        ],
+        [
+          110.9207594,
+          21.6801983
+        ]
+      ],
+      "center": [
+        -71.27,
+        241.33
+      ],
+      "bbox": {
+        "x": -71.27,
+        "z": 241.33,
+        "width": 100.48,
+        "depth": 77.94
+      },
+      "reference_ids": [
+        "ref-teaching-2-aerial",
+        "ref-teaching-2-plan",
+        "ref-teaching-2-gallery-a",
+        "ref-teaching-2-gallery-b"
+      ],
+      "notes": "官网两张第二教学楼照片确认体量与A/B座；西界按M7西环集合点约束取1370像素，避免吞并西门集合点。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        1620,
+        3515
+      ],
+      "entrance_source": "photo",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-teaching-2",
+        "x": -74.56,
+        "z": 280.9,
+        "lon": 110.9212133,
+        "lat": 21.6801928,
+        "source": "photo",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "tech-building",
+      "name": "科技楼",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 25,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "tower",
+      "polygon": [
+        [
+          25.92,
+          -49.3
+        ],
+        [
+          88.83,
+          -46.48
+        ],
+        [
+          88.83,
+          9.86
+        ],
+        [
+          25.92,
+          9.86
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9221845,
+          21.683179
+        ],
+        [
+          110.9227927,
+          21.6831536
+        ],
+        [
+          110.9227927,
+          21.682644
+        ],
+        [
+          110.9221845,
+          21.682644
+        ]
+      ],
+      "center": [
+        57.12,
+        -19.02
+      ],
+      "bbox": {
+        "x": 57.37,
+        "z": -19.72,
+        "width": 62.91,
+        "depth": 59.16
+      },
+      "reference_ids": [
+        "ref-tech-building-aerial",
+        "ref-tech-building-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "航拍与平面图可辨体量；平面为近似矩形，西侧入口按道路朝向推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        2155,
+        1900
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-tech-building",
+        "x": 25.32,
+        "z": -23.01,
+        "lon": 110.9221787,
+        "lat": 21.6829413,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "tech-hall",
+      "name": "科技会堂",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "文体活动",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 13,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "ribbon",
+        "base_color": "#93b0b4",
+        "window_color": "#2f6f84"
+      },
+      "roof": "sawtooth",
+      "polygon": [
+        [
+          25.92,
+          -81.23
+        ],
+        [
+          71.93,
+          -79.35
+        ],
+        [
+          71.93,
+          -49.3
+        ],
+        [
+          25.92,
+          -49.3
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9221845,
+          21.6834678
+        ],
+        [
+          110.9226293,
+          21.6834508
+        ],
+        [
+          110.9226293,
+          21.683179
+        ],
+        [
+          110.9221845,
+          21.683179
+        ]
+      ],
+      "center": [
+        48.69,
+        -64.8
+      ],
+      "bbox": {
+        "x": 48.92,
+        "z": -65.26,
+        "width": 46.01,
+        "depth": 31.93
+      },
+      "reference_ids": [
+        "ref-tech-hall-aerial",
+        "ref-tech-hall-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "航拍可辨会堂体量；西侧入口面向中央广场，避免与科技楼重叠。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        2155,
+        1675
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-tech-hall",
+        "x": 25.32,
+        "z": -65.26,
+        "lon": 110.9221787,
+        "lat": 21.6833234,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "office-complex",
+      "name": "综合办公楼",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 8,
+      "height_m": 31,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#aeb4c4",
+        "window_color": "#3b5f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          58.78,
+          30.52
+        ],
+        [
+          116.06,
+          30.52
+        ],
+        [
+          116.06,
+          46.48
+        ],
+        [
+          58.78,
+          46.48
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9225022,
+          21.6824572
+        ],
+        [
+          110.9230559,
+          21.6824572
+        ],
+        [
+          110.9230559,
+          21.6823128
+        ],
+        [
+          110.9225022,
+          21.6823128
+        ]
+      ],
+      "center": [
+        87.42,
+        38.5
+      ],
+      "bbox": {
+        "x": 87.42,
+        "z": 38.5,
+        "width": 57.28,
+        "depth": 15.96
+      },
+      "reference_ids": [
+        "ref-office-complex-aerial",
+        "ref-office-complex-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "航拍可辨体量；南侧入口面向南横路。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        2482,
+        2270
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-office-complex",
+        "x": 87.33,
+        "z": 47.08,
+        "lon": 110.9227781,
+        "lat": 21.6823074,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "secondary-school",
+      "name": "中专楼",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 15,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "B",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -118.88,
+          172.87
+        ],
+        [
+          -10.33,
+          172.87
+        ],
+        [
+          -10.33,
+          189.21
+        ],
+        [
+          -118.88,
+          189.21
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9207848,
+          21.6811698
+        ],
+        [
+          110.9218341,
+          21.6811698
+        ],
+        [
+          110.9218341,
+          21.681022
+        ],
+        [
+          110.9207848,
+          21.681022
+        ]
+      ],
+      "center": [
+        -64.6,
+        181.04
+      ],
+      "bbox": {
+        "x": -64.6,
+        "z": 181.04,
+        "width": 108.55,
+        "depth": 16.34
+      },
+      "reference_ids": [
+        "ref-secondary-school-aerial",
+        "ref-secondary-school-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "平面图与航拍可辨长条形体量；南侧入口按道路朝向推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        1673,
+        3030
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-secondary-school",
+        "x": -64.6,
+        "z": 189.81,
+        "lon": 110.9213095,
+        "lat": 21.6810166,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "computer-college",
+      "name": "计算机学院楼",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 18,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -147.8,
+          85.92
+        ],
+        [
+          -128.08,
+          85.92
+        ],
+        [
+          -128.08,
+          110.34
+        ],
+        [
+          -147.8,
+          110.34
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9205053,
+          21.6819562
+        ],
+        [
+          110.9206959,
+          21.6819562
+        ],
+        [
+          110.9206959,
+          21.6817354
+        ],
+        [
+          110.9205053,
+          21.6817354
+        ]
+      ],
+      "center": [
+        -137.94,
+        98.13
+      ],
+      "bbox": {
+        "x": -137.94,
+        "z": 98.13,
+        "width": 19.72,
+        "depth": 24.41
+      },
+      "reference_ids": [
+        "ref-computer-college-aerial",
+        "ref-computer-college-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "平面图为T形；按外接矩形近似，东侧入口面向西干道。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": [
+        1335,
+        2545
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-computer-college",
+        "x": -127.48,
+        "z": 98.13,
+        "lon": 110.9207017,
+        "lat": 21.6818457,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "canteen-2",
+      "name": "第二食堂",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 10,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -7.7,
+          -309.78
+        ],
+        [
+          42.63,
+          -309.78
+        ],
+        [
+          42.63,
+          -282.18
+        ],
+        [
+          -7.7,
+          -282.18
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9218595,
+          21.6855348
+        ],
+        [
+          110.9223461,
+          21.6855348
+        ],
+        [
+          110.9223461,
+          21.6852851
+        ],
+        [
+          110.9218595,
+          21.6852851
+        ]
+      ],
+      "center": [
+        17.47,
+        -295.98
+      ],
+      "bbox": {
+        "x": 17.47,
+        "z": -295.98,
+        "width": 50.33,
+        "depth": 27.61
+      },
+      "reference_ids": [
+        "ref-canteen-2-aerial",
+        "ref-canteen-2-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "第二食堂（金芒果食府）按平面图；南侧入口面向北横路。",
+      "source_id": "S1/S3",
+      "entrance_px": [
+        2110,
+        520
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-canteen-2",
+        "x": 17.47,
+        "z": -281.58,
+        "lon": 110.9221029,
+        "lat": 21.6852797,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "dorm-2",
+      "name": "学生宿舍二区",
+      "kind": "building",
+      "tier": "landmark",
+      "lod": 2,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -209.78,
+          32.4
+        ],
+        [
+          -136.53,
+          32.4
+        ],
+        [
+          -136.53,
+          99.07
+        ],
+        [
+          -209.78,
+          99.07
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9199062,
+          21.6824402
+        ],
+        [
+          110.9206142,
+          21.6824402
+        ],
+        [
+          110.9206142,
+          21.6818373
+        ],
+        [
+          110.9199062,
+          21.6818373
+        ]
+      ],
+      "center": [
+        -173.16,
+        65.73
+      ],
+      "bbox": {
+        "x": -173.16,
+        "z": 65.73,
+        "width": 73.24,
+        "depth": 66.67
+      },
+      "reference_ids": [
+        "ref-dorm-2-aerial",
+        "ref-dorm-2-plan",
+        "ref-campus-panorama",
+        "ref-campus-vr"
+      ],
+      "notes": "平面图A/B栋整体外廓；东侧入口面向西干道。",
+      "source_id": "S1/S3",
+      "entrance_px": [
+        1290,
+        2372
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-dorm-2",
+        "x": -135.93,
+        "z": 65.64,
+        "lon": 110.92062,
+        "lat": 21.6821396,
+        "source": "inferred",
+        "tier": "landmark"
+      }
+    },
+    {
+      "id": "canteen-4",
+      "name": "第四食堂",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 9,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -267.06,
+          -20.19
+        ],
+        [
+          -222.92,
+          -20.19
+        ],
+        [
+          -222.92,
+          26.76
+        ],
+        [
+          -267.06,
+          26.76
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9193525,
+          21.6829158
+        ],
+        [
+          110.9197791,
+          21.6829158
+        ],
+        [
+          110.9197791,
+          21.6824912
+        ],
+        [
+          110.9193525,
+          21.6824912
+        ]
+      ],
+      "center": [
+        -244.99,
+        3.29
+      ],
+      "bbox": {
+        "x": -244.99,
+        "z": 3.29,
+        "width": 44.13,
+        "depth": 46.95
+      },
+      "reference_ids": [
+        "ref-canteen-4-aerial",
+        "ref-canteen-4-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "第四食堂紧邻西侧边界；入口取南侧，经西侧走廊接入路网，标 inferred。",
+      "source_id": "S1/S3",
+      "entrance_px": [
+        712,
+        2165
+      ],
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-canteen-4",
+        "x": -245.09,
+        "z": 27.36,
+        "lon": 110.9195648,
+        "lat": 21.6824858,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "dorm-3",
+      "name": "学生宿舍三区",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -184.24,
+          -319.74
+        ],
+        [
+          -102.35,
+          -319.74
+        ],
+        [
+          -102.35,
+          -262.46
+        ],
+        [
+          -184.24,
+          -262.46
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9201531,
+          21.6856248
+        ],
+        [
+          110.9209446,
+          21.6856248
+        ],
+        [
+          110.9209446,
+          21.6851068
+        ],
+        [
+          110.9201531,
+          21.6851068
+        ]
+      ],
+      "center": [
+        -143.3,
+        -291.1
+      ],
+      "bbox": {
+        "x": -143.3,
+        "z": -291.1,
+        "width": 81.88,
+        "depth": 57.28
+      },
+      "reference_ids": [
+        "ref-dorm-3-aerial",
+        "ref-dorm-3-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图与航拍可辨；北缘按北横路收至625像素。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-dorm-3",
+        "x": -181.61,
+        "z": -261.86,
+        "lon": 110.9201785,
+        "lat": 21.6851014,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "dorm-4",
+      "name": "学生宿舍四区",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -261.42,
+          -99.07
+        ],
+        [
+          -151.56,
+          -99.07
+        ],
+        [
+          -151.56,
+          -37.09
+        ],
+        [
+          -261.42,
+          -37.09
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9194069,
+          21.6836291
+        ],
+        [
+          110.920469,
+          21.6836291
+        ],
+        [
+          110.920469,
+          21.6830686
+        ],
+        [
+          110.9194069,
+          21.6830686
+        ]
+      ],
+      "center": [
+        -206.49,
+        -68.08
+      ],
+      "bbox": {
+        "x": -206.49,
+        "z": -68.08,
+        "width": 109.87,
+        "depth": 61.98
+      },
+      "reference_ids": [
+        "ref-dorm-4-aerial",
+        "ref-dorm-4-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图与航拍可辨；入口按最近道路推断。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-dorm-4",
+        "x": -150.96,
+        "z": -79.35,
+        "lon": 110.9204747,
+        "lat": 21.6834508,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "dorm-5",
+      "name": "学生宿舍五区",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          139.35,
+          40.85
+        ],
+        [
+          201.33,
+          40.85
+        ],
+        [
+          201.33,
+          89.68
+        ],
+        [
+          139.35,
+          89.68
+        ]
+      ],
+      "lonlat": [
+        [
+          110.923281,
+          21.6823638
+        ],
+        [
+          110.9238801,
+          21.6823638
+        ],
+        [
+          110.9238801,
+          21.6819222
+        ],
+        [
+          110.923281,
+          21.6819222
+        ]
+      ],
+      "center": [
+        170.34,
+        65.26
+      ],
+      "bbox": {
+        "x": 170.34,
+        "z": 65.26,
+        "width": 61.98,
+        "depth": 48.83
+      },
+      "reference_ids": [
+        "ref-dorm-5-aerial",
+        "ref-dorm-5-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图与航拍可辨；入口按最近道路推断。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-dorm-5",
+        "x": 138.75,
+        "z": 67.14,
+        "lon": 110.9232752,
+        "lat": 21.682126,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "staff-dorm",
+      "name": "教工宿舍区",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          75.69,
+          -280.3
+        ],
+        [
+          231.38,
+          -280.3
+        ],
+        [
+          231.38,
+          -205.55
+        ],
+        [
+          75.69,
+          -205.55
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9226656,
+          21.6852681
+        ],
+        [
+          110.9241706,
+          21.6852681
+        ],
+        [
+          110.9241706,
+          21.6845922
+        ],
+        [
+          110.9226656,
+          21.6845922
+        ]
+      ],
+      "center": [
+        153.53,
+        -242.93
+      ],
+      "bbox": {
+        "x": 153.53,
+        "z": -242.93,
+        "width": 155.69,
+        "depth": 74.75
+      },
+      "reference_ids": [
+        "ref-staff-dorm-aerial",
+        "ref-staff-dorm-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "教工宿舍区为多栋组团，按整体外廓简化；入口按最近道路推断。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-staff-dorm",
+        "x": 231.98,
+        "z": -280.16,
+        "lon": 110.9241764,
+        "lat": 21.6852669,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "staff-18",
+      "name": "教工18栋",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -84.7,
+          -302.84
+        ],
+        [
+          -28.36,
+          -302.84
+        ],
+        [
+          -28.36,
+          -290.06
+        ],
+        [
+          -84.7,
+          -290.06
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9211152,
+          21.685472
+        ],
+        [
+          110.9216599,
+          21.685472
+        ],
+        [
+          110.9216599,
+          21.6853565
+        ],
+        [
+          110.9211152,
+          21.6853565
+        ]
+      ],
+      "center": [
+        -56.53,
+        -296.45
+      ],
+      "bbox": {
+        "x": -56.53,
+        "z": -296.45,
+        "width": 56.34,
+        "depth": 12.77
+      },
+      "reference_ids": [
+        "ref-staff-18-aerial",
+        "ref-staff-18-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图条形体量；入口按最近道路推断。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-staff-18",
+        "x": -28.36,
+        "z": -303.44,
+        "lon": 110.9216598,
+        "lat": 21.6854774,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "dorm-3d",
+      "name": "学生宿舍三区D栋",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -80.76,
+          -284.05
+        ],
+        [
+          -23.48,
+          -284.05
+        ],
+        [
+          -23.48,
+          -271.28
+        ],
+        [
+          -80.76,
+          -271.28
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9211534,
+          21.6853021
+        ],
+        [
+          110.9217071,
+          21.6853021
+        ],
+        [
+          110.9217071,
+          21.6851866
+        ],
+        [
+          110.9211534,
+          21.6851866
+        ]
+      ],
+      "center": [
+        -52.12,
+        -277.67
+      ],
+      "bbox": {
+        "x": -52.12,
+        "z": -277.67,
+        "width": 57.28,
+        "depth": 12.77
+      },
+      "reference_ids": [
+        "ref-dorm-3d-aerial",
+        "ref-dorm-3d-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图条形体量；入口按最近道路推断。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-dorm-3d",
+        "x": -75.97,
+        "z": -270.68,
+        "lon": 110.9211996,
+        "lat": 21.6851812,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "construction-lab",
+      "name": "建工实验楼",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 3,
+      "height_m": 12,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -32.3,
+          -186.4
+        ],
+        [
+          -10.7,
+          -186.4
+        ],
+        [
+          -10.7,
+          -175.69
+        ],
+        [
+          -32.3,
+          -175.69
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9216217,
+          21.6844189
+        ],
+        [
+          110.9218305,
+          21.6844189
+        ],
+        [
+          110.9218305,
+          21.6843221
+        ],
+        [
+          110.9216217,
+          21.6843221
+        ]
+      ],
+      "center": [
+        -21.5,
+        -181.04
+      ],
+      "bbox": {
+        "x": -21.5,
+        "z": -181.04,
+        "width": 21.6,
+        "depth": 10.7
+      },
+      "reference_ids": [
+        "ref-construction-lab-aerial",
+        "ref-construction-lab-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图标签条宽于实体；取西段避让中干道，置信度C。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-construction-lab",
+        "x": -10.1,
+        "z": -176.07,
+        "lon": 110.9218363,
+        "lat": 21.6843255,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "staff-7",
+      "name": "教工7栋",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "grid",
+        "base_color": "#c2b49b",
+        "window_color": "#5d6f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          23.85,
+          -191.47
+        ],
+        [
+          50.52,
+          -191.47
+        ],
+        [
+          50.52,
+          -179.64
+        ],
+        [
+          23.85,
+          -179.64
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9221645,
+          21.6844648
+        ],
+        [
+          110.9224223,
+          21.6844648
+        ],
+        [
+          110.9224223,
+          21.6843578
+        ],
+        [
+          110.9221645,
+          21.6843578
+        ]
+      ],
+      "center": [
+        37.19,
+        -185.55
+      ],
+      "bbox": {
+        "x": 37.19,
+        "z": -185.55,
+        "width": 26.67,
+        "depth": 11.83
+      },
+      "reference_ids": [
+        "ref-staff-7-aerial",
+        "ref-staff-7-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图条形体量；入口按最近道路推断。",
+      "source_id": "S1/S3",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-staff-7",
+        "x": 23.85,
+        "z": -192.07,
+        "lon": 110.9221645,
+        "lat": 21.6844702,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "computer-lab-1",
+      "name": "计算机学院实验楼1",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 3,
+      "height_m": 12,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -188.18,
+          135.69
+        ],
+        [
+          -128.08,
+          135.69
+        ],
+        [
+          -128.08,
+          148.84
+        ],
+        [
+          -188.18,
+          148.84
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9201149,
+          21.6815061
+        ],
+        [
+          110.9206959,
+          21.6815061
+        ],
+        [
+          110.9206959,
+          21.6813872
+        ],
+        [
+          110.9201149,
+          21.6813872
+        ]
+      ],
+      "center": [
+        -158.13,
+        142.26
+      ],
+      "bbox": {
+        "x": -158.13,
+        "z": 142.26,
+        "width": 60.1,
+        "depth": 13.15
+      },
+      "reference_ids": [
+        "ref-computer-lab-1-aerial",
+        "ref-computer-lab-1-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图条形体量；入口按最近道路推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-computer-lab-1",
+        "x": -127.48,
+        "z": 146.02,
+        "lon": 110.9207017,
+        "lat": 21.6814126,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "computer-lab-2",
+      "name": "计算机学院实验楼2",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 3,
+      "height_m": 12,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#a9bcc1",
+        "window_color": "#325e75"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          -191.94,
+          168.55
+        ],
+        [
+          -145.92,
+          168.55
+        ],
+        [
+          -145.92,
+          179.82
+        ],
+        [
+          -191.94,
+          179.82
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9200786,
+          21.6812088
+        ],
+        [
+          110.9205234,
+          21.6812088
+        ],
+        [
+          110.9205234,
+          21.6811069
+        ],
+        [
+          110.9200786,
+          21.6811069
+        ]
+      ],
+      "center": [
+        -168.93,
+        174.19
+      ],
+      "bbox": {
+        "x": -168.93,
+        "z": 174.19,
+        "width": 46.01,
+        "depth": 11.27
+      },
+      "reference_ids": [
+        "ref-computer-lab-2-aerial",
+        "ref-computer-lab-2-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图条形体量；入口按最近道路推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-computer-lab-2",
+        "x": -145.32,
+        "z": 174.19,
+        "lon": 110.9205293,
+        "lat": 21.6811579,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "office-1",
+      "name": "办公楼1",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#aeb4c4",
+        "window_color": "#3b5f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          4.32,
+          80.29
+        ],
+        [
+          33.43,
+          80.29
+        ],
+        [
+          33.43,
+          87.8
+        ],
+        [
+          4.32,
+          87.8
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9219757,
+          21.6820071
+        ],
+        [
+          110.9222571,
+          21.6820071
+        ],
+        [
+          110.9222571,
+          21.6819392
+        ],
+        [
+          110.9219757,
+          21.6819392
+        ]
+      ],
+      "center": [
+        18.87,
+        84.04
+      ],
+      "bbox": {
+        "x": 18.87,
+        "z": 84.04,
+        "width": 29.11,
+        "depth": 7.51
+      },
+      "reference_ids": [
+        "ref-office-1-aerial",
+        "ref-office-1-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图办公楼组1；入口按最近道路推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-office-1",
+        "x": 10.22,
+        "z": 79.69,
+        "lon": 110.9220328,
+        "lat": 21.6820125,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "office-2",
+      "name": "办公楼2",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#aeb4c4",
+        "window_color": "#3b5f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          4.32,
+          94.37
+        ],
+        [
+          33.43,
+          94.37
+        ],
+        [
+          33.43,
+          101.88
+        ],
+        [
+          4.32,
+          101.88
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9219757,
+          21.6818797
+        ],
+        [
+          110.9222571,
+          21.6818797
+        ],
+        [
+          110.9222571,
+          21.6818118
+        ],
+        [
+          110.9219757,
+          21.6818118
+        ]
+      ],
+      "center": [
+        18.87,
+        98.13
+      ],
+      "bbox": {
+        "x": 18.87,
+        "z": 98.13,
+        "width": 29.11,
+        "depth": 7.51
+      },
+      "reference_ids": [
+        "ref-office-2-aerial",
+        "ref-office-2-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图办公楼组2；入口按最近道路推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-office-2",
+        "x": 4.32,
+        "z": 93.77,
+        "lon": 110.9219757,
+        "lat": 21.6818852,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "office-3",
+      "name": "办公楼3",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#aeb4c4",
+        "window_color": "#3b5f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          4.32,
+          119.73
+        ],
+        [
+          33.43,
+          119.73
+        ],
+        [
+          33.43,
+          127.24
+        ],
+        [
+          4.32,
+          127.24
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9219757,
+          21.6816504
+        ],
+        [
+          110.9222571,
+          21.6816504
+        ],
+        [
+          110.9222571,
+          21.6815825
+        ],
+        [
+          110.9219757,
+          21.6815825
+        ]
+      ],
+      "center": [
+        18.87,
+        123.48
+      ],
+      "bbox": {
+        "x": 18.87,
+        "z": 123.48,
+        "width": 29.11,
+        "depth": 7.51
+      },
+      "reference_ids": [
+        "ref-office-3-aerial",
+        "ref-office-3-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图办公楼组3；入口按最近道路推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-office-3",
+        "x": 4.32,
+        "z": 127.84,
+        "lon": 110.9219757,
+        "lat": 21.681577,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "office-4",
+      "name": "办公楼4",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "banded",
+        "base_color": "#aeb4c4",
+        "window_color": "#3b5f78"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          4.32,
+          139.45
+        ],
+        [
+          33.43,
+          139.45
+        ],
+        [
+          33.43,
+          146.96
+        ],
+        [
+          4.32,
+          146.96
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9219757,
+          21.6814721
+        ],
+        [
+          110.9222571,
+          21.6814721
+        ],
+        [
+          110.9222571,
+          21.6814042
+        ],
+        [
+          110.9219757,
+          21.6814042
+        ]
+      ],
+      "center": [
+        18.87,
+        143.2
+      ],
+      "bbox": {
+        "x": 18.87,
+        "z": 143.2,
+        "width": 29.11,
+        "depth": 7.51
+      },
+      "reference_ids": [
+        "ref-office-4-aerial",
+        "ref-office-4-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图办公楼组4；入口按最近道路推断。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-office-4",
+        "x": 3.72,
+        "z": 146.02,
+        "lon": 110.9219699,
+        "lat": 21.6814126,
+        "source": "inferred",
+        "tier": "background"
+      }
+    },
+    {
+      "id": "maintenance",
+      "name": "维修与能源管理中心",
+      "kind": "building",
+      "tier": "background",
+      "lod": 1.5,
+      "category": "后勤保障",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 8,
+      "height_source": "2020官方平面图与航拍近似，非测绘成果",
+      "confidence": "C",
+      "facade": {
+        "style": "plain",
+        "base_color": "#9d9a90",
+        "window_color": "#4f5c61"
+      },
+      "roof": "flat",
+      "polygon": [
+        [
+          159.26,
+          154.47
+        ],
+        [
+          188.37,
+          154.47
+        ],
+        [
+          188.37,
+          183.58
+        ],
+        [
+          159.26,
+          183.58
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9234734,
+          21.6813362
+        ],
+        [
+          110.9237548,
+          21.6813362
+        ],
+        [
+          110.9237548,
+          21.681073
+        ],
+        [
+          110.9234734,
+          21.681073
+        ]
+      ],
+      "center": [
+        173.81,
+        169.02
+      ],
+      "bbox": {
+        "x": 173.81,
+        "z": 169.02,
+        "width": 29.11,
+        "depth": 29.11
+      },
+      "reference_ids": [
+        "ref-maintenance-aerial",
+        "ref-maintenance-plan",
+        "ref-campus-map-2024"
+      ],
+      "notes": "平面图与航拍可辨；位置按平面图东移至东干道东侧。",
+      "source_id": "S1/S3/S15",
+      "entrance_px": null,
+      "entrance_source": "inferred",
+      "nav_node_id": "",
+      "entrance": {
+        "node_id": "ent-maintenance",
+        "x": 158.66,
+        "z": 166.14,
+        "lon": 110.9234677,
+        "lat": 21.6812307,
+        "source": "inferred",
+        "tier": "background"
+      }
+    }
+  ],
+  "scene": [
+    {
+      "id": "south-gate",
+      "name": "南门",
+      "kind": "gate",
+      "tier": "scene",
+      "lod": 0,
+      "category": "校门",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 6,
+      "confidence": "A",
+      "polygon": [
+        [
+          48.45,
+          353.54
+        ],
+        [
+          83.57,
+          353.54
+        ],
+        [
+          83.57,
+          363.87
+        ],
+        [
+          48.45,
+          363.87
+        ]
+      ],
+      "bbox": {
+        "x": 66.01,
+        "z": 358.71,
+        "width": 35.12,
+        "depth": 10.33
+      },
+      "lonlat": [
+        [
+          110.9224024,
+          21.6795359
+        ],
+        [
+          110.9227418,
+          21.6795359
+        ],
+        [
+          110.9227418,
+          21.6794424
+        ],
+        [
+          110.9224024,
+          21.6794424
+        ]
+      ],
+      "center": [
+        66.01,
+        358.71
+      ],
+      "reference_ids": [
+        "ref-south-gate",
+        "ref-campus-aerial"
+      ],
+      "source_id": "S3/S16",
+      "entrance": null
+    },
+    {
+      "id": "east-gate",
+      "name": "东门",
+      "kind": "gate",
+      "tier": "scene",
+      "lod": 0,
+      "category": "校门",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 6,
+      "confidence": "B",
+      "polygon": [
+        [
+          237.2,
+          -225.84
+        ],
+        [
+          259.73,
+          -225.84
+        ],
+        [
+          259.73,
+          -210.81
+        ],
+        [
+          237.2,
+          -210.81
+        ]
+      ],
+      "bbox": {
+        "x": 248.47,
+        "z": -218.32,
+        "width": 22.54,
+        "depth": 15.02
+      },
+      "lonlat": [
+        [
+          110.9242268,
+          21.6847756
+        ],
+        [
+          110.9244447,
+          21.6847756
+        ],
+        [
+          110.9244447,
+          21.6846397
+        ],
+        [
+          110.9242268,
+          21.6846397
+        ]
+      ],
+      "center": [
+        248.47,
+        -218.32
+      ],
+      "reference_ids": [
+        "ref-campus-aerial"
+      ],
+      "source_id": "S1/S12",
+      "entrance": null
+    },
+    {
+      "id": "west-gate",
+      "name": "西门",
+      "kind": "gate",
+      "tier": "scene",
+      "lod": 0,
+      "category": "校门",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 6,
+      "confidence": "B",
+      "polygon": [
+        [
+          -154.38,
+          232.41
+        ],
+        [
+          -144.99,
+          232.41
+        ],
+        [
+          -144.99,
+          239.92
+        ],
+        [
+          -154.38,
+          239.92
+        ]
+      ],
+      "bbox": {
+        "x": -149.68,
+        "z": 236.16,
+        "width": 9.39,
+        "depth": 7.51
+      },
+      "lonlat": [
+        [
+          110.9204417,
+          21.6806314
+        ],
+        [
+          110.9205325,
+          21.6806314
+        ],
+        [
+          110.9205325,
+          21.6805634
+        ],
+        [
+          110.9204417,
+          21.6805634
+        ]
+      ],
+      "center": [
+        -149.68,
+        236.16
+      ],
+      "reference_ids": [
+        "ref-campus-aerial"
+      ],
+      "source_id": "S1",
+      "entrance": null
+    },
+    {
+      "id": "track",
+      "name": "田径场",
+      "kind": "sports",
+      "tier": "scene",
+      "lod": 0,
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.4,
+      "confidence": "B",
+      "polygon": [
+        [
+          -50.9,
+          -151.46
+        ],
+        [
+          -52.33,
+          -132.99
+        ],
+        [
+          -56.55,
+          -115.45
+        ],
+        [
+          -63.35,
+          -99.71
+        ],
+        [
+          -72.39,
+          -86.56
+        ],
+        [
+          -83.22,
+          -76.68
+        ],
+        [
+          -95.28,
+          -70.54
+        ],
+        [
+          -107.99,
+          -68.45
+        ],
+        [
+          -120.69,
+          -70.54
+        ],
+        [
+          -132.76,
+          -76.68
+        ],
+        [
+          -143.58,
+          -86.56
+        ],
+        [
+          -152.62,
+          -99.71
+        ],
+        [
+          -159.43,
+          -115.45
+        ],
+        [
+          -163.65,
+          -132.99
+        ],
+        [
+          -165.08,
+          -151.46
+        ],
+        [
+          -163.65,
+          -169.94
+        ],
+        [
+          -159.43,
+          -187.48
+        ],
+        [
+          -152.62,
+          -203.22
+        ],
+        [
+          -143.58,
+          -216.36
+        ],
+        [
+          -132.76,
+          -226.25
+        ],
+        [
+          -120.69,
+          -232.39
+        ],
+        [
+          -107.99,
+          -234.47
+        ],
+        [
+          -95.28,
+          -232.39
+        ],
+        [
+          -83.22,
+          -226.25
+        ],
+        [
+          -72.39,
+          -216.36
+        ],
+        [
+          -63.35,
+          -203.22
+        ],
+        [
+          -56.55,
+          -187.48
+        ],
+        [
+          -52.33,
+          -169.94
+        ]
+      ],
+      "bbox": {
+        "x": -107.99,
+        "z": -151.46,
+        "width": 114.19,
+        "depth": 166.02
+      },
+      "lonlat": [
+        [
+          110.921442,
+          21.684103
+        ],
+        [
+          110.9214282,
+          21.683936
+        ],
+        [
+          110.9213874,
+          21.6837773
+        ],
+        [
+          110.9213216,
+          21.6836349
+        ],
+        [
+          110.9212342,
+          21.6835161
+        ],
+        [
+          110.9211296,
+          21.6834266
+        ],
+        [
+          110.9210129,
+          21.6833711
+        ],
+        [
+          110.9208901,
+          21.6833523
+        ],
+        [
+          110.9207673,
+          21.6833711
+        ],
+        [
+          110.9206507,
+          21.6834266
+        ],
+        [
+          110.920546,
+          21.6835161
+        ],
+        [
+          110.9204586,
+          21.6836349
+        ],
+        [
+          110.9203929,
+          21.6837773
+        ],
+        [
+          110.9203521,
+          21.683936
+        ],
+        [
+          110.9203382,
+          21.684103
+        ],
+        [
+          110.9203521,
+          21.6842701
+        ],
+        [
+          110.9203929,
+          21.6844287
+        ],
+        [
+          110.9204586,
+          21.6845711
+        ],
+        [
+          110.920546,
+          21.6846899
+        ],
+        [
+          110.9206507,
+          21.6847794
+        ],
+        [
+          110.9207673,
+          21.6848349
+        ],
+        [
+          110.9208901,
+          21.6848537
+        ],
+        [
+          110.9210129,
+          21.6848349
+        ],
+        [
+          110.9211296,
+          21.6847794
+        ],
+        [
+          110.9212342,
+          21.6846899
+        ],
+        [
+          110.9213216,
+          21.6845711
+        ],
+        [
+          110.9213874,
+          21.6844287
+        ],
+        [
+          110.9214282,
+          21.6842701
+        ]
+      ],
+      "center": [
+        -107.99,
+        -151.46
+      ],
+      "reference_ids": [
+        "ref-campus-aerial",
+        "ref-campus-panorama"
+      ],
+      "source_id": "S1/S9",
+      "entrance": null
+    },
+    {
+      "id": "basketball",
+      "name": "篮球场",
+      "kind": "sports",
+      "tier": "scene",
+      "lod": 0,
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.4,
+      "confidence": "B",
+      "polygon": [
+        [
+          -43.2,
+          -252.5
+        ],
+        [
+          46.58,
+          -252.5
+        ],
+        [
+          46.58,
+          -199.35
+        ],
+        [
+          -43.2,
+          -199.35
+        ]
+      ],
+      "bbox": {
+        "x": 1.69,
+        "z": -225.93,
+        "width": 89.77,
+        "depth": 53.15
+      },
+      "lonlat": [
+        [
+          110.9215164,
+          21.6850168
+        ],
+        [
+          110.9223842,
+          21.6850168
+        ],
+        [
+          110.9223842,
+          21.6845361
+        ],
+        [
+          110.9215164,
+          21.6845361
+        ]
+      ],
+      "center": [
+        1.69,
+        -225.93
+      ],
+      "reference_ids": [
+        "ref-campus-aerial"
+      ],
+      "source_id": "S1/S9",
+      "entrance": null
+    },
+    {
+      "id": "sports-field",
+      "name": "运动场",
+      "kind": "sports",
+      "tier": "scene",
+      "lod": 0,
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.4,
+      "confidence": "B",
+      "polygon": [
+        [
+          -50.9,
+          -128.74
+        ],
+        [
+          73.62,
+          -128.74
+        ],
+        [
+          73.62,
+          -93.43
+        ],
+        [
+          -50.9,
+          -93.43
+        ]
+      ],
+      "bbox": {
+        "x": 11.36,
+        "z": -111.09,
+        "width": 124.51,
+        "depth": 35.31
+      },
+      "lonlat": [
+        [
+          110.921442,
+          21.6838975
+        ],
+        [
+          110.9226456,
+          21.6838975
+        ],
+        [
+          110.9226456,
+          21.6835782
+        ],
+        [
+          110.921442,
+          21.6835782
+        ]
+      ],
+      "center": [
+        11.36,
+        -111.09
+      ],
+      "reference_ids": [
+        "ref-campus-aerial"
+      ],
+      "source_id": "S1",
+      "entrance": null
+    },
+    {
+      "id": "pool",
+      "name": "游泳池",
+      "kind": "water",
+      "tier": "scene",
+      "lod": 0,
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.2,
+      "confidence": "B",
+      "polygon": [
+        [
+          177.1,
+          -70.9
+        ],
+        [
+          207.15,
+          -70.9
+        ],
+        [
+          207.15,
+          -24.88
+        ],
+        [
+          177.1,
+          -24.88
+        ]
+      ],
+      "bbox": {
+        "x": 192.12,
+        "z": -47.89,
+        "width": 30.05,
+        "depth": 46.01
+      },
+      "lonlat": [
+        [
+          110.9236459,
+          21.6833744
+        ],
+        [
+          110.9239364,
+          21.6833744
+        ],
+        [
+          110.9239364,
+          21.6829582
+        ],
+        [
+          110.9236459,
+          21.6829582
+        ]
+      ],
+      "center": [
+        192.12,
+        -47.89
+      ],
+      "reference_ids": [
+        "ref-campus-aerial"
+      ],
+      "source_id": "S1/S9",
+      "entrance": null
+    },
+    {
+      "id": "east-lake",
+      "name": "东湖",
+      "kind": "water",
+      "tier": "scene",
+      "lod": 0,
+      "category": "景观水系",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.0,
+      "confidence": "B",
+      "polygon": [
+        [
+          124.51,
+          -68.08
+        ],
+        [
+          180.86,
+          -68.08
+        ],
+        [
+          180.86,
+          18.31
+        ],
+        [
+          124.51,
+          18.31
+        ]
+      ],
+      "bbox": {
+        "x": 152.69,
+        "z": -24.88,
+        "width": 56.34,
+        "depth": 86.39
+      },
+      "lonlat": [
+        [
+          110.9231376,
+          21.6833489
+        ],
+        [
+          110.9236822,
+          21.6833489
+        ],
+        [
+          110.9236822,
+          21.6825676
+        ],
+        [
+          110.9231376,
+          21.6825676
+        ]
+      ],
+      "center": [
+        152.69,
+        -24.88
+      ],
+      "reference_ids": [
+        "ref-campus-aerial",
+        "ref-campus-panorama"
+      ],
+      "source_id": "S1",
+      "entrance": null
+    },
+    {
+      "id": "west-lake",
+      "name": "西湖",
+      "kind": "water",
+      "tier": "scene",
+      "lod": 0,
+      "category": "景观水系",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.0,
+      "confidence": "B",
+      "polygon": [
+        [
+          -57.66,
+          304.71
+        ],
+        [
+          19.34,
+          304.71
+        ],
+        [
+          19.34,
+          352.6
+        ],
+        [
+          -57.66,
+          352.6
+        ]
+      ],
+      "bbox": {
+        "x": -19.16,
+        "z": 328.66,
+        "width": 77.0,
+        "depth": 47.89
+      },
+      "lonlat": [
+        [
+          110.9213767,
+          21.6799775
+        ],
+        [
+          110.922121,
+          21.6799775
+        ],
+        [
+          110.922121,
+          21.6795444
+        ],
+        [
+          110.9213767,
+          21.6795444
+        ]
+      ],
+      "center": [
+        -19.16,
+        328.66
+      ],
+      "reference_ids": [
+        "ref-campus-aerial",
+        "ref-campus-panorama"
+      ],
+      "source_id": "S1",
+      "entrance": null
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-guandu",
+      "name": "官渡路",
+      "points": [
+        [
+          -254.29,
+          368.57
+        ],
+        [
+          -97.1,
+          366.69
+        ],
+        [
+          71.93,
+          364.81
+        ],
+        [
+          268.75,
+          361.99
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9194759,
+          21.6794
+        ],
+        [
+          110.9209954,
+          21.679417
+        ],
+        [
+          110.9226293,
+          21.679434
+        ],
+        [
+          110.9245318,
+          21.6794594
+        ]
+      ]
+    },
+    {
+      "id": "road-dayuan",
+      "name": "大园路",
+      "points": [
+        [
+          -214.85,
+          -344.53
+        ],
+        [
+          -40.75,
+          -335.7
+        ],
+        [
+          109.49,
+          -325.37
+        ],
+        [
+          231.38,
+          -315.42
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9198572,
+          21.685849
+        ],
+        [
+          110.92154,
+          21.6857692
+        ],
+        [
+          110.9229924,
+          21.6856758
+        ],
+        [
+          110.9241706,
+          21.6855858
+        ]
+      ]
+    },
+    {
+      "id": "road-guanghua",
+      "name": "光华路",
+      "points": [
+        [
+          231.38,
+          -315.42
+        ],
+        [
+          237.2,
+          -192.03
+        ],
+        [
+          252.22,
+          33.34
+        ],
+        [
+          268.75,
+          325.75
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9241706,
+          21.6855858
+        ],
+        [
+          110.9242268,
+          21.6844699
+        ],
+        [
+          110.9243721,
+          21.6824317
+        ],
+        [
+          110.9245318,
+          21.6797872
+        ]
+      ]
+    },
+    {
+      "id": "road-south",
+      "name": "南横路",
+      "points": [
+        [
+          -129.02,
+          73.71
+        ],
+        [
+          -6.95,
+          70.9
+        ],
+        [
+          113.25,
+          68.08
+        ],
+        [
+          121.13,
+          67.14
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9206868,
+          21.6820666
+        ],
+        [
+          110.9218668,
+          21.682092
+        ],
+        [
+          110.9230287,
+          21.6821175
+        ],
+        [
+          110.9231049,
+          21.682126
+        ]
+      ]
+    },
+    {
+      "id": "road-middle",
+      "name": "中横路",
+      "points": [
+        [
+          -147.8,
+          -79.35
+        ],
+        [
+          -6.95,
+          -84.98
+        ],
+        [
+          113.25,
+          -88.74
+        ],
+        [
+          194.0,
+          -92.49
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9205053,
+          21.6834508
+        ],
+        [
+          110.9218668,
+          21.6835017
+        ],
+        [
+          110.9230287,
+          21.6835357
+        ],
+        [
+          110.9238093,
+          21.6835697
+        ]
+      ]
+    },
+    {
+      "id": "road-north",
+      "name": "北横路",
+      "points": [
+        [
+          -181.61,
+          -259.64
+        ],
+        [
+          -40.75,
+          -257.76
+        ],
+        [
+          68.17,
+          -255.88
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9201785,
+          21.6850813
+        ],
+        [
+          110.92154,
+          21.6850643
+        ],
+        [
+          110.922593,
+          21.6850473
+        ]
+      ]
+    },
+    {
+      "id": "road-east-gate",
+      "name": "东门路",
+      "points": [
+        [
+          113.25,
+          -192.97
+        ],
+        [
+          165.83,
+          -193.91
+        ],
+        [
+          244.71,
+          -194.85
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9230287,
+          21.6844784
+        ],
+        [
+          110.923537,
+          21.6844869
+        ],
+        [
+          110.9242994,
+          21.6844953
+        ]
+      ]
+    },
+    {
+      "id": "road-central",
+      "name": "中干道",
+      "points": [
+        [
+          -5.07,
+          -267.15
+        ],
+        [
+          -5.07,
+          -84.98
+        ],
+        [
+          -5.07,
+          70.9
+        ],
+        [
+          -5.07,
+          239.92
+        ],
+        [
+          8.08,
+          286.87
+        ],
+        [
+          30.61,
+          311.29
+        ],
+        [
+          45.64,
+          343.21
+        ],
+        [
+          56.9,
+          361.99
+        ]
+      ],
+      "lonlat": [
+        [
+          110.921885,
+          21.6851492
+        ],
+        [
+          110.921885,
+          21.6835017
+        ],
+        [
+          110.921885,
+          21.682092
+        ],
+        [
+          110.921885,
+          21.6805634
+        ],
+        [
+          110.922012,
+          21.6801388
+        ],
+        [
+          110.9222299,
+          21.679918
+        ],
+        [
+          110.9223751,
+          21.6796293
+        ],
+        [
+          110.922484,
+          21.6794594
+        ]
+      ]
+    },
+    {
+      "id": "road-east",
+      "name": "东干道",
+      "points": [
+        [
+          121.13,
+          -201.42
+        ],
+        [
+          121.13,
+          14.55
+        ],
+        [
+          121.13,
+          61.51
+        ],
+        [
+          121.13,
+          183.58
+        ],
+        [
+          121.13,
+          249.31
+        ],
+        [
+          121.13,
+          268.09
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9231049,
+          21.6845548
+        ],
+        [
+          110.9231049,
+          21.6826016
+        ],
+        [
+          110.9231049,
+          21.682177
+        ],
+        [
+          110.9231049,
+          21.681073
+        ],
+        [
+          110.9231049,
+          21.6804785
+        ],
+        [
+          110.9231049,
+          21.6803087
+        ]
+      ]
+    },
+    {
+      "id": "road-west",
+      "name": "西干道",
+      "points": [
+        [
+          -112.12,
+          52.12
+        ],
+        [
+          -123.39,
+          146.02
+        ],
+        [
+          -157.19,
+          202.36
+        ],
+        [
+          -175.97,
+          258.7
+        ],
+        [
+          -181.61,
+          315.04
+        ]
+      ],
+      "lonlat": [
+        [
+          110.9208502,
+          21.6822619
+        ],
+        [
+          110.9207413,
+          21.6814127
+        ],
+        [
+          110.9204145,
+          21.6809031
+        ],
+        [
+          110.920233,
+          21.6803936
+        ],
+        [
+          110.9201785,
+          21.679884
+        ]
+      ]
+    }
+  ],
+  "references": {
+    "by_building": {
+      "bld-library": {
+        "name": "图书馆",
+        "tier": "business",
+        "independent_sources": 5,
+        "has_aerial_panorama_or_street": true
+      },
+      "bld-teaching": {
+        "name": "第一教学楼",
+        "tier": "business",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "bld-lab": {
+        "name": "学科实验楼",
+        "tier": "business",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "bld-sports": {
+        "name": "体育馆",
+        "tier": "business",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "bld-canteen": {
+        "name": "第一食堂",
+        "tier": "business",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "bld-dorm": {
+        "name": "学生宿舍一区",
+        "tier": "business",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "teaching-2": {
+        "name": "第二教学楼",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "tech-building": {
+        "name": "科技楼",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "tech-hall": {
+        "name": "科技会堂",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "office-complex": {
+        "name": "综合办公楼",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "secondary-school": {
+        "name": "中专楼",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "computer-college": {
+        "name": "计算机学院楼",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "canteen-2": {
+        "name": "第二食堂",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "dorm-2": {
+        "name": "学生宿舍二区",
+        "tier": "landmark",
+        "independent_sources": 4,
+        "has_aerial_panorama_or_street": true
+      },
+      "canteen-4": {
+        "name": "第四食堂",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "dorm-3": {
+        "name": "学生宿舍三区",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "dorm-4": {
+        "name": "学生宿舍四区",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "dorm-5": {
+        "name": "学生宿舍五区",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "staff-dorm": {
+        "name": "教工宿舍区",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "staff-18": {
+        "name": "教工18栋",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "dorm-3d": {
+        "name": "学生宿舍三区D栋",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "construction-lab": {
+        "name": "建工实验楼",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "staff-7": {
+        "name": "教工7栋",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "computer-lab-1": {
+        "name": "计算机学院实验楼1",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "computer-lab-2": {
+        "name": "计算机学院实验楼2",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "office-1": {
+        "name": "办公楼1",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "office-2": {
+        "name": "办公楼2",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "office-3": {
+        "name": "办公楼3",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "office-4": {
+        "name": "办公楼4",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      },
+      "maintenance": {
+        "name": "维修与能源管理中心",
+        "tier": "background",
+        "independent_sources": 3,
+        "has_aerial_panorama_or_street": true
+      }
+    },
+    "missing": []
+  }
+}

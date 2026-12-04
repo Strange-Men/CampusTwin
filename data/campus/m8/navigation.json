@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "version": "m8-1",
+    "unit": "m",
+    "note": "路口、校门与连接关系；六栋业务楼入口 ID 固定为 nav-library/nav-teaching/nav-lab/nav-sports/nav-canteen/nav-dorm，其余建筑入口由构建脚本生成 ent-{building_id}。",
+    "attach_exclude": [
+      "nav-grid-1-0",
+      "nav-grid-1-1"
+    ]
+  },
+  "roads_px": [
+    {
+      "id": "road-guandu",
+      "name": "官渡路",
+      "points_px": [
+        [
+          663,
+          3985
+        ],
+        [
+          1500,
+          3975
+        ],
+        [
+          2400,
+          3965
+        ],
+        [
+          3448,
+          3950
+        ]
+      ]
+    },
+    {
+      "id": "road-dayuan",
+      "name": "大园路",
+      "points_px": [
+        [
+          873,
+          188
+        ],
+        [
+          1800,
+          235
+        ],
+        [
+          2600,
+          290
+        ],
+        [
+          3249,
+          343
+        ]
+      ]
+    },
+    {
+      "id": "road-guanghua",
+      "name": "光华路",
+      "points_px": [
+        [
+          3249,
+          343
+        ],
+        [
+          3280,
+          1000
+        ],
+        [
+          3360,
+          2200
+        ],
+        [
+          3448,
+          3757
+        ]
+      ]
+    },
+    {
+      "id": "road-south",
+      "name": "南横路",
+      "points_px": [
+        [
+          1330,
+          2415
+        ],
+        [
+          1980,
+          2400
+        ],
+        [
+          2620,
+          2385
+        ],
+        [
+          2662,
+          2380
+        ]
+      ]
+    },
+    {
+      "id": "road-middle",
+      "name": "中横路",
+      "points_px": [
+        [
+          1230,
+          1600
+        ],
+        [
+          1980,
+          1570
+        ],
+        [
+          2620,
+          1550
+        ],
+        [
+          3050,
+          1530
+        ]
+      ]
+    },
+    {
+      "id": "road-north",
+      "name": "北横路",
+      "points_px": [
+        [
+          1050,
+          640
+        ],
+        [
+          1800,
+          650
+        ],
+        [
+          2380,
+          660
+        ]
+      ]
+    },
+    {
+      "id": "road-east-gate",
+      "name": "东门路",
+      "points_px": [
+        [
+          2620,
+          995
+        ],
+        [
+          2900,
+          990
+        ],
+        [
+          3320,
+          985
+        ]
+      ]
+    },
+    {
+      "id": "road-central",
+      "name": "中干道",
+      "points_px": [
+        [
+          1990,
+          600
+        ],
+        [
+          1990,
+          1570
+        ],
+        [
+          1990,
+          2400
+        ],
+        [
+          1990,
+          3300
+        ],
+        [
+          2060,
+          3550
+        ],
+        [
+          2180,
+          3680
+        ],
+        [
+          2260,
+          3850
+        ],
+        [
+          2320,
+          3950
+        ]
+      ]
+    },
+    {
+      "id": "road-east",
+      "name": "东干道",
+      "points_px": [
+        [
+          2662,
+          950
+        ],
+        [
+          2662,
+          2100
+        ],
+        [
+          2662,
+          2350
+        ],
+        [
+          2662,
+          3000
+        ],
+        [
+          2662,
+          3350
+        ],
+        [
+          2662,
+          3450
+        ]
+      ]
+    },
+    {
+      "id": "road-west",
+      "name": "西干道",
+      "points_px": [
+        [
+          1420,
+          2300
+        ],
+        [
+          1360,
+          2800
+        ],
+        [
+          1180,
+          3100
+        ],
+        [
+          1080,
+          3400
+        ],
+        [
+          1050,
+          3700
+        ]
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "nav-assembly",
+      "name": "南门集合点",
+      "x": 67.0,
+      "z": 363.0,
+      "is_exit": true
+    },
+    {
+      "id": "nav-west-assembly",
+      "name": "西门集合点",
+      "x": -151.0,
+      "z": 239.0,
+      "is_exit": true
+    },
+    {
+      "id": "nav-east-assembly",
+      "name": "东门集合点",
+      "x": 251.0,
+      "z": -221.0,
+      "is_exit": true
+    },
+    {
+      "id": "nav-south-plaza",
+      "name": "南门广场路口",
+      "x": 64.0,
+      "z": 296.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-east-plaza",
+      "name": "东侧广场路口",
+      "x": 146.0,
+      "z": 252.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-0-0",
+      "name": "西环北路口",
+      "x": -140.0,
+      "z": 180.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-0-1",
+      "name": "西环南路口",
+      "x": -120.0,
+      "z": 70.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-0-2",
+      "name": "西连接路口",
+      "x": -70.0,
+      "z": 170.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-1-0",
+      "name": "中轴北路口",
+      "x": -7.0,
+      "z": -190.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-1-1",
+      "name": "中轴中路口",
+      "x": -7.0,
+      "z": -84.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-1-2",
+      "name": "中轴南路口",
+      "x": -7.0,
+      "z": 160.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-2-0",
+      "name": "东环北路口",
+      "x": 215.0,
+      "z": -160.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-2-1",
+      "name": "东环中路口",
+      "x": 215.0,
+      "z": 130.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-grid-2-2",
+      "name": "东环南路口",
+      "x": 215.0,
+      "z": 300.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-west-bypass",
+      "name": "西环辅路口",
+      "x": -120.0,
+      "z": 160.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-east-bypass",
+      "name": "东门外辅路口",
+      "x": 250.0,
+      "z": -180.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-office-bypass",
+      "name": "办公楼南辅路口",
+      "x": 215.0,
+      "z": 150.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-west-south",
+      "name": "西环南辅路口",
+      "x": -115.0,
+      "z": 140.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-north-gate",
+      "name": "北门辅路口",
+      "x": 68.0,
+      "z": -200.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-west-canteen",
+      "name": "第四食堂西路口",
+      "x": -225.0,
+      "z": 60.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-west-corridor",
+      "name": "西侧走廊路口",
+      "x": -225.0,
+      "z": 115.0,
+      "is_exit": false
+    },
+    {
+      "id": "nav-west-corridor2",
+      "name": "西侧走廊南路口",
+      "x": -120.0,
+      "z": 115.0,
+      "is_exit": false
+    }
+  ],
+  "links": [
+    [
+      "nav-assembly",
+      "nav-south-plaza"
+    ],
+    [
+      "nav-south-plaza",
+      "nav-east-plaza"
+    ],
+    [
+      "nav-east-plaza",
+      "nav-grid-2-2"
+    ],
+    [
+      "nav-grid-2-2",
+      "nav-grid-2-1"
+    ],
+    [
+      "nav-grid-2-1",
+      "nav-grid-2-0"
+    ],
+    [
+      "nav-grid-2-0",
+      "nav-east-bypass"
+    ],
+    [
+      "nav-east-bypass",
+      "nav-east-assembly"
+    ],
+    [
+      "nav-grid-2-1",
+      "nav-office-bypass"
+    ],
+    [
+      "nav-office-bypass",
+      "nav-grid-1-2"
+    ],
+    [
+      "nav-grid-1-2",
+      "nav-grid-1-1"
+    ],
+    [
+      "nav-grid-1-1",
+      "nav-grid-1-0"
+    ],
+    [
+      "nav-grid-1-2",
+      "nav-grid-0-2"
+    ],
+    [
+      "nav-grid-0-2",
+      "nav-west-bypass"
+    ],
+    [
+      "nav-west-bypass",
+      "nav-grid-0-0"
+    ],
+    [
+      "nav-grid-0-0",
+      "nav-west-assembly"
+    ],
+    [
+      "nav-grid-0-0",
+      "nav-west-south"
+    ],
+    [
+      "nav-west-south",
+      "nav-grid-0-1"
+    ],
+    [
+      "nav-north-gate",
+      "nav-grid-1-1"
+    ],
+    [
+      "nav-north-gate",
+      "nav-grid-2-0"
+    ],
+    [
+      "nav-west-canteen",
+      "nav-west-corridor"
+    ],
+    [
+      "nav-west-corridor",
+      "nav-west-corridor2"
+    ],
+    [
+      "nav-west-corridor2",
+      "nav-grid-0-1"
+    ]
+  ],
+  "legacy_links": [
+    [
+      "nav-assembly",
+      "nav-south-plaza"
+    ],
+    [
+      "nav-south-plaza",
+      "nav-teaching"
+    ],
+    [
+      "nav-south-plaza",
+      "nav-lab"
+    ],
+    [
+      "nav-south-plaza",
+      "nav-east-plaza"
+    ],
+    [
+      "nav-south-plaza",
+      "nav-grid-0-2"
+    ],
+    [
+      "nav-east-plaza",
+      "nav-grid-2-2"
+    ],
+    [
+      "nav-grid-2-2",
+      "nav-grid-2-1"
+    ],
+    [
+      "nav-grid-2-1",
+      "nav-grid-2-0"
+    ],
+    [
+      "nav-grid-2-0",
+      "nav-east-assembly"
+    ],
+    [
+      "nav-grid-2-1",
+      "nav-grid-1-2"
+    ],
+    [
+      "nav-grid-1-2",
+      "nav-grid-1-1"
+    ],
+    [
+      "nav-grid-1-1",
+      "nav-grid-1-0"
+    ],
+    [
+      "nav-grid-1-2",
+      "nav-grid-0-2"
+    ],
+    [
+      "nav-grid-0-2",
+      "nav-grid-0-0"
+    ],
+    [
+      "nav-grid-0-0",
+      "nav-west-assembly"
+    ],
+    [
+      "nav-grid-0-0",
+      "nav-grid-0-1"
+    ],
+    [
+      "nav-grid-0-1",
+      "nav-canteen"
+    ],
+    [
+      "nav-grid-0-2",
+      "nav-library"
+    ],
+    [
+      "nav-grid-1-2",
+      "nav-sports"
+    ],
+    [
+      "nav-grid-1-1",
+      "nav-dorm"
+    ]
+  ],
+  "legacy_assembly_edge_ids": [
+    "edge-nav-library-assembly",
+    "edge-nav-teaching-assembly",
+    "edge-nav-lab-assembly",
+    "edge-nav-dorm-assembly",
+    "edge-nav-canteen-assembly",
+    "edge-nav-sports-assembly"
+  ]
+}

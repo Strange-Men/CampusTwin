@@ -1,14 +1,41 @@
+export type LayoutTier = "business" | "landmark" | "background" | "scene";
+
+export interface LayoutFacade {
+  style: string;
+  base_color: string;
+  window_color: string;
+  window_rows?: number;
+}
+
+export interface LayoutEntrance {
+  node_id: string;
+  x: number;
+  z: number;
+  lon: number;
+  lat: number;
+  source: string;
+  tier: LayoutTier;
+}
+
 export interface LayoutFeature {
   id: string;
   name: string;
   kind: "building" | "sports" | "water" | "gate";
+  tier: LayoutTier;
+  lod: number;
   category: string;
   business_id: string;
   floors: number;
   height_m: number;
   confidence: string;
+  facade?: LayoutFacade;
+  roof?: string;
   polygon: [number, number][];
   center: [number, number];
+  entrance?: LayoutEntrance | null;
+  reference_ids?: string[];
+  source_id?: string;
+  notes?: string;
 }
 
 export interface LayoutLabel {
@@ -17,6 +44,7 @@ export interface LayoutLabel {
   x: number;
   z: number;
   y: number;
+  tier: LayoutTier;
 }
 
 export interface CameraPreset {
@@ -31,23 +59,18 @@ export interface CampusLayout {
     disclaimer: string;
     version: string;
     note: string;
-    layers: { business: string[]; landmark: string[]; background: string[] };
+    layers: {
+      business: string[];
+      landmark: string[];
+      background: string[];
+      scene: string[];
+    };
   };
   boundary: [number, number][];
   roads: { id: string; name: string; points: [number, number][] }[];
   features: LayoutFeature[];
   labels: LayoutLabel[];
   camera_presets: CameraPreset[];
-  navigation: {
-    nodes: {
-      id: string;
-      name: string;
-      x: number;
-      z: number;
-      is_exit: boolean;
-    }[];
-    edges: { from: string; to: string; distance: number }[];
-  };
 }
 
 let cache: Promise<CampusLayout> | null = null;
