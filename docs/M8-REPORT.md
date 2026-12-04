@@ -116,7 +116,7 @@
 
 ## 7. 未完成、未验证与风险
 
-- **未部署生产、未合并 `main`**；分支已推送，但 PR 未创建（本机 GitHub CLI 未认证）。远程 CI 中提交 `5255120` 已通过（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)）；最新文档提交 `20d971e` 的 run 47346551705 在报告时仍 in_progress，不预先宣称其通过。
+- **未部署生产、未合并 `main`**；分支已推送，但 PR 未创建（本机 GitHub CLI 未认证）。远程 CI 中提交 `5255120`、`20d971e` 均已通过（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)）；最新文档提交 `8bf941d` 的 run 47348744924 在报告时仍 in_progress，不预先宣称其通过。
 - **未测硬件 GPU 帧率**；SwiftShader 实测 14.67 fps，低于 30 fps 目标，不能外推到真实显卡或生产环境。
 - **16 栋背景建筑**多数没有单栋正面照，轮廓/入口为航拍、平面图和道路朝向推断，置信度 C；不得把推断写成实测。
 - 参考图只登记公开 URL，不随仓库分发；公开图片版权与来源稳定性仍需在结题材料中保留声明。
