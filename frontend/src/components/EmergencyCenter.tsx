@@ -143,7 +143,12 @@ export function EmergencyCenter({
             aria-label="导航起点"
             value={start}
             onChange={setStart}
-            options={nodes.map((n) => ({ value: n.id, label: n.name }))}
+            options={nodes
+              .filter(
+                (node) =>
+                  !node.id.startsWith("ent-") && !node.id.startsWith("road-"),
+              )
+              .map((n) => ({ value: n.id, label: n.name }))}
           />
         </label>
         <label>
