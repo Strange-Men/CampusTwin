@@ -1,3 +1,5 @@
+PR 标题：`feat(m8): detailed campus massing and entrance-level navigation`
+
 ## M8 精细校园建模与入口级路网
 
 - 分支：`codex/m8-detailed-campus`（基于 `main` `79e5cac`）
