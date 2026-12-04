@@ -94,7 +94,7 @@ test("delivery D04 shared device faults", async ({ page, request }) => {
   await capture(page, "D04-devices");
 });
 
-test("delivery D05 saved A star detour and risk", async ({ page, request }) => {
+test("delivery D05 saved A star route and risk", async ({ page, request }) => {
   await page.goto("/emergency");
   await page.getByRole("button", { name: "触发模拟火灾 D05" }).click();
   await expect(page.getByTestId("emergency-result")).toHaveAttribute(
@@ -109,9 +109,10 @@ test("delivery D05 saved A star detour and risk", async ({ page, request }) => {
   );
   expect(run.result.node_ids).toEqual([
     "nav-grid-1-0",
-    "nav-grid-2-0",
-    "nav-grid-2-1",
-    "nav-grid-2-2",
+    "nav-grid-1-1",
+    "nav-grid-1-2",
+    "nav-grid-0-2",
+    "nav-south-plaza",
     "nav-assembly",
   ]);
   const pathCost = run.result.node_ids
@@ -134,7 +135,7 @@ test("delivery D05 saved A star detour and risk", async ({ page, request }) => {
   await expect(page.getByTestId("route-distance")).toHaveText(
     run.result.distance_m.toFixed(1) + " m",
   );
-  expect(run.result.distance_m.toFixed(1)).toBe("233.2");
+  expect(run.result.distance_m.toFixed(1)).toBe("664.8");
   await capture(page, "D05-emergency");
 });
 

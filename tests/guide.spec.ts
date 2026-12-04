@@ -69,7 +69,7 @@ test("D06 shared search smooth views interruptible tour and current risk", async
     "bld-teaching",
   );
   const fire = await request.post("/api/v1/demo/scenarios/D05", {
-    data: { operation_id: crypto.randomUUID() },
+    data: { operation_id: crypto.randomUUID(), risk_radius: 30 },
   });
   expect(fire.ok()).toBeTruthy();
   await expect(page.getByText(/段路线受模拟风险阻断/)).toBeVisible({
@@ -221,7 +221,7 @@ test("resume restores the named tour station and browser back ends roaming", asy
   const status = page.getByTestId("tour-status");
   await expect(status).toHaveAttribute("data-stop", "bld-library");
   await page
-    .getByRole("button", { name: "导览定位校园餐厅", exact: true })
+    .getByRole("button", { name: "导览定位第一食堂", exact: true })
     .click();
   await expect(status).toHaveAttribute("data-state", "paused");
   await expect(page.getByTestId("building-detail")).toHaveAttribute(
