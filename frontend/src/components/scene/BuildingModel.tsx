@@ -1,12 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import {
-  CanvasTexture,
-  Color,
-  Matrix4,
-  Quaternion,
-  Vector3,
-  type InstancedMesh,
-} from "three";
+import { Color, Matrix4, Quaternion, Vector3, type InstancedMesh } from "three";
 import type { Building, DeviceInfo } from "../../api/client";
 import { statusColors } from "../../design";
 
@@ -108,54 +101,6 @@ function Windows({ building: b }: { building: Building }) {
         emissiveIntensity={0.18}
       />
     </instancedMesh>
-  );
-}
-function BuildingLabel({
-  building: b,
-  color,
-  selected,
-  onSelect,
-}: {
-  building: Building;
-  color: string;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const texture = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 128;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#0b1b2deb";
-    ctx.beginPath();
-    ctx.roundRect(3, 3, 506, 122, 18);
-    ctx.fill();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.fillStyle = "#e4f5fc";
-    ctx.font = '500 60px "Microsoft YaHei", sans-serif';
-    ctx.textAlign = "center";
-    ctx.fillText(b.name, 256, 84);
-    return new CanvasTexture(canvas);
-  }, [b.name, color]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return (
-    <sprite
-      position={[0, b.height + 6, 0]}
-      scale={selected ? [0.145, 0.03625, 1] : [0.11, 0.0275, 1]}
-      onClick={(e) => {
-        e.stopPropagation();
-        onSelect();
-      }}
-    >
-      <spriteMaterial
-        map={texture}
-        transparent
-        depthTest={false}
-        sizeAttenuation={false}
-      />
-    </sprite>
   );
 }
 export function BuildingModel({
@@ -398,12 +343,6 @@ export function BuildingModel({
           </mesh>
         </group>
       ))}
-      <BuildingLabel
-        building={b}
-        color={accent}
-        selected={selected}
-        onSelect={onSelect}
-      />
     </group>
   );
 }

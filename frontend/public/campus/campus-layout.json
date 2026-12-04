@@ -1,0 +1,1283 @@
+{
+  "meta": {
+    "disclaimer": "展示级示意复刻，非测绘成果",
+    "version": "0.8.0",
+    "scale_m_per_px": 0.187805,
+    "origin_px": [2017.0, 2022.5],
+    "anchor": {
+      "lat": 21.67949,
+      "lon": 110.922573
+    },
+    "note": "静态视觉层；业务数据仍由 API 提供。建筑外廓为示意，非测绘成果。",
+    "layers": {
+      "business": [
+        "bld-library",
+        "bld-teaching",
+        "bld-lab",
+        "bld-sports",
+        "bld-canteen",
+        "bld-dorm"
+      ],
+      "landmark": [
+        "south-gate",
+        "teaching-2",
+        "tech-building",
+        "tech-hall",
+        "office-complex",
+        "east-lake",
+        "west-lake",
+        "track"
+      ],
+      "background": []
+    }
+  },
+  "boundary": [
+    [-214.85, -344.53],
+    [-241.89, -205.55],
+    [-268.75, 56.06],
+    [-262.55, 242.74],
+    [-254.29, 344.53],
+    [268.75, 325.75],
+    [243.77, -6.29],
+    [231.38, -315.42]
+  ],
+  "roads": [
+    {
+      "id": "road-guandu",
+      "name": "官渡路",
+      "points": [
+        [-254.29, 344.53],
+        [-97.1, 339.46],
+        [71.93, 335.7],
+        [268.75, 325.75]
+      ]
+    },
+    {
+      "id": "road-dayuan",
+      "name": "大园路",
+      "points": [
+        [-214.85, -344.53],
+        [-40.75, -335.7],
+        [109.49, -325.37],
+        [231.38, -315.42]
+      ]
+    },
+    {
+      "id": "road-guanghua",
+      "name": "光华路",
+      "points": [
+        [231.38, -315.42],
+        [237.2, -192.03],
+        [252.22, 33.34],
+        [268.75, 325.75]
+      ]
+    },
+    {
+      "id": "road-south",
+      "name": "南横路",
+      "points": [
+        [-172.22, 73.71],
+        [-6.95, 70.9],
+        [113.25, 68.08],
+        [212.78, 65.26]
+      ]
+    },
+    {
+      "id": "road-middle",
+      "name": "中横路",
+      "points": [
+        [-162.83, -79.35],
+        [-6.95, -84.98],
+        [113.25, -88.74],
+        [194.0, -92.49]
+      ]
+    },
+    {
+      "id": "road-north",
+      "name": "北横路",
+      "points": [
+        [-181.61, -271.85],
+        [-40.75, -267.15],
+        [113.25, -262.46],
+        [212.78, -259.64]
+      ]
+    },
+    {
+      "id": "road-east-gate",
+      "name": "东门路",
+      "points": [
+        [113.25, -192.97],
+        [165.83, -193.91],
+        [244.71, -194.85]
+      ]
+    },
+    {
+      "id": "road-central",
+      "name": "中干道",
+      "points": [
+        [-5.07, -267.15],
+        [-5.07, -84.98],
+        [-5.07, 70.9],
+        [-5.07, 239.92]
+      ]
+    },
+    {
+      "id": "road-east",
+      "name": "东干道",
+      "points": [
+        [113.25, -255.88],
+        [113.25, 14.55],
+        [124.51, 61.51]
+      ]
+    },
+    {
+      "id": "road-west",
+      "name": "西干道",
+      "points": [
+        [-112.12, 52.12],
+        [-123.39, 146.02],
+        [-144.05, 239.92],
+        [-151.56, 286.87]
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "bld-library",
+      "name": "图书馆",
+      "kind": "building",
+      "category": "文化学习",
+      "business_id": "bld-library",
+      "floors": 5,
+      "height_m": 19,
+      "confidence": "B",
+      "polygon": [
+        [-90.9, 89.11],
+        [-14.46, 89.11],
+        [-14.46, 134.56],
+        [-90.9, 134.56]
+      ],
+      "center": [-52.68, 111.84]
+    },
+    {
+      "id": "bld-teaching",
+      "name": "第一教学楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "bld-teaching",
+      "floors": 6,
+      "height_m": 24,
+      "confidence": "B",
+      "polygon": [
+        [17.47, 160.48],
+        [122.82, 160.48],
+        [122.82, 241.99],
+        [17.47, 241.99]
+      ],
+      "center": [70.15, 201.23]
+    },
+    {
+      "id": "bld-lab",
+      "name": "学科实验楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "bld-lab",
+      "floors": 6,
+      "height_m": 24,
+      "confidence": "B",
+      "polygon": [
+        [100.1, 285.37],
+        [185.93, 285.37],
+        [185.93, 348.47],
+        [100.1, 348.47]
+      ],
+      "center": [143.01, 316.92]
+    },
+    {
+      "id": "bld-sports",
+      "name": "体育馆",
+      "kind": "building",
+      "category": "文体活动",
+      "business_id": "bld-sports",
+      "floors": 2,
+      "height_m": 14,
+      "confidence": "B",
+      "polygon": [
+        [2.44, 28.64],
+        [51.27, 28.64],
+        [51.27, 60.57],
+        [2.44, 60.57]
+      ],
+      "center": [26.86, 44.6]
+    },
+    {
+      "id": "bld-canteen",
+      "name": "第一食堂",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "bld-canteen",
+      "floors": 3,
+      "height_m": 13,
+      "confidence": "B",
+      "polygon": [
+        [-221.05, -29.58],
+        [-151.56, -29.58],
+        [-151.56, 36.15],
+        [-221.05, 36.15]
+      ],
+      "center": [-186.3, 3.29]
+    },
+    {
+      "id": "bld-dorm",
+      "name": "学生宿舍一区",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "bld-dorm",
+      "floors": 7,
+      "height_m": 23,
+      "confidence": "B",
+      "polygon": [
+        [-121.51, -57.75],
+        [-37.94, -57.75],
+        [-37.94, 9.86],
+        [-121.51, 9.86]
+      ],
+      "center": [-79.72, -23.95]
+    },
+    {
+      "id": "tech-hall",
+      "name": "科技会堂",
+      "kind": "building",
+      "category": "文体活动",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 13,
+      "confidence": "C",
+      "polygon": [
+        [24.98, -77.47],
+        [71.93, -77.47],
+        [71.93, -53.05],
+        [24.98, -53.05]
+      ],
+      "center": [48.45, -65.26]
+    },
+    {
+      "id": "tech-building",
+      "name": "科技楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 25,
+      "confidence": "C",
+      "polygon": [
+        [24.98, -53.05],
+        [88.83, -53.05],
+        [88.83, 8.92],
+        [24.98, 8.92]
+      ],
+      "center": [56.9, -22.07]
+    },
+    {
+      "id": "office-complex",
+      "name": "综合办公楼",
+      "kind": "building",
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 8,
+      "height_m": 31,
+      "confidence": "C",
+      "polygon": [
+        [57.84, 34.27],
+        [121.7, 34.27],
+        [121.7, 56.81],
+        [57.84, 56.81]
+      ],
+      "center": [89.77, 45.54]
+    },
+    {
+      "id": "teaching-2",
+      "name": "第二教学楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 20,
+      "confidence": "B",
+      "polygon": [
+        [-120.95, 210.06],
+        [-20.66, 210.06],
+        [-20.66, 279.17],
+        [-120.95, 279.17]
+      ],
+      "center": [-70.8, 244.62]
+    },
+    {
+      "id": "secondary-school",
+      "name": "中专楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 15,
+      "confidence": "B",
+      "polygon": [
+        [-118.88, 172.87],
+        [-10.33, 172.87],
+        [-10.33, 185.27],
+        [-118.88, 185.27]
+      ],
+      "center": [-64.6, 179.07]
+    },
+    {
+      "id": "canteen-2",
+      "name": "第二食堂",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 10,
+      "confidence": "C",
+      "polygon": [
+        [-7.7, -309.78],
+        [42.63, -309.78],
+        [42.63, -282.18],
+        [-7.7, -282.18]
+      ],
+      "center": [17.47, -295.98]
+    },
+    {
+      "id": "canteen-4",
+      "name": "第四食堂",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 9,
+      "confidence": "C",
+      "polygon": [
+        [-267.06, -20.19],
+        [-222.92, -20.19],
+        [-222.92, 26.76],
+        [-267.06, 26.76]
+      ],
+      "center": [-244.99, 3.29]
+    },
+    {
+      "id": "dorm-2",
+      "name": "学生宿舍二区",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "confidence": "C",
+      "polygon": [
+        [-189.87, 31.08],
+        [-142.17, 31.08],
+        [-142.17, 70.52],
+        [-189.87, 70.52]
+      ],
+      "center": [-166.02, 50.8]
+    },
+    {
+      "id": "dorm-3",
+      "name": "学生宿舍三区",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "confidence": "C",
+      "polygon": [
+        [-184.24, -314.67],
+        [-102.35, -314.67],
+        [-102.35, -252.5],
+        [-184.24, -252.5]
+      ],
+      "center": [-143.3, -283.59]
+    },
+    {
+      "id": "dorm-4",
+      "name": "学生宿舍四区",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "confidence": "C",
+      "polygon": [
+        [-261.42, -98.13],
+        [-152.5, -98.13],
+        [-152.5, -34.27],
+        [-261.42, -34.27]
+      ],
+      "center": [-206.96, -66.2]
+    },
+    {
+      "id": "dorm-5",
+      "name": "学生宿舍五区",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 6,
+      "height_m": 20,
+      "confidence": "C",
+      "polygon": [
+        [139.35, 44.79],
+        [201.33, 44.79],
+        [201.33, 97.38],
+        [139.35, 97.38]
+      ],
+      "center": [170.34, 71.08]
+    },
+    {
+      "id": "staff-dorm",
+      "name": "教工宿舍区",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "confidence": "C",
+      "polygon": [
+        [75.69, -280.3],
+        [231.38, -280.3],
+        [231.38, -205.55],
+        [75.69, -205.55]
+      ],
+      "center": [153.53, -242.93]
+    },
+    {
+      "id": "staff-18",
+      "name": "教工18栋",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "confidence": "C",
+      "polygon": [
+        [-84.7, -301.9],
+        [-28.36, -301.9],
+        [-28.36, -290.06],
+        [-84.7, -290.06]
+      ],
+      "center": [-56.53, -295.98]
+    },
+    {
+      "id": "dorm-3d",
+      "name": "学生宿舍三区D栋",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "confidence": "C",
+      "polygon": [
+        [-80.76, -283.12],
+        [-23.48, -283.12],
+        [-23.48, -271.28],
+        [-80.76, -271.28]
+      ],
+      "center": [-52.12, -277.2]
+    },
+    {
+      "id": "construction-lab",
+      "name": "建工实验楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 3,
+      "height_m": 12,
+      "confidence": "C",
+      "polygon": [
+        [-31.36, -186.4],
+        [15.96, -186.4],
+        [15.96, -175.69],
+        [-31.36, -175.69]
+      ],
+      "center": [-7.7, -181.04]
+    },
+    {
+      "id": "staff-7",
+      "name": "教工7栋",
+      "kind": "building",
+      "category": "生活服务",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 16,
+      "confidence": "C",
+      "polygon": [
+        [23.85, -191.47],
+        [50.52, -191.47],
+        [50.52, -179.64],
+        [23.85, -179.64]
+      ],
+      "center": [37.19, -185.55]
+    },
+    {
+      "id": "computer-college",
+      "name": "计算机学院楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 5,
+      "height_m": 18,
+      "confidence": "C",
+      "polygon": [
+        [-158.13, 82.92],
+        [-129.21, 82.92],
+        [-129.21, 109.77],
+        [-158.13, 109.77]
+      ],
+      "center": [-143.67, 96.34]
+    },
+    {
+      "id": "computer-lab-1",
+      "name": "计算机学院实验楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 3,
+      "height_m": 12,
+      "confidence": "C",
+      "polygon": [
+        [-194.38, 121.23],
+        [-141.6, 121.23],
+        [-141.6, 130.43],
+        [-194.38, 130.43]
+      ],
+      "center": [-167.99, 125.83]
+    },
+    {
+      "id": "computer-lab-2",
+      "name": "计算机学院实验楼",
+      "kind": "building",
+      "category": "教学科研",
+      "business_id": "",
+      "floors": 3,
+      "height_m": 12,
+      "confidence": "C",
+      "polygon": [
+        [-194.38, 155.22],
+        [-141.6, 155.22],
+        [-141.6, 163.48],
+        [-194.38, 163.48]
+      ],
+      "center": [-167.99, 159.35]
+    },
+    {
+      "id": "office-1",
+      "name": "办公楼",
+      "kind": "building",
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "confidence": "C",
+      "polygon": [
+        [9.2, 90.05],
+        [33.99, 90.05],
+        [33.99, 99.44],
+        [9.2, 99.44]
+      ],
+      "center": [21.6, 94.75]
+    },
+    {
+      "id": "office-2",
+      "name": "办公楼",
+      "kind": "building",
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "confidence": "C",
+      "polygon": [
+        [15.4, 105.64],
+        [41.32, 105.64],
+        [41.32, 113.9],
+        [15.4, 113.9]
+      ],
+      "center": [28.36, 109.77]
+    },
+    {
+      "id": "office-3",
+      "name": "办公楼",
+      "kind": "building",
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "confidence": "C",
+      "polygon": [
+        [13.33, 122.17],
+        [38.12, 122.17],
+        [38.12, 130.43],
+        [13.33, 130.43]
+      ],
+      "center": [25.73, 126.3]
+    },
+    {
+      "id": "office-4",
+      "name": "办公楼",
+      "kind": "building",
+      "category": "行政办公",
+      "business_id": "",
+      "floors": 4,
+      "height_m": 14,
+      "confidence": "C",
+      "polygon": [
+        [17.47, 140.76],
+        [43.38, 140.76],
+        [43.38, 149.02],
+        [17.47, 149.02]
+      ],
+      "center": [30.42, 144.89]
+    },
+    {
+      "id": "maintenance",
+      "name": "维修与能源管理中心",
+      "kind": "building",
+      "category": "后勤保障",
+      "business_id": "",
+      "floors": 2,
+      "height_m": 8,
+      "confidence": "C",
+      "polygon": [
+        [120.76, 161.42],
+        [145.55, 161.42],
+        [145.55, 177.95],
+        [120.76, 177.95]
+      ],
+      "center": [133.15, 169.68]
+    },
+    {
+      "id": "track",
+      "name": "田径场",
+      "kind": "sports",
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.4,
+      "confidence": "B",
+      "polygon": [
+        [-50.9, -151.46],
+        [-58.54, -109.96],
+        [-79.44, -79.58],
+        [-107.99, -68.45],
+        [-136.53, -79.58],
+        [-157.43, -109.96],
+        [-165.08, -151.46],
+        [-157.43, -192.97],
+        [-136.53, -223.35],
+        [-107.99, -234.47],
+        [-79.44, -223.35],
+        [-58.54, -192.97]
+      ],
+      "center": [-107.99, -151.46]
+    },
+    {
+      "id": "basketball",
+      "name": "篮球场",
+      "kind": "sports",
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.4,
+      "confidence": "B",
+      "polygon": [
+        [-43.2, -252.5],
+        [46.58, -252.5],
+        [46.58, -199.35],
+        [-43.2, -199.35]
+      ],
+      "center": [1.69, -225.93]
+    },
+    {
+      "id": "sports-field",
+      "name": "运动场",
+      "kind": "sports",
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.4,
+      "confidence": "B",
+      "polygon": [
+        [-50.9, -128.74],
+        [73.62, -128.74],
+        [73.62, -93.43],
+        [-50.9, -93.43]
+      ],
+      "center": [11.36, -111.09]
+    },
+    {
+      "id": "pool",
+      "name": "游泳池",
+      "kind": "water",
+      "category": "体育运动",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.2,
+      "confidence": "B",
+      "polygon": [
+        [177.1, -70.9],
+        [207.15, -70.9],
+        [207.15, -24.88],
+        [177.1, -24.88]
+      ],
+      "center": [192.12, -47.89]
+    },
+    {
+      "id": "east-lake",
+      "name": "东湖",
+      "kind": "water",
+      "category": "景观水系",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.0,
+      "confidence": "B",
+      "polygon": [
+        [122.64, -71.84],
+        [178.98, -71.84],
+        [178.98, 14.55],
+        [122.64, 14.55]
+      ],
+      "center": [150.81, -28.64]
+    },
+    {
+      "id": "west-lake",
+      "name": "西湖",
+      "kind": "water",
+      "category": "景观水系",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 0.0,
+      "confidence": "B",
+      "polygon": [
+        [-58.97, 309.22],
+        [-1.13, 309.22],
+        [-1.13, 344.34],
+        [-58.97, 344.34]
+      ],
+      "center": [-30.05, 326.78]
+    },
+    {
+      "id": "south-gate",
+      "name": "南门",
+      "kind": "gate",
+      "category": "校门",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 6,
+      "confidence": "B",
+      "polygon": [
+        [48.45, 353.54],
+        [83.57, 353.54],
+        [83.57, 363.87],
+        [48.45, 363.87]
+      ],
+      "center": [66.01, 358.71]
+    },
+    {
+      "id": "east-gate",
+      "name": "东门",
+      "kind": "gate",
+      "category": "校门",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 6,
+      "confidence": "B",
+      "polygon": [
+        [237.2, -225.84],
+        [259.73, -225.84],
+        [259.73, -210.81],
+        [237.2, -210.81]
+      ],
+      "center": [248.47, -218.32]
+    },
+    {
+      "id": "west-gate",
+      "name": "西门",
+      "kind": "gate",
+      "category": "校门",
+      "business_id": "",
+      "floors": 0,
+      "height_m": 6,
+      "confidence": "B",
+      "polygon": [
+        [-154.38, 232.41],
+        [-144.99, 232.41],
+        [-144.99, 239.92],
+        [-154.38, 239.92]
+      ],
+      "center": [-149.68, 236.16]
+    }
+  ],
+  "labels": [
+    {
+      "id": "bld-library",
+      "name": "图书馆",
+      "x": -53.0,
+      "z": 113.0,
+      "y": 26
+    },
+    {
+      "id": "bld-teaching",
+      "name": "第一教学楼",
+      "x": 71.0,
+      "z": 203.0,
+      "y": 31
+    },
+    {
+      "id": "bld-lab",
+      "name": "学科实验楼",
+      "x": 145.0,
+      "z": 320.0,
+      "y": 31
+    },
+    {
+      "id": "bld-sports",
+      "name": "体育馆",
+      "x": 27.0,
+      "z": 45.0,
+      "y": 21
+    },
+    {
+      "id": "bld-canteen",
+      "name": "第一食堂",
+      "x": -189.0,
+      "z": 3.0,
+      "y": 20
+    },
+    {
+      "id": "bld-dorm",
+      "name": "学生宿舍一区",
+      "x": -81.0,
+      "z": -24.0,
+      "y": 30
+    },
+    {
+      "id": "south-gate",
+      "name": "南门",
+      "x": 67.0,
+      "z": 363.0,
+      "y": 12
+    },
+    {
+      "id": "teaching-2",
+      "name": "第二教学楼",
+      "x": -65.0,
+      "z": 240.0,
+      "y": 27
+    },
+    {
+      "id": "tech-building",
+      "name": "科技楼",
+      "x": 50.0,
+      "z": -40.0,
+      "y": 32
+    },
+    {
+      "id": "tech-hall",
+      "name": "科技会堂",
+      "x": 50.0,
+      "z": -95.0,
+      "y": 20
+    },
+    {
+      "id": "office-complex",
+      "name": "综合办公楼",
+      "x": 93.0,
+      "z": 50.0,
+      "y": 38
+    },
+    {
+      "id": "east-lake",
+      "name": "东湖",
+      "x": 153.0,
+      "z": -30.0,
+      "y": 6
+    },
+    {
+      "id": "west-lake",
+      "name": "西湖",
+      "x": -30.0,
+      "z": 331.0,
+      "y": 6
+    },
+    {
+      "id": "track",
+      "name": "田径场",
+      "x": -115.0,
+      "z": -155.0,
+      "y": 6
+    }
+  ],
+  "camera_presets": [
+    {
+      "id": "south-axis",
+      "label": "南门轴线",
+      "position": [86, 45, 520],
+      "target": [30, 10, 180]
+    },
+    {
+      "id": "library-westlake",
+      "label": "图书馆—西湖",
+      "position": [180, 90, 480],
+      "target": [-45, 8, 230]
+    },
+    {
+      "id": "track-east-dorm",
+      "label": "田径场—东区宿舍",
+      "position": [-250, 150, 120],
+      "target": [90, 0, -140]
+    }
+  ],
+  "navigation": {
+    "nodes": [
+      {
+        "id": "nav-assembly",
+        "name": "南门集合点",
+        "x": 67.0,
+        "z": 363.0,
+        "is_exit": true
+      },
+      {
+        "id": "nav-west-assembly",
+        "name": "西门集合点",
+        "x": -151.0,
+        "z": 239.0,
+        "is_exit": true
+      },
+      {
+        "id": "nav-east-assembly",
+        "name": "东门集合点",
+        "x": 251.0,
+        "z": -221.0,
+        "is_exit": true
+      },
+      {
+        "id": "nav-library",
+        "name": "图书馆入口",
+        "x": -53.0,
+        "z": 137.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-teaching",
+        "name": "第一教学楼入口",
+        "x": 71.0,
+        "z": 249.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-lab",
+        "name": "学科实验楼入口",
+        "x": 99.0,
+        "z": 320.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-sports",
+        "name": "体育馆入口",
+        "x": 27.0,
+        "z": 66.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-canteen",
+        "name": "第一食堂入口",
+        "x": -150.0,
+        "z": 10.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-dorm",
+        "name": "学生宿舍一区入口",
+        "x": -34.0,
+        "z": -20.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-south-plaza",
+        "name": "南门广场路口",
+        "x": 64.0,
+        "z": 296.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-east-plaza",
+        "name": "东侧广场路口",
+        "x": 146.0,
+        "z": 252.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-0-0",
+        "name": "西环北路口",
+        "x": -140.0,
+        "z": 180.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-0-1",
+        "name": "西环南路口",
+        "x": -120.0,
+        "z": 70.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-0-2",
+        "name": "西连接路口",
+        "x": -70.0,
+        "z": 170.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-1-0",
+        "name": "中轴北路口",
+        "x": -7.0,
+        "z": -190.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-1-1",
+        "name": "中轴中路口",
+        "x": -7.0,
+        "z": -84.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-1-2",
+        "name": "中轴南路口",
+        "x": -7.0,
+        "z": 160.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-2-0",
+        "name": "东环北路口",
+        "x": 215.0,
+        "z": -160.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-2-1",
+        "name": "东环中路口",
+        "x": 215.0,
+        "z": 130.0,
+        "is_exit": false
+      },
+      {
+        "id": "nav-grid-2-2",
+        "name": "东环南路口",
+        "x": 215.0,
+        "z": 300.0,
+        "is_exit": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "nav-assembly",
+        "to": "nav-south-plaza",
+        "distance": 67.07
+      },
+      {
+        "from": "nav-south-plaza",
+        "to": "nav-assembly",
+        "distance": 67.07
+      },
+      {
+        "from": "nav-south-plaza",
+        "to": "nav-teaching",
+        "distance": 47.52
+      },
+      {
+        "from": "nav-teaching",
+        "to": "nav-south-plaza",
+        "distance": 47.52
+      },
+      {
+        "from": "nav-south-plaza",
+        "to": "nav-lab",
+        "distance": 42.44
+      },
+      {
+        "from": "nav-lab",
+        "to": "nav-south-plaza",
+        "distance": 42.44
+      },
+      {
+        "from": "nav-south-plaza",
+        "to": "nav-east-plaza",
+        "distance": 93.06
+      },
+      {
+        "from": "nav-east-plaza",
+        "to": "nav-south-plaza",
+        "distance": 93.06
+      },
+      {
+        "from": "nav-south-plaza",
+        "to": "nav-grid-0-2",
+        "distance": 183.93
+      },
+      {
+        "from": "nav-grid-0-2",
+        "to": "nav-south-plaza",
+        "distance": 183.93
+      },
+      {
+        "from": "nav-east-plaza",
+        "to": "nav-grid-2-2",
+        "distance": 84.05
+      },
+      {
+        "from": "nav-grid-2-2",
+        "to": "nav-east-plaza",
+        "distance": 84.05
+      },
+      {
+        "from": "nav-grid-2-2",
+        "to": "nav-grid-2-1",
+        "distance": 170.0
+      },
+      {
+        "from": "nav-grid-2-1",
+        "to": "nav-grid-2-2",
+        "distance": 170.0
+      },
+      {
+        "from": "nav-grid-2-1",
+        "to": "nav-grid-2-0",
+        "distance": 290.0
+      },
+      {
+        "from": "nav-grid-2-0",
+        "to": "nav-grid-2-1",
+        "distance": 290.0
+      },
+      {
+        "from": "nav-grid-2-0",
+        "to": "nav-east-assembly",
+        "distance": 70.83
+      },
+      {
+        "from": "nav-east-assembly",
+        "to": "nav-grid-2-0",
+        "distance": 70.83
+      },
+      {
+        "from": "nav-grid-2-1",
+        "to": "nav-grid-1-2",
+        "distance": 224.02
+      },
+      {
+        "from": "nav-grid-1-2",
+        "to": "nav-grid-2-1",
+        "distance": 224.02
+      },
+      {
+        "from": "nav-grid-1-2",
+        "to": "nav-grid-1-1",
+        "distance": 244.0
+      },
+      {
+        "from": "nav-grid-1-1",
+        "to": "nav-grid-1-2",
+        "distance": 244.0
+      },
+      {
+        "from": "nav-grid-1-1",
+        "to": "nav-grid-1-0",
+        "distance": 106.0
+      },
+      {
+        "from": "nav-grid-1-0",
+        "to": "nav-grid-1-1",
+        "distance": 106.0
+      },
+      {
+        "from": "nav-grid-1-2",
+        "to": "nav-grid-0-2",
+        "distance": 63.79
+      },
+      {
+        "from": "nav-grid-0-2",
+        "to": "nav-grid-1-2",
+        "distance": 63.79
+      },
+      {
+        "from": "nav-grid-0-2",
+        "to": "nav-grid-0-0",
+        "distance": 70.71
+      },
+      {
+        "from": "nav-grid-0-0",
+        "to": "nav-grid-0-2",
+        "distance": 70.71
+      },
+      {
+        "from": "nav-grid-0-0",
+        "to": "nav-west-assembly",
+        "distance": 60.02
+      },
+      {
+        "from": "nav-west-assembly",
+        "to": "nav-grid-0-0",
+        "distance": 60.02
+      },
+      {
+        "from": "nav-grid-0-0",
+        "to": "nav-grid-0-1",
+        "distance": 111.8
+      },
+      {
+        "from": "nav-grid-0-1",
+        "to": "nav-grid-0-0",
+        "distance": 111.8
+      },
+      {
+        "from": "nav-grid-0-1",
+        "to": "nav-canteen",
+        "distance": 67.08
+      },
+      {
+        "from": "nav-canteen",
+        "to": "nav-grid-0-1",
+        "distance": 67.08
+      },
+      {
+        "from": "nav-grid-0-2",
+        "to": "nav-library",
+        "distance": 37.12
+      },
+      {
+        "from": "nav-library",
+        "to": "nav-grid-0-2",
+        "distance": 37.12
+      },
+      {
+        "from": "nav-grid-1-2",
+        "to": "nav-sports",
+        "distance": 99.96
+      },
+      {
+        "from": "nav-sports",
+        "to": "nav-grid-1-2",
+        "distance": 99.96
+      },
+      {
+        "from": "nav-grid-1-1",
+        "to": "nav-dorm",
+        "distance": 69.46
+      },
+      {
+        "from": "nav-dorm",
+        "to": "nav-grid-1-1",
+        "distance": 69.46
+      }
+    ]
+  }
+}

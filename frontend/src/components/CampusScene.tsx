@@ -7,11 +7,15 @@ import type {
   NavigationGraph,
   SimulationRun,
 } from "../api/client";
+import { useCampusLayout } from "../campus/useCampusLayout";
 import { EmergencyLayer } from "./EmergencyLayer";
 import { BuildingModel } from "./scene/BuildingModel";
+import { CampusBase } from "./scene/CampusBase";
+import { CampusLabels } from "./scene/CampusLabels";
 import { CampusLandscape } from "./scene/CampusLandscape";
 import { CameraRig } from "./scene/CameraRig";
 import { GuideLayer } from "./scene/GuideLayer";
+import { StaticBuilding } from "./scene/StaticBuilding";
 
 class SceneBoundary extends Component<
   { children: ReactNode },
@@ -57,6 +61,7 @@ export function CampusScene({
     replay: 0,
     progress: 0,
   });
+  const layout = useCampusLayout();
   const progress = playback.runId === run?.id ? playback.progress : 0;
   const playing = playback.runId === run?.id && playback.playing;
   return (
@@ -130,7 +135,18 @@ export function CampusScene({
           shadow-camera-far={240}
           shadow-bias={-0.0008}
         />
-        <CampusLandscape buildings={buildings} graph={navigation} />
+        <CampusLandscape buildings={buildings} layout={layout} />
+        {layout && <CampusBase layout={layout} />}
+        {layout &&
+          layout.features
+            .filter(
+              (feature) =>
+                (feature.kind === "building" && !feature.business_id) ||
+                feature.kind === "gate",
+            )
+            .map((feature) => (
+              <StaticBuilding key={feature.id} feature={feature} />
+            ))}
         {buildings.map((b) => (
           <BuildingModel
             key={b.id}
@@ -140,6 +156,14 @@ export function CampusScene({
             onSelect={() => onSelect(b.id)}
           />
         ))}
+        {layout && (
+          <CampusLabels
+            layout={layout}
+            buildings={buildings}
+            selectedId={selectedId}
+            onSelect={onSelect}
+          />
+        )}
         {guide && <GuideLayer plan={guide} selectedId={selectedId} />}
         {run && (
           <EmergencyLayer
@@ -161,6 +185,7 @@ export function CampusScene({
         <CameraRig
           buildings={buildings}
           graph={navigation}
+          presets={layout?.camera_presets ?? []}
           selected={buildings.find((b) => b.id === selectedId)}
           focusVersion={focusVersion}
         />

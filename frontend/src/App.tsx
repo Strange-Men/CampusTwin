@@ -5,6 +5,7 @@ import { type GuidePlan } from "./api/client";
 import { AdminAccess } from "./components/AdminAccess";
 import { SimulatorBar } from "./components/SimulatorBar";
 import { ObjectPanel } from "./components/ObjectPanel";
+import { CampusHelp, ReplicaNotesButton } from "./components/ReplicaNotes";
 import { ScenePanel } from "./components/ScenePanel";
 import { routes } from "./design";
 import { useCampus } from "./state/campus";
@@ -163,7 +164,10 @@ export default function App() {
           </div>
           <div className="header-right">
             <Tag color="gold">模拟数据</Tag>
+            <Tag color="blue">示意复刻</Tag>
             <span>{connection}</span>
+            <ReplicaNotesButton />
+            <CampusHelp />
             <AdminAccess />
           </div>
         </header>
@@ -297,7 +301,7 @@ export default function App() {
         </main>
         <footer>
           <span>CampusTwin · 虚实联动，感知校园</span>
-          <span>示意校园 / 模拟环境 / 25C144</span>
+          <span>展示级示意复刻，非测绘成果 / 模拟环境 / 25C144</span>
         </footer>
       </div>
     </ConfigProvider>

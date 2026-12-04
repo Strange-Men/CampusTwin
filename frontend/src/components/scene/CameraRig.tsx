@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Building, NavigationGraph } from "../../api/client";
+import type { CameraPreset } from "../../campus/layout";
 import { useCampus } from "../../state/campus";
 
 interface Motion {
@@ -15,11 +16,13 @@ interface Motion {
 export function CameraRig({
   buildings,
   graph,
+  presets,
   selected,
   focusVersion,
 }: {
   buildings: Building[];
   graph: NavigationGraph;
+  presets: CameraPreset[];
   selected?: Building;
   focusVersion: number;
 }) {
@@ -105,6 +108,11 @@ export function CameraRig({
       position = target
         .clone()
         .add(new Vector3(1, 0.68, 0.1).normalize().multiplyScalar(distance));
+    const preset = presets.find((item) => item.id === view);
+    if (preset) {
+      target.set(...preset.target);
+      position.set(...preset.position);
+    }
     if ((view === "focus" || view === "tour") && selected) {
       target.set(selected.x, selected.height * 0.36, selected.z);
       const reach =
@@ -136,6 +144,7 @@ export function CameraRig({
     selected,
     buildings,
     graph,
+    presets,
     aspect,
     camera,
     invalidate,
