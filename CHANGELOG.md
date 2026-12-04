@@ -1,5 +1,18 @@
 # 变更记录
 
+## 0.9.0 — M8 精细校园与入口级路网（2026-12-04）
+
+- 新增 `data/campus/m8/buildings.json`：30 栋 footprint、层数、高度、tier（业务 6 / 建筑地标 8 / 背景 16）、立面参数、入口、参考 ID 与置信度；按 2020 平面图与航拍校正图书馆、学科实验楼、第二教学楼、维修与能源管理中心等轮廓，保留无法校正的 C 级近似。
+- 新增 `data/campus/m8/references.json`：77 条公开来源矩阵，30/30 栋至少 1 个航拍/全景/街景来源，14 栋重点建筑至少 2 个独立来源；只登记 URL、标题、视角、等级和版权备注，不打包原图。
+- 新增 `data/campus/m8/navigation.json`：路口、校门、道路中心线与连接关系；构建脚本按建筑目录自动并入 30 个入口，6 个业务入口 ID 保持 `nav-library`/`nav-teaching`/`nav-lab`/`nav-sports`/`nav-canteen`/`nav-dorm`，24 个静态入口为 `ent-{building_id}` 且 `building_id=null`。
+- `scripts/build-campus-layout.py` 成为唯一生成器：输出 `campus-buildings.json`、`building-references.json`、`entrances.csv`、`roads.geojson`、`campus.geojson`、`transform.json`、`buildings.csv`、`campus-layout.json` 与 `backend/app/data/campus-navigation.json`；新增 `--check` 语义比对，提交产物漂移即失败；逐边校验 30 栋 footprint、东湖与西湖。
+- 导航图扩展为 280 节点 / 584 条有向边（560 条可通行、24 条历史/停用边）；30/30 入口从至少一个校门可达，6 个业务入口可从三个校门可达；D05 默认起点 `nav-grid-1-0`、3 个集合点、6 条 `edge-nav-*-assembly` 历史边 ID 与 D01—D06 规则不变；因校验背景 footprint，默认路径绕开第二教学楼/中专楼/办公楼组，距离与 M7 不同。
+- `seed.py` 改为只读 `backend/app/data/campus-navigation.json`，删除与构建脚本重复的 `NAV_NODES`/`NAV_LINKS`；按 M3/M7 精确坐标映射升级入口，人工调整坐标保留；无数据库 schema 变更、无 Alembic 迁移、不新增 Building 记录。
+- 前端新增 `ProceduralBuilding`（LOD1.5/LOD2 外壳）、`ProceduralBatch`（16 栋背景合并几何与实例化层带/窗带/屋顶）、`EntranceLayer`（30 个入口门廊/台阶/入口环，14 栋重点入口标签）、`SceneProbe`（场景清单与 renderer 统计）与 `buildingGeometry` 共享工具；`BuildingModel` 改为读取 layout polygon 作为 6 栋业务楼外壳，API 继续提供状态、容量、告警与设备。
+- `CampusLabels` 改为 6 业务 + 8 建筑地标 + 4 场景地标（南门、东湖、西湖、田径场），无重复标签；`ReplicaNotes` 更新分层、入口级路网、参考来源和“示意复刻”声明。
+- 新增“入口视角”相机预设；`EmergencyCenter` 导航起点过滤 `ent-` 与 `road-`，静态建筑入口不能作为火灾起点；`campus-layout.json` 删除 `navigation` 字段，导航统一走 `/api/v1/navigation`。
+- 版本元数据、OpenAPI、API 契约与 compose 基线统一为 0.9.0；实际 Compose 基线为 280 导航节点 / 584 边；无生产部署，未合并 `main`。
+
 ## 0.8.0 — M7 校园示意复刻（2026-12-04）
 
 - 新增 `data/campus/` 公开资料清单与派生数据：`campus.geojson`（WGS84，含边界、39 个要素、道路、东湖/西湖、田径场、球场、三门）、`buildings.csv`、`transform.json`；原始参考图保留在忽略的 `data/campus/raw/`。

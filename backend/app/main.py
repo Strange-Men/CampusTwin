@@ -49,7 +49,7 @@ app = FastAPI(
     lifespan=lifespan,
     dependencies=[Depends(require_access)],
     title="CampusTwin API",
-    version="0.8.0",
+    version="0.9.0",
     description="模拟数据智慧校园原型；M0 契约",
     responses={
         code: {"model": ErrorEnvelope} for code in (401, 403, 404, 409, 415, 422, 429, 500, 503)

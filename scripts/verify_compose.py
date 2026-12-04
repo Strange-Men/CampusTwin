@@ -89,7 +89,7 @@ def main() -> None:
     for port in (8000, 5173):
         with socket.socket() as connection:
             assert connection.connect_ex(("127.0.0.1", port)) != 0, f"Port {port} occupied"
-    report: dict[str, object] = {"version": "0.8.0", "source": "simulator", "project": PROJECT}
+    report: dict[str, object] = {"version": "0.9.0", "source": "simulator", "project": PROJECT}
     owned = False
     try:
         owned = True
@@ -113,8 +113,8 @@ def main() -> None:
             devices=12,
             telemetry=306,
             energy_readings=288,
-            navigation_nodes=20,
-            navigation_edges=46,
+            navigation_nodes=280,
+            navigation_edges=584,
             alerts=0,
             emergency_events=0,
             simulation_runs=0,
