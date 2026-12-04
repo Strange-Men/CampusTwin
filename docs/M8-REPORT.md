@@ -1,6 +1,6 @@
 # M8 精细校园建模与入口级路网报告
 
-状态：**开发完成，待 PR/CI 与发布**（2026-12-04）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
+状态：**开发完成，分支已推送，PR 未创建（认证不可用），未部署**（2026-12-04）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`，已推送 `origin`。本机 GitHub CLI 未登录，按约定不伪造 PR；创建链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
 
 ## 1. 交付范围
 
@@ -116,7 +116,7 @@
 
 ## 7. 未完成、未验证与风险
 
-- **未部署生产、未合并 `main`**；PR 与远程 CI 状态以实际推送后的记录为准，不在本报告预先宣称。
+- **未部署生产、未合并 `main`**；分支已推送，但 PR 未创建（本机 GitHub CLI 未认证），远程 CI 未验证；不在本报告预先宣称 PR 或 CI 已通过。
 - **未测硬件 GPU 帧率**；SwiftShader 实测 14.67 fps，低于 30 fps 目标，不能外推到真实显卡或生产环境。
 - **16 栋背景建筑**多数没有单栋正面照，轮廓/入口为航拍、平面图和道路朝向推断，置信度 C；不得把推断写成实测。
 - 参考图只登记公开 URL，不随仓库分发；公开图片版权与来源稳定性仍需在结题材料中保留声明。
