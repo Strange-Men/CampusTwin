@@ -66,10 +66,6 @@ function Road({ points }: { points: [number, number][] }) {
               <boxGeometry args={[length, 0.1, 7.4]} />
               <meshStandardMaterial color="#4a626b" roughness={0.95} />
             </mesh>
-            <mesh position={[0, 0.09, 0]}>
-              <boxGeometry args={[length, 0.02, 0.16]} />
-              <meshBasicMaterial color="#9fb8bb" transparent opacity={0.35} />
-            </mesh>
           </group>
         );
       })}

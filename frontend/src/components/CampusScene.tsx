@@ -14,7 +14,11 @@ import { CampusBase } from "./scene/CampusBase";
 import { CampusLabels } from "./scene/CampusLabels";
 import { CampusLandscape } from "./scene/CampusLandscape";
 import { CameraRig } from "./scene/CameraRig";
+import { EntranceLayer } from "./scene/EntranceLayer";
 import { GuideLayer } from "./scene/GuideLayer";
+import { ProceduralBatch } from "./scene/ProceduralBatch";
+import { ProceduralBuilding } from "./scene/ProceduralBuilding";
+import { SceneProbe } from "./scene/SceneProbe";
 import { StaticBuilding } from "./scene/StaticBuilding";
 
 class SceneBoundary extends Component<
@@ -139,23 +143,43 @@ export function CampusScene({
         {layout && <CampusBase layout={layout} />}
         {layout &&
           layout.features
-            .filter(
-              (feature) =>
-                (feature.kind === "building" && !feature.business_id) ||
-                feature.kind === "gate",
-            )
+            .filter((feature) => feature.kind === "gate")
             .map((feature) => (
               <StaticBuilding key={feature.id} feature={feature} />
             ))}
-        {buildings.map((b) => (
-          <BuildingModel
-            key={b.id}
-            building={b}
-            selected={b.id === selectedId}
-            devices={devices.filter((d) => d.building_id === b.id)}
-            onSelect={() => onSelect(b.id)}
+        {layout && (
+          <ProceduralBatch
+            features={layout.features.filter(
+              (feature) =>
+                feature.kind === "building" && feature.tier === "background",
+            )}
           />
-        ))}
+        )}
+        {layout &&
+          layout.features
+            .filter(
+              (feature) =>
+                feature.kind === "building" && feature.tier !== "background",
+            )
+            .map((feature) => {
+              const building = feature.business_id
+                ? buildings.find((item) => item.id === feature.business_id)
+                : undefined;
+              return building ? (
+                <BuildingModel
+                  key={feature.id}
+                  feature={feature}
+                  building={building}
+                  selected={building.id === selectedId}
+                  devices={devices.filter((d) => d.building_id === building.id)}
+                  onSelect={() => onSelect(building.id)}
+                />
+              ) : (
+                <ProceduralBuilding key={feature.id} feature={feature} />
+              );
+            })}
+        {layout && <EntranceLayer layout={layout} graph={navigation} />}
+        <SceneProbe layout={layout} graph={navigation} />
         {layout && (
           <CampusLabels
             layout={layout}
@@ -185,6 +209,7 @@ export function CampusScene({
         <CameraRig
           buildings={buildings}
           graph={navigation}
+          layout={layout}
           presets={layout?.camera_presets ?? []}
           selected={buildings.find((b) => b.id === selectedId)}
           focusVersion={focusVersion}

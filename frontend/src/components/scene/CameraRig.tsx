@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Building, NavigationGraph } from "../../api/client";
-import type { CameraPreset } from "../../campus/layout";
+import type { CampusLayout, CameraPreset } from "../../campus/layout";
 import { useCampus } from "../../state/campus";
 
 interface Motion {
@@ -16,12 +16,14 @@ interface Motion {
 export function CameraRig({
   buildings,
   graph,
+  layout,
   presets,
   selected,
   focusVersion,
 }: {
   buildings: Building[];
   graph: NavigationGraph;
+  layout?: CampusLayout | null;
   presets: CameraPreset[];
   selected?: Building;
   focusVersion: number;
@@ -113,6 +115,26 @@ export function CameraRig({
       target.set(...preset.target);
       position.set(...preset.position);
     }
+    if (view === "entrance" && selected) {
+      const feature = layout?.features.find(
+        (item) => item.business_id === selected.id || item.id === selected.id,
+      );
+      const entrance = feature?.entrance;
+      const node = entrance
+        ? graph.nodes.find((item) => item.id === entrance.node_id)
+        : undefined;
+      const ex = node?.x ?? entrance?.x ?? selected.x;
+      const ez = node?.z ?? entrance?.z ?? selected.z;
+      const cx = feature?.center[0] ?? selected.x;
+      const cz = feature?.center[1] ?? selected.z;
+      const dx = ex - cx;
+      const dz = ez - cz;
+      const length = Math.hypot(dx, dz) || 1;
+      const nx = dx / length;
+      const nz = dz / length;
+      target.set(ex, 4, ez);
+      position.set(ex + nx * 30 - nz * 8, 14, ez + nz * 30 + nx * 8);
+    }
     if ((view === "focus" || view === "tour") && selected) {
       target.set(selected.x, selected.height * 0.36, selected.z);
       const reach =
@@ -144,6 +166,7 @@ export function CameraRig({
     selected,
     buildings,
     graph,
+    layout,
     presets,
     aspect,
     camera,

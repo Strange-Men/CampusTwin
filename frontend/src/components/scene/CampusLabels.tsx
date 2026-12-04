@@ -4,7 +4,7 @@ import type { Building } from "../../api/client";
 import type { CampusLayout } from "../../campus/layout";
 import { statusColors } from "../../design";
 
-function labelTexture(name: string, color: string, width = 512) {
+export function labelTexture(name: string, color: string, width = 512) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = 128;
@@ -23,7 +23,7 @@ function labelTexture(name: string, color: string, width = 512) {
   return new CanvasTexture(canvas);
 }
 
-function Label({
+export function Label({
   name,
   position,
   color,
@@ -65,8 +65,9 @@ function Label({
 }
 
 /**
- * Labels for the six business buildings plus the eight landmarks. Labels are sprites with
- * textures created once per name; nothing is rebuilt per frame.
+ * Labels: six business buildings (from the API), eight building landmarks and four scene
+ * landmarks (from the layout). Business labels come from the API; the remaining twelve
+ * labels are layout-only, so no name appears twice.
  */
 export function CampusLabels({
   layout,
@@ -79,13 +80,22 @@ export function CampusLabels({
   selectedId: string | null;
   onSelect: (id: string) => void;
 }) {
-  const landmarks = useMemo(() => {
-    const ids = new Set(layout.meta.layers.landmark);
-    return layout.labels.filter((label) => ids.has(label.id));
-  }, [layout]);
+  const features = useMemo(
+    () => new Map(layout.features.map((feature) => [feature.id, feature])),
+    [layout],
+  );
+  const businessIds = useMemo(
+    () => new Set(layout.meta.layers.business),
+    [layout],
+  );
+  const extraLabels = useMemo(
+    () => layout.labels.filter((label) => !businessIds.has(label.id)),
+    [layout, businessIds],
+  );
   return (
     <group name="campus-labels">
       {buildings.map((building) => {
+        const feature = features.get(building.id);
         const color =
           building.status === "normal"
             ? building.id === selectedId
@@ -96,20 +106,24 @@ export function CampusLabels({
           <Label
             key={building.id}
             name={building.name}
-            position={[building.x, building.height + 6, building.z]}
+            position={[
+              feature?.center[0] ?? building.x,
+              (feature?.height_m ?? building.height) + 6,
+              feature?.center[1] ?? building.z,
+            ]}
             color={color}
             scale={building.id === selectedId ? 1.32 : 1}
             onClick={() => onSelect(building.id)}
           />
         );
       })}
-      {landmarks.map((label) => (
+      {extraLabels.map((label) => (
         <Label
           key={label.id}
           name={label.name}
           position={[label.x, label.y, label.z]}
-          color="#8fb6c4"
-          scale={0.9}
+          color={label.tier === "scene" ? "#9bbfc2" : "#8fb6c4"}
+          scale={label.tier === "scene" ? 0.82 : 0.92}
         />
       ))}
     </group>
