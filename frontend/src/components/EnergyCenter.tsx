@@ -1,3 +1,4 @@
+import { useCanWrite } from "../state/auth";
 import { useState } from "react";
 import { Alert, Button, Empty, Select, Space, Spin, Table, Tag } from "antd";
 import {
@@ -19,6 +20,7 @@ const display = (value: number | null) =>
     : value.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
 
 export function EnergyCenter() {
+  const canWrite = useCanWrite();
   const { snapshot, selectedId, select, focus, update } = useCampus();
   const [hours, setHours] = useState(24);
   const [pending, setPending] = useState(false);
@@ -75,11 +77,15 @@ export function EnergyCenter() {
           <Button
             type="primary"
             loading={pending}
+            disabled={!canWrite}
             onClick={() => void scenario("trigger")}
           >
             模拟能耗异常 D03
           </Button>
-          <Button disabled={pending} onClick={() => void scenario("recover")}>
+          <Button
+            disabled={!canWrite || pending}
+            onClick={() => void scenario("recover")}
+          >
             恢复图书馆能耗
           </Button>
         </Space>

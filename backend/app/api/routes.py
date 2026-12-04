@@ -1,4 +1,3 @@
-import asyncio
 import json
 from collections.abc import AsyncIterator
 from typing import Annotated, Literal
@@ -26,10 +25,11 @@ from app.domain.contracts import (
     SimulatorView,
     TelemetryInput,
 )
-from app.infrastructure.database import SessionLocal, get_session
+from app.infrastructure.database import SessionLocal, begin_snapshot, begin_write, get_session
+from app.infrastructure.simulator_worker import notify_simulator
 from app.repositories.campus import CampusRepository
 from app.services.alerts import AlertService
-from app.services.campus import CampusService, DomainError
+from app.services.campus import CampusService
 from app.services.devices import DeviceService
 from app.services.emergencies import EmergencyService
 from app.services.energy import EnergyService
@@ -43,7 +43,7 @@ DB = Annotated[Session, Depends(get_session)]
 
 
 def write_session(session: DB) -> Session:
-    session.execute(text("BEGIN IMMEDIATE"))
+    begin_write(session)
     return session
 
 
@@ -52,6 +52,12 @@ WriteDB = Annotated[Session, Depends(write_session)]
 
 def service(session: Session) -> CampusService:
     return CampusService(CampusRepository(session))
+
+
+@router.get("/live", response_model=Envelope[dict[str, str]])
+def live(request: Request) -> dict[str, object]:
+    # Render's probe must not wake an otherwise idle Neon compute.
+    return {"data": {"status": "ok", "process": "alive"}, "request_id": request.state.request_id}
 
 
 @router.get("/health", response_model=Envelope[dict[str, str]])
@@ -77,7 +83,7 @@ def building(object_id: str, request: Request, session: DB) -> dict[str, object]
 
 @router.get("/overview", response_model=Envelope[Overview])
 def overview(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": service(session).overview(), "request_id": request.state.request_id}
 
 
@@ -108,14 +114,14 @@ def snapshot_data(session: Session) -> CampusSnapshot:
 
 def snapshot(request_id: str) -> str:
     with SessionLocal() as session:
-        session.execute(text("BEGIN"))
+        begin_snapshot(session)
         data = snapshot_data(session).model_dump(mode="json")
         return json.dumps({"data": data, "request_id": request_id}, ensure_ascii=False)
 
 
 @router.get("/snapshot", response_model=Envelope[CampusSnapshot])
 def current_snapshot(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": snapshot_data(session), "request_id": request.state.request_id}
 
 
@@ -126,7 +132,7 @@ def alerts(
     status: Literal["active", "open", "acknowledged", "resolved"] | None = None,
     object_id: str | None = None,
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": AlertService(session).list(status, object_id),
         "request_id": request.state.request_id,
@@ -135,7 +141,7 @@ def alerts(
 
 @router.get("/alerts/{alert_id}", response_model=Envelope[AlertView])
 def alert_detail(alert_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": AlertService(session).get(alert_id), "request_id": request.state.request_id}
 
 
@@ -159,6 +165,7 @@ def simulator_action(
 ) -> dict[str, object]:
     result = SimulatorService(session).control(command)
     session.commit()
+    notify_simulator()
     return {"data": result, "request_id": request.state.request_id}
 
 
@@ -177,15 +184,21 @@ def demo_scenario(
     responses={200: {"content": {"text/event-stream": {}}}},
 )
 async def events(request: Request) -> StreamingResponse:
+    hub = request.app.state.snapshot_hub
+    queue = await hub.subscribe()
+
     async def stream() -> AsyncIterator[str]:
-        while not await request.is_disconnected():
-            try:
-                payload = await asyncio.to_thread(snapshot, request.state.request_id)
-                yield f"event: snapshot\ndata: {payload}\n\n"
-            except DomainError:
-                yield "event: unavailable\ndata: {}\n\n"
-                return
-            await asyncio.sleep(3)
+        try:
+            while not await request.is_disconnected():
+                event, data = await queue.get()
+                payload = json.dumps(
+                    {"data": data, "request_id": request.state.request_id}, ensure_ascii=False
+                )
+                yield f"event: {event}\ndata: {payload}\n\n"
+                if event == "unavailable":
+                    return
+        finally:
+            await hub.unsubscribe(queue)
 
     return StreamingResponse(
         stream(),
@@ -202,7 +215,7 @@ def energy(
     end: AwareDatetime | None = None,
     building_id: str | None = None,
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": EnergyService(session).query(start, end, building_id),
         "request_id": request.state.request_id,
@@ -216,7 +229,7 @@ def devices(
     building_id: str | None = None,
     status: Literal["normal", "fault", "offline", "maintenance"] | None = None,
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": DeviceService(session).devices(building_id, status),
         "request_id": request.state.request_id,
@@ -225,7 +238,7 @@ def devices(
 
 @router.get("/devices/{object_id}", response_model=Envelope[DeviceDetail])
 def device(object_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": DeviceService(session).detail(object_id),
         "request_id": request.state.request_id,
@@ -234,5 +247,5 @@ def device(object_id: str, request: Request, session: DB) -> dict[str, object]:
 
 @router.get("/guide", response_model=Envelope[GuidePlan])
 def guide(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": GuideService(session).plan(), "request_id": request.state.request_id}

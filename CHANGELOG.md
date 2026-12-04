@@ -1,5 +1,19 @@
 # 变更记录
 
+## 0.7.0 — M6 公网部署（2026-12-03）
+
+- 新增默认访客只读、管理员短期可撤销会话、服务端Bearer写保护、Origin/JSON校验、登录/写/读/重置限流与重置二次确认；0005新增会话表与模拟租约列，Seed/reset保留会话。
+- 新增遥测/操作/历史容量上限与超限回滚自动暂停、云端恢复租约、SSE共享快照/心跳/订阅上限、暂停worker零数据库轮询及页面隐藏/闲置断连。
+- 前端统一HTTPS API基地址、75秒冷启动反馈、管理员登录状态与Pages静态云构建脚本；新增本地跨源与真实云Playwright入口。
+- 修复鉴权接入后两处故障注入测试的前提，保留原事务回滚断言；清零Ruff、mypy、ESLint和Prettier问题。
+- 新增锁定psycopg驱动、PostgreSQL UTC/条件唯一索引及历史迁移方言适配，保留0001—0004文件。
+- 写事务在PostgreSQL串行共享Demo修改并锁定时钟，读快照使用重复读；重置序列与数据同事务回滚。
+- 新增真实PostgreSQL隔离测试及CI service；M6.2远程完整CI通过。
+- 增加单进程生产启动、动态PORT、非破坏性Alembic/Seed、数据库无关存活探针与云JSON日志；SQLite/PG真实进程和完整原生/Compose生产回归通过。
+- 实际创建 Cloudflare Pages `campustwin-4t8.pages.dev`、Render Free `campustwin-api.onrender.com`、Neon Free PostgreSQL 18.7；公网六场景49.4秒通过，health `revision 0005`。
+- 公网实测 Render restart/redeploy 后 D02 告警保留；18.5分钟空闲后 Neon `ENDPOINT INACTIVE`，首次唤醒28.02秒、随后 health 0.69秒；六张1920×1080原图归档 `docs/screenshots/cloud-m6`。
+- 版本元数据、OpenAPI、API契约与验证脚本统一为0.7.0；Render 账单为 Hobby、`No card on file`、免费小时0.55/750，未产生费用。
+
 ## 0.6.0 — M5（2026-12-02）
 
 - 补齐安装入口、独立服务重启/持久化/重置和Compose生产产物验收脚本，六模块高清截图回归。

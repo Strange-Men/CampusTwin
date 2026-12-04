@@ -29,3 +29,13 @@
 5. 无论文、专利、软著、竞赛获奖或成果转化；无真实校园部署。灾害精度、真实设备延迟、跨端帧率等未验证，不作为验收结论。
 
 M5最终复核：五份原件已重新提取读取，六模块、统一适配/状态/规则/告警闭环与模拟Web交付边界一致；原件哈希只保存在私有审计目录。结题材料中的人员分工、历史完成日期和稳定运行陈述不代替当前软件测试。全量最终证据以M5-REPORT及TEST-REPORT为准。
+
+## M6 云部署非功能需求（不替换D01—D06业务追踪）
+
+| 需求                                                        | 实现/验证位置                                                                                                                            | 当前证据状态                                                                                                                                                                              |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SQLite/PostgreSQL双库、历史迁移不变                         | infrastructure/database.py、migration_compat.py、migrations/env.py；test_database_compat、test_cloud_config及全量业务测试                | M6.2本地PG95、SQLite93+2通过；e960858远程CI46873209707已通过；M6.4/M6.5同轮SQLite111+2、真实PG113通过                                                                                     |
+| Neon池化运行/直接迁移/TLS及禁止Render SQLite回退            | infrastructure/config.py、main.py、migrations/env.py；test_cloud_config                                                                  | 16项本地测试通过；真实Neon（PostgreSQL 18.7）池化/直接连接实测连通，云端迁移与Seed成功，health revision 0005                                                                              |
+| 访客只读、管理员会话、写鉴权、Origin/限流/重置确认          | api/access.py、api/auth.py、services/auth.py、repositories/auth.py、migration 0005；test_access、前端auth/adminClient/snapshotConnection | 本地已实现并通过：SQLite111+2、PG113、Vitest36、Playwright20；公网云验收已验证访客只读、管理员写、恶意Origin 403与未登录401                                                               |
+| 免费容量、租约、SSE与暂停零轮询                             | services/capacity.py、infrastructure/streams.py、simulator_worker.py；test_access、test_bootstrap                                        | 本地容量/租约/SSE/暂停测试通过；真实18.5分钟空闲后Neon计算节点inactive，冷启动28.02秒后health 0.69秒就绪，数据保留                                                                        |
+| Pages/Render公网六模块、鉴权、免费保护、冷启动/持久化及截图 | CLOUD-DEPLOYMENT、M6-REPORT、playwright.cloud.config.ts、tests/cloud                                                                     | ACCEPTED：Pages `campustwin-4t8.pages.dev` → Render `campustwin-api.onrender.com` → Neon；公网六场景49.4秒通过，restart/redeploy与休眠唤醒持久化、六张1920×1080原图见screenshots/cloud-m6 |

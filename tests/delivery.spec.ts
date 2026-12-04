@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 test.use({ viewport: { width: 1920, height: 1080 } });
 test.beforeEach(async ({ request }) => {

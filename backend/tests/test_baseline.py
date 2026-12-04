@@ -29,7 +29,7 @@ def sample(**changes: object) -> dict[str, object]:
 def test_health_building_and_overview_are_backed_by_seed(client: TestClient, db: Session) -> None:
     health = client.get("/api/v1/health")
     assert health.status_code == 200
-    assert health.json()["data"]["revision"] == "0004"
+    assert health.json()["data"]["revision"] == "0005"
     buildings = client.get("/api/v1/buildings").json()["data"]
     assert len(buildings) == db.scalar(select(func.count()).select_from(Building)) == 6
     library = client.get("/api/v1/buildings/bld-library")
@@ -137,7 +137,7 @@ def test_database_enforces_constraints(db: Session, statement: str) -> None:
 def test_migration_matches_models_and_roundtrips(db: Session) -> None:
     config = Config("alembic.ini")
     command.check(config)
-    assert len(inspect(db.get_bind()).get_table_names()) == 15  # 14 domain tables + Alembic
+    assert len(inspect(db.get_bind()).get_table_names()) == 16  # 14 domain + auth session + Alembic
     db.close()
     command.downgrade(config, "base")
     command.upgrade(config, "head")
@@ -146,7 +146,7 @@ def test_migration_matches_models_and_roundtrips(db: Session) -> None:
 
 def test_openapi_is_available(client: TestClient) -> None:
     schema = client.get("/openapi.json").json()
-    assert schema["info"]["version"] == "0.6.0"
+    assert schema["info"]["version"] == "0.7.0"
     assert "/api/v1/buildings/{object_id}" in schema["paths"]
     validation_schema = schema["paths"]["/api/v1/telemetry"]["post"]["responses"]["422"]
     assert validation_schema["content"]["application/json"]["schema"]["$ref"].endswith(

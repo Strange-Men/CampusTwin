@@ -75,6 +75,28 @@ D03触发/恢复现在在目标整点生成全校6×2条good水电采样，仅�
 
 ## M5 交付与连接恢复约束
 
-API版本0.6.0，领域表与迁移头0004保持不变。REST/SSE共用原子快照，SSE每3秒发送snapshot；断开时5秒REST轮询。代理可能让已失效连接继续显示OPEN：超过9秒未收到有效快照后主动关闭重建；CLOSED也由轮询定时器重建，不能仅依赖浏览器自动重试。错误时保留最后有效快照并明确标记服务不可用，不以本地业务假数据补齐；网络错误和非JSON代理响应统一中文错误。
+API版本0.7.0，迁移头0005（0001—0004历史文件不变，0005新增会话与租约列）。REST/SSE共用原子快照，SSE每3秒发送snapshot；断开时5秒REST轮询。代理可能让已失效连接继续显示OPEN：超过9秒未收到有效快照后主动关闭重建；CLOSED也由轮询定时器重建，不能仅依赖浏览器自动重试。错误时保留最后有效快照并明确标记服务不可用，不以本地业务假数据补齐；网络错误和非JSON代理响应统一中文错误。
 
 CLI stop-api/restart-api仅操作带PID创建时间校验的自有API进程；前端保留连接。verify-runtime使用独立数据库验证同页断连/恢复，verify-compose创建独立项目验证生产构建与持久化，均拒绝接管已有端口。
+
+## M6 进程存活探针
+
+GET /api/v1/live返回统一Envelope，data={status:ok,process:alive}，不读取数据库，供Render平台健康检查；GET /api/v1/health仍执行数据库/迁移/初始化就绪校验，数据库不可用时返回既有503错误契约。不能用live替代业务数据就绪验收。OpenAPI快照同步新增只读端点，既有六模块路径保持。
+
+## M6 管理员访问、来源与免费保护
+
+所有 `/api/v1` 路由统一经过服务端访问依赖，不依赖前端隐藏按钮：
+
+- 默认访客只读。GET 六模块、SSE 与健康检查无需登录；任何 POST/PUT/PATCH/DELETE（登录除外）必须携带 `Authorization: Bearer <43字符令牌>`，缺失、格式错误、伪造、撤销或过期均返回401 `AUTH_REQUIRED` / `AUTH_EXPIRED`，且不进入业务事务。
+- POST `/api/v1/auth/login`：JSON `{username,password}`，成功返回 `{token,expires_at,role:"admin"}`，密码错误401 `LOGIN_FAILED`；未配置管理员密码503 `AUTH_UNAVAILABLE`。
+- GET `/api/v1/auth/session`：无凭证返回 `{role:"visitor",expires_at:null}`；有效凭证返回管理员及到期时间，无效/过期401。
+- POST `/api/v1/auth/logout`：请求体为空对象，撤销当前令牌并返回 `{logged_out:true}`；撤销后同一令牌立即失效。
+- 会话默认30分钟（`CAMPUS_SESSION_MINUTES` 1—60），服务端按UTC校验；客户端只保存短期令牌，不保存密码。
+
+写入前置校验按固定顺序执行：Origin（非法/`null`/近似域名403 `ORIGIN_FORBIDDEN`）→ `Content-Type: application/json`（否则415 `JSON_REQUIRED`）→ 登录豁免 → 令牌格式与限流 → 重置二次确认。重置 `POST /api/v1/simulator/actions` 当 `action=reset` 时还必须携带 `X-Campus-Confirm: reset`，否则403 `RESET_CONFIRM_REQUIRED`，匿名或过期会话返回401且不改变数据库。缺少Origin的非浏览器调用（本地CLI与验证脚本）不因来源被拒，但仍必须通过Bearer与重置确认；浏览器携带的非法Origin一律403。
+
+限流为单进程滚动60秒窗口、忽略可伪造代理头：登录5次、写60次、重置3次、读120次每来源；超限429 `RATE_LIMITED`。`/api/v1/live` 与SSE不计读额度。SSE最多8个订阅（`CAMPUS_STREAM_LIMIT`），超限429 `STREAM_LIMITED`；所有订阅共享每3秒一次快照，数据未变化发送 `heartbeat` 事件（data为空对象），订阅全部断开即停止数据库轮询。
+
+容量保护：遥测10000、操作1000、历史推演200（可配置）。超限写入409 `DEMO_CAPACITY_REACHED`，整个业务事务回滚，已记录的证据和幂等结果不删除；模拟器自动暂停，管理员重置后可继续。云端恢复模拟租约默认120秒，到期自动暂停，不依赖外部保活Ping。
+
+上述契约已同步到OpenAPI快照；鉴权使用自定义Bearer依赖，因此OpenAPI不声明security scheme，调用约束以本节和错误响应为准。

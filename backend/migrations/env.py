@@ -1,14 +1,15 @@
 from alembic import context
 from app.domain import models  # noqa: F401
+from app.infrastructure import migration_compat  # noqa: F401
 from app.infrastructure.config import get_settings
-from app.infrastructure.database import Base, make_engine
+from app.infrastructure.database import Base, database_url, make_engine
 
 target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
     context.configure(
-        url=get_settings().database_url,
+        url=database_url(get_settings().migration_url),
         target_metadata=target_metadata,
         literal_binds=True,
         compare_type=True,
@@ -18,7 +19,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    engine = make_engine(get_settings().database_url)
+    engine = make_engine(get_settings().migration_url)
     with engine.connect() as connection:
         context.configure(
             connection=connection,

@@ -7,6 +7,7 @@ from app.domain.contracts import AlertActionInput, AlertActionView, AlertView
 from app.domain.errors import DomainError
 from app.domain.models import Alert, AlertAction, Building
 from app.repositories.alerts import AlertRepository
+from app.services.capacity import require_room
 
 CROWD_WARNING_RATIO = 0.8
 CROWD_CRITICAL_RATIO = 1.0
@@ -52,6 +53,7 @@ def evaluate_rule(
             alert.last_seen_at = timestamp
         return alert
     if alert is None:
+        require_room(session, "alerts")
         alert = Alert(
             id="alt-" + uuid.uuid4().hex,
             object_id=object_id,
@@ -72,6 +74,7 @@ def evaluate_rule(
     else:
         if alert.severity == "warning" and severity == "critical":
             alert.severity = "critical"
+            require_room(session, "actions")
             session.add(
                 AlertAction(
                     alert_id=alert.id,
@@ -131,6 +134,7 @@ class AlertService:
             alert.resolved_at = max(timestamp, alert.last_seen_at)
         elif alert.status == "resolved":
             raise DomainError("INVALID_ALERT_TRANSITION", "已关闭告警不可追加处置", 409)
+        require_room(self.session, "actions")
         self.session.add(
             AlertAction(
                 alert_id=alert.id,

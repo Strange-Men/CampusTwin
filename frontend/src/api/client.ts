@@ -1,3 +1,8 @@
+import { apiUrl } from "./base";
+import { timedController } from "./timeout";
+import { useAuth } from "../state/auth";
+import { useActivity } from "../state/activity";
+
 export interface Building {
   id: string;
   campus_id: string;
@@ -101,41 +106,93 @@ export async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
 }
 
 async function request<T>(path: string, options: RequestInit): Promise<T> {
-  let response: Response;
+  if (useActivity.getState().suspended)
+    throw new ApiError(
+      "CONNECTION_SUSPENDED",
+      "数据连接已暂停，请先恢复连接",
+      "",
+    );
+  const timed = options.signal ? null : timedController();
+  const signal = options.signal || timed!.controller.signal;
+  const unsubscribe = timed
+    ? useActivity.subscribe((state) => {
+        if (state.suspended) timed.controller.abort();
+      })
+    : () => {};
   try {
-    response = await fetch("/api/v1" + path, {
-      ...options,
-      headers: { Accept: "application/json", ...options.headers },
+    const session = useAuth.getState().session;
+    const token =
+      session && Date.parse(session.expires_at) > Date.now()
+        ? session.token
+        : null;
+    const url = apiUrl(path);
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        ...options,
+        signal,
+        headers: {
+          Accept: "application/json",
+          ...((options.method === "POST" || path === "/auth/session") && token
+            ? { Authorization: "Bearer " + token }
+            : {}),
+          ...options.headers,
+        },
+      });
+    } catch (error) {
+      if (
+        signal.reason instanceof DOMException &&
+        signal.reason.name === "TimeoutError"
+      )
+        throw new ApiError("REQUEST_TIMEOUT", signal.reason.message, "");
+      if (error instanceof Error && error.name === "AbortError") throw error;
+      throw new ApiError(
+        "NETWORK_UNAVAILABLE",
+        "无法连接数据服务，请检查 API 是否运行",
+        "",
+      );
+    }
+    const body = await response.json().catch((error: unknown) => {
+      if (
+        signal.reason instanceof DOMException &&
+        signal.reason.name === "TimeoutError"
+      )
+        throw new ApiError("REQUEST_TIMEOUT", signal.reason.message, "");
+      if (error instanceof Error && error.name === "AbortError") throw error;
+      throw new ApiError(
+        "INVALID_RESPONSE",
+        "数据服务响应不可用，请稍后重试",
+        "",
+      );
     });
-  } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    throw new ApiError(
-      "NETWORK_UNAVAILABLE",
-      "无法连接数据服务，请检查 API 是否运行",
-      "",
-    );
+    if (!response.ok) {
+      if (response.status === 401) useAuth.getState().setSession(null);
+      throw new ApiError(
+        body.error?.code || "HTTP_ERROR",
+        body.error?.message || "请求失败",
+        body.request_id || "",
+      );
+    }
+    return (body as Envelope<T>).data;
+  } finally {
+    timed?.finish();
+    unsubscribe();
   }
-  const body = await response.json().catch((error: unknown) => {
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    throw new ApiError(
-      "INVALID_RESPONSE",
-      "数据服务响应不可用，请稍后重试",
-      "",
-    );
-  });
-  if (!response.ok)
-    throw new ApiError(
-      body.error?.code || "HTTP_ERROR",
-      body.error?.message || "请求失败",
-      body.request_id || "",
-    );
-  return (body as Envelope<T>).data;
 }
 
 export async function post<T>(path: string, data: unknown): Promise<T> {
+  const reset =
+    path === "/simulator/actions" &&
+    typeof data === "object" &&
+    data !== null &&
+    "action" in data &&
+    data.action === "reset";
   return request<T>(path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(reset ? { "X-Campus-Confirm": "reset" } : {}),
+    },
     body: JSON.stringify(data),
   });
 }

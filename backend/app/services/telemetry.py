@@ -5,6 +5,7 @@ from app.domain.errors import DomainError
 from app.repositories.energy import EnergyRepository
 from app.repositories.telemetry import TelemetryRepository
 from app.services.alerts import crowd_severity, evaluate_rule, refresh_building_status
+from app.services.capacity import require_room
 from app.services.devices import DEVICE_LIMITS, maintenance_suggestion
 from app.services.energy import energy_suggestion, is_energy_anomaly
 
@@ -31,6 +32,7 @@ def ingest(
         ):
             raise DomainError("SAMPLE_CONFLICT", "相同采样键具有不同数据", 409)
         return existing.id, False
+    require_room(session, "telemetry")
     previous = repository.latest_good(sample.object_id, sample.metric)
     can_map = sample.quality == "good" and (
         previous is None or sample.timestamp >= previous.timestamp

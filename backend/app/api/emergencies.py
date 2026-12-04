@@ -1,7 +1,6 @@
 from typing import Literal
 
 from fastapi import APIRouter, Request
-from sqlalchemy import text
 
 from app.api.routes import DB, WriteDB
 from app.domain.contracts import (
@@ -15,6 +14,7 @@ from app.domain.contracts import (
     NavigationGraph,
     SimulationView,
 )
+from app.infrastructure.database import begin_snapshot
 from app.services.emergencies import EmergencyService
 from app.services.navigation import NavigationService
 
@@ -23,7 +23,7 @@ router = APIRouter(prefix="/api/v1")
 
 @router.get("/navigation", response_model=Envelope[NavigationGraph])
 def navigation(request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {"data": NavigationService(session).graph(), "request_id": request.state.request_id}
 
 
@@ -31,7 +31,7 @@ def navigation(request: Request, session: DB) -> dict[str, object]:
 def emergencies(
     request: Request, session: DB, status: Literal["active", "closed"] | None = None
 ) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": EmergencyService(session).events(status),
         "request_id": request.state.request_id,
@@ -49,7 +49,7 @@ def create_emergency(
 
 @router.get("/emergencies/{event_id}", response_model=Envelope[EmergencyView])
 def emergency(event_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     service = EmergencyService(session)
     return {
         "data": service.event_view(service.get_event(event_id)),
@@ -68,7 +68,7 @@ def close_emergency(
 
 @router.get("/emergencies/{event_id}/runs", response_model=Envelope[list[SimulationView]])
 def simulation_history(event_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     service = EmergencyService(session)
     service.get_event(event_id)
     return {"data": service.runs(event_id), "request_id": request.state.request_id}
@@ -85,7 +85,7 @@ def simulate(
 
 @router.get("/simulation-runs/{run_id}", response_model=Envelope[SimulationView])
 def simulation(run_id: str, request: Request, session: DB) -> dict[str, object]:
-    session.execute(text("BEGIN"))
+    begin_snapshot(session)
     return {
         "data": EmergencyService(session).get_run(run_id),
         "request_id": request.state.request_id,

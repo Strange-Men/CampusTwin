@@ -1,7 +1,7 @@
 {
   "name": "campustwin",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=22.22.0 <23"
@@ -14,7 +14,9 @@
     "build": "pnpm --filter frontend build",
     "format": "prettier --write frontend tests scripts/*.mjs playwright*.config.ts *.json *.yaml *.md docs assets .github",
     "format:check": "prettier --check frontend tests scripts/*.mjs playwright*.config.ts *.json *.yaml *.md docs assets .github",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:cloud": "node scripts/build-cloud.mjs",
+    "test:cloud": "playwright test --config playwright.cloud.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",

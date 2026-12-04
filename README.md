@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-0.6.0提供六模块共享数据库、REST/SSE与可交互三维场景。M5本机、实际Docker生产页面和干净远程安装验收已通过；最终远程CI/合并/发布记录见docs/PROGRESS.md、M5报告和v0.6.0标签。
+0.7.0提供六模块共享数据库、REST/SSE与可交互三维场景，并已部署到 Cloudflare Pages Free + Render Free + Neon Free：[演示站点](https://campustwin-4t8.pages.dev)（API：https://campustwin-api.onrender.com）。公网六场景、跨源权限边界、restart/redeploy 数据持久化、自然休眠唤醒与 1920×1080 原图均通过；证据见 [M6 报告](docs/M6-REPORT.md)。
 
 ## 首次安装
 
@@ -38,6 +38,8 @@ python3 scripts/manage.py start
 
 访问 [演示](http://127.0.0.1:5173/overview)、[API 文档](http://127.0.0.1:8000/docs)、[健康检查](http://127.0.0.1:8000/api/v1/health)。端口 8000/5173 仅绑定本机；冲突会退出。日志与有创建时间校验的进程记录位于 `.runtime/`。
 
+默认访客只读。`setup` 会在被忽略的 `.env` 中生成 `CAMPUS_ADMIN_USERNAME`、`CAMPUS_ADMIN_PASSWORD` 和 `CAMPUS_SESSION_SECRET`（不打印）；本地演示使用 `.env` 中的管理员账号登录后才能执行模拟、告警处置和推演等写操作。所有写接口由服务端校验，不能仅靠隐藏按钮。
+
 ```sh
 python scripts/manage.py stop
 python scripts/manage.py reset
@@ -62,11 +64,13 @@ Linux CI 首次使用 `pnpm exec playwright install --with-deps chromium`。chec
 
 verify-runtime使用独立数据库和自有进程，保留同一浏览器页面停启API，核对SSE消息超时降级、重连、持久化及重置；verify-compose需要Docker，创建随机隔离项目，实际构建并验证生产页面、API/DB、重启和卷持久化，结束后删除该测试项目及其卷。两项拒绝接管已有8000/5173服务，报告在.runtime/。
 
-单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。
+单项：`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm test:e2e`。后端测试在 `backend/` 下执行 `uv run pytest -q`；类型检查 `uv run mypy app`。修改接口后运行 `python scripts/manage.py openapi` 并审查快照。真实公网验收另用 `pnpm test:cloud`，只在配置真实 Pages/Render 地址和管理员环境变量后运行；缺少这些变量时测试明确跳过，不能用本机结果冒充公网通过。
 
 ## Docker Compose
 
 需要运行中的 Linux Docker Engine 和现代 Docker Compose 插件（支持 up --wait）：
+
+首次使用前在项目根目录执行 `python scripts/manage.py setup`，或在 `.env` 中配置 `CAMPUS_ADMIN_PASSWORD` 与 `CAMPUS_SESSION_SECRET`；Compose 会拒绝缺失的服务器凭证。
 
 ```sh
 docker compose up --build -d --wait
@@ -92,3 +96,7 @@ assets/              可替换模型资产契约
 ```
 
 阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示手册](DEMO-PLAYBOOK.md)、[M5报告](docs/M5-REPORT.md)、[测试证据](docs/TEST-REPORT.md)和[六张高清截图](docs/screenshots/README.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。
+
+### M6 云部署进展
+
+M6 已于2026-12-03完成真实公网验收，状态**ACCEPTED**：Cloudflare Pages 项目 `campustwin`（https://campustwin-4t8.pages.dev）、Render Free 服务 `campustwin-api`（https://campustwin-api.onrender.com）、Neon Free 数据库（PostgreSQL 18.7）。公网 Playwright 六场景49.4秒通过，`/api/v1/health` 返回 `revision 0005`；Render restart 与 redeploy 后告警记录保留；空闲18.5分钟后 Neon 计算节点 `ENDPOINT INACTIVE`，首次冷启动唤醒28.02秒、随后 health 0.69秒返回数据库就绪；六张1920×1080公网原图见[证据说明](docs/screenshots/cloud-m6/README.md)。免费方案、变量与复现步骤见[云部署文档](docs/CLOUD-DEPLOYMENT.md)，完整证据与遗留边界见[M6报告](docs/M6-REPORT.md)。v0.7.0由合并后的标签发布。

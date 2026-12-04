@@ -6,6 +6,7 @@ from alembic.config import Config
 from app.domain.models import Alert, Device, EnergyReading, Telemetry
 from app.services.energy import is_energy_anomaly
 from app.services.seed import BASE_TIME
+from db_checks import foreign_key_violations
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
@@ -278,4 +279,7 @@ def test_m2_migration_backfills_m1_energy_without_changing_actual_values(db: Ses
         )
         == 0
     )
-    assert db.execute(text("PRAGMA foreign_key_check")).all() == []
+    if db.get_bind().dialect.name == "sqlite":
+        assert db.execute(text("PRAGMA foreign_key_check")).all() == []
+    else:
+        assert foreign_key_violations(db) == []

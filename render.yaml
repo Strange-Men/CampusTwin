@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: campustwin-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: codex/m6-cloud-deployment
+    autoDeployTrigger: "off"
+    numInstances: 1
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/live
+    envVars:
+      - key: CAMPUS_DEPLOYMENT
+        value: cloud
+      - key: CAMPUS_DATABASE_URL
+        sync: false
+      - key: CAMPUS_MIGRATION_DATABASE_URL
+        sync: false
+      - key: CAMPUS_CORS_ORIGINS
+        sync: false
+      - key: CAMPUS_ADMIN_USERNAME
+        value: demo-admin
+      - key: CAMPUS_ADMIN_PASSWORD
+        sync: false
+      - key: CAMPUS_SESSION_SECRET
+        generateValue: true
+      - key: CAMPUS_LOG_LEVEL
+        value: INFO
+      - key: CAMPUS_SESSION_MINUTES
+        value: "30"
+      - key: CAMPUS_LOGIN_LIMIT
+        value: "5"
+      - key: CAMPUS_WRITE_LIMIT
+        value: "60"
+      - key: CAMPUS_RESET_LIMIT
+        value: "3"
+      - key: CAMPUS_READ_LIMIT
+        value: "120"
+      - key: CAMPUS_TELEMETRY_LIMIT
+        value: "10000"
+      - key: CAMPUS_OPERATION_LIMIT
+        value: "1000"
+      - key: CAMPUS_HISTORY_LIMIT
+        value: "200"
+      - key: CAMPUS_SIMULATION_LEASE_SECONDS
+        value: "120"
+      - key: CAMPUS_STREAM_LIMIT
+        value: "8"

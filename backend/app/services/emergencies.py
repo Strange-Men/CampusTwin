@@ -22,6 +22,7 @@ from app.repositories.alerts import AlertRepository
 from app.repositories.emergencies import EmergencyRepository
 from app.repositories.simulator import SimulatorRepository
 from app.services.alerts import evaluate_rule, refresh_building_status
+from app.services.capacity import require_room
 from app.services.navigation import NavigationService
 
 
@@ -58,6 +59,7 @@ class EmergencyService:
         result: BaseModel,
         timestamp: datetime,
     ) -> None:
+        require_room(self.session, "operations")
         self.session.add(
             DemoOperation(
                 id=operation_id,
@@ -130,6 +132,7 @@ class EmergencyService:
             raise DomainError(
                 "PREVIOUS_FIRE_ALERT_OPEN", "请先完成上一模拟火灾告警的确认和关闭", 409
             )
+        require_room(self.session, "events")
         event = EmergencyEvent(
             id="evt-" + uuid.uuid4().hex,
             building_id=building.id,
@@ -185,6 +188,7 @@ class EmergencyService:
             hazards,
             command.blocked_edge_ids,
         )
+        require_room(self.session, "runs")
         run = SimulationRun(
             id="run-" + uuid.uuid4().hex,
             event_id=event.id,
@@ -281,6 +285,7 @@ class EmergencyService:
             suggestion="复核后关闭关联告警",
         )
         if alert:
+            require_room(self.session, "actions")
             self.session.add(
                 AlertAction(
                     alert_id=alert.id,

@@ -1,6 +1,6 @@
 [project]
 name = "campustwin-backend"
-version = "0.6.0"
+version = "0.7.0"
 description = "CampusTwin modular monolith"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -10,6 +10,7 @@ dependencies = [
   "pydantic-settings==2.12.0",
   "sqlalchemy==2.0.44",
   "alembic==1.17.2",
+  "psycopg[binary]==3.3.9",
 ]
 
 [dependency-groups]

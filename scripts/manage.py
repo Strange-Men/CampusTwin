@@ -41,6 +41,13 @@ def uv(*args: str) -> list[str]:
 
 
 def initialize(reset: bool = False, env: dict[str, str] | None = None) -> None:
+    if env is None:
+        run([str(PYTHON), str(ROOT / "scripts/local_environment.py")])
+    if reset:
+        run(
+            [str(PYTHON), str(ROOT / "scripts/local_environment.py"), "--guard-reset"],
+            env=env,
+        )
     run([str(PYTHON), "-m", "alembic", "upgrade", "head"], BACKEND, env)
     run(
         [str(PYTHON), "-m", "app.services.seed", *(["--reset"] if reset else [])],
@@ -217,6 +224,7 @@ def main() -> None:
             "openapi",
             "verify-runtime",
             "verify-compose",
+            "verify-cross-origin",
             "restart-api",
             "stop-api",
         ],
@@ -238,6 +246,15 @@ def main() -> None:
         if args.test:
             RUNTIME.mkdir(exist_ok=True)
             env["CAMPUS_DATABASE_URL"] = f"sqlite:///{(RUNTIME / 'e2e.db').as_posix()}"
+            env["CAMPUS_MIGRATION_DATABASE_URL"] = env["CAMPUS_DATABASE_URL"]
+            env["CAMPUS_DEPLOYMENT"] = "local"
+            env["CAMPUS_CORS_ORIGINS"] = '["http://localhost:5173","http://127.0.0.1:5173"]'
+            env["CAMPUS_ADMIN_USERNAME"] = "demo-admin"
+            env["CAMPUS_ADMIN_PASSWORD"] = "TEST_ONLY_CAMPUS_ADMIN_PASSWORD_12345"
+            env["CAMPUS_SESSION_SECRET"] = "TEST_ONLY_CAMPUS_SESSION_SECRET_1234567890"
+            for name in ("LOGIN", "WRITE", "RESET", "READ"):
+                env[f"CAMPUS_{name}_LIMIT"] = "10000"
+            env.pop("RENDER", None)
             initialize(reset=True, env=env)
         run(
             [
@@ -261,6 +278,8 @@ def main() -> None:
         run([shutil.which("node") or "node", str(ROOT / "scripts/verify-runtime.mjs")])
     elif args.command == "verify-compose":
         run([str(PYTHON), str(ROOT / "scripts/verify_compose.py")])
+    elif args.command == "verify-cross-origin":
+        run([shutil.which("node") or "node", str(ROOT / "scripts/verify-cross-origin.mjs")])
     elif args.command == "check":
         for operation in (["check"], ["format", "--check"]):
             run(
@@ -278,6 +297,7 @@ def main() -> None:
         for command in (
             [str(PYTHON), "-m", "mypy", "app"],
             [str(PYTHON), "-m", "pytest", "-q"],
+            [str(PYTHON), "-m", "pytest", "-q", str(ROOT / "tests/lifecycle")],
         ):
             run(command, BACKEND)
         for task in ("lint", "typecheck", "test", "build", "format:check", "test:e2e"):

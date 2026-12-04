@@ -6,6 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: campustwin_test
+          POSTGRES_PASSWORD: isolated-ci-test-only
+          POSTGRES_DB: campustwin_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U campustwin_test -d campustwin_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      CAMPUS_TEST_POSTGRES_URL: postgresql+psycopg://campustwin_test:isolated-ci-test-only@localhost:5432/campustwin_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.13"
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --project backend --frozen
+      - name: Real PostgreSQL migrations, seed, full business and concurrency regression
+        working-directory: backend
+        run: uv run --frozen python -m pytest -q
   verify:
     runs-on: ubuntu-24.04
     steps:

@@ -1,9 +1,11 @@
+import { useCanWrite } from "../state/auth";
 import { useState } from "react";
 import { Alert, Button, Popconfirm, Space, Tag } from "antd";
 import { ApiError, loadSnapshot, post, type DemoResult } from "../api/client";
 import { useCampus } from "../state/campus";
 
 export function SimulatorBar() {
+  const canWrite = useCanWrite();
   const { snapshot, update } = useCampus();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -51,13 +53,14 @@ export function SimulatorBar() {
         <Button
           size="small"
           loading={pending}
+          disabled={!canWrite}
           onClick={() => void control("step")}
         >
           步进 +1分钟
         </Button>
         <Button
           size="small"
-          disabled={pending}
+          disabled={!canWrite || pending}
           onClick={() =>
             void control(snapshot.simulator.paused ? "resume" : "pause")
           }
@@ -65,16 +68,22 @@ export function SimulatorBar() {
           {snapshot.simulator.paused ? "开始模拟" : "暂停模拟"}
         </Button>
         <Popconfirm
+          disabled={!canWrite}
           title="重置所有模拟业务数据？"
           description="告警、处置和推演记录将恢复为初始状态。"
           onConfirm={() => control("reset")}
           okText="重置"
           cancelText="取消"
         >
-          <Button size="small" disabled={pending}>
+          <Button size="small" disabled={!canWrite || pending}>
             重置演示
           </Button>
         </Popconfirm>
+        <span className="write-access-note">
+          {canWrite
+            ? "管理员操作将影响共享模拟数据"
+            : "访客只读 · 共享模拟数据，写操作需管理员登录"}
+        </span>
         <span role="status">{notice}</span>
       </Space>
       {error && <Alert type="error" title={error} showIcon />}

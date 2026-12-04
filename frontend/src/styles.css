@@ -1367,3 +1367,31 @@ footer {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+.admin-login-form {
+  margin-top: 18px;
+}
+.admin-access {
+  white-space: nowrap;
+}
+.header-right {
+  gap: 9px;
+}
+@media (max-width: 1390px) {
+  .header-center {
+    letter-spacing: 0.5px;
+    gap: 7px;
+  }
+  .header-divider {
+    margin: 0 3px;
+  }
+  .header-right {
+    gap: 6px;
+    font-size: 10px;
+  }
+}
+
+.write-access-note {
+  color: #86a8ba;
+  font-size: 10px;
+}

@@ -22,7 +22,21 @@ const environment = {
   PYTHONUTF8: "1",
   CAMPUS_DATABASE_URL: "sqlite:///" + database.split(sep).join("/"),
   CAMPUS_DEMO_SEED: "25",
+  CAMPUS_MIGRATION_DATABASE_URL: "sqlite:///" + database.split(sep).join("/"),
+  CAMPUS_DEPLOYMENT: "local",
+  CAMPUS_CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173"]',
+  CAMPUS_ADMIN_USERNAME: "demo-admin",
+  CAMPUS_ADMIN_PASSWORD: "TEST_ONLY_CAMPUS_ADMIN_PASSWORD_12345",
+  CAMPUS_SESSION_SECRET: "TEST_ONLY_CAMPUS_SESSION_SECRET_1234567890",
+  CAMPUS_LOGIN_LIMIT: "10000",
+  CAMPUS_WRITE_LIMIT: "10000",
+  CAMPUS_RESET_LIMIT: "10000",
+  CAMPUS_READ_LIMIT: "10000",
+  VITE_API_BASE_URL: "",
+  API_PROXY_TARGET: "http://127.0.0.1:8000",
 };
+delete environment.RENDER;
+let adminToken = "";
 async function manage(command) {
   console.log("+ manage", command);
   const result = await execute(
@@ -61,7 +75,13 @@ async function api(path, data) {
       ? {
           signal: AbortSignal.timeout(15000),
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(adminToken ? { Authorization: "Bearer " + adminToken } : {}),
+            ...(path === "/simulator/actions" && data.action === "reset"
+              ? { "X-Campus-Confirm": "reset" }
+              : {}),
+          },
           body: JSON.stringify(data),
         }
       : { signal: AbortSignal.timeout(15000) },
@@ -91,7 +111,7 @@ let owned = false,
   browser,
   page;
 const report = {
-  version: "0.6.0",
+  version: "0.7.0",
   source: "simulator",
   database: relative(root, database),
   nativeStart: false,
@@ -105,6 +125,18 @@ const report = {
 try {
   owned = true;
   await manage("start");
+  const denied = await fetch("http://127.0.0.1:5173/api/v1/simulator/actions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ operation_id: randomUUID(), action: "step" }),
+  });
+  assert.equal(denied.status, 401);
+  const session = await api("/auth/login", {
+    username: environment.CAMPUS_ADMIN_USERNAME,
+    password: environment.CAMPUS_ADMIN_PASSWORD,
+  });
+  adminToken = session.token;
+  report.accessControl = true;
   const baseline = await api("/snapshot");
   assert.equal(baseline.buildings.length, 6);
   assert.equal(baseline.devices.length, 12);
@@ -134,6 +166,14 @@ try {
   page = await browser.newPage({
     viewport: { width: 1920, height: 1080 },
   });
+  await page.addInitScript(
+    (session) =>
+      sessionStorage.setItem(
+        "campustwin-admin-session",
+        JSON.stringify(session),
+      ),
+    session,
+  );
   await page.goto("http://127.0.0.1:5173/safety");
   await expect(page.getByText("SSE 已连接", { exact: true })).toBeVisible({
     timeout: 15000,

@@ -17,3 +17,5 @@
 M3参考[NetworkX官方A\*文档](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html)关于可采纳启发和边权的说明，以Python标准库heapq自行实现确定性A\*，未复制NetworkX源码或引入新依赖。独立O(V²)Dijkstra用于随机有向权图及示意校园图对照。路线/风险圈与动画使用既有Three.js几何组件，无外部消防模型或物理仿真素材。
 
 M4查阅[React lazy/Suspense](https://react.dev/reference/react/lazy)、[R3F按需渲染](https://r3f.docs.pmnd.rs/advanced/scaling-performance)、[Three.js OrbitControls](https://threejs.org/docs/pages/OrbitControls.html)和[CanvasTexture](https://threejs.org/docs/pages/CanvasTexture.html)。按现有锁定版本本地类型及真实构建验证分包配置，未升级框架。立面、树木、道路、标牌和装饰均为本项目代码生成；无新外部模型/素材或复制商业系统，保留现有依赖许可证。
+
+M6引入[psycopg[binary]3.3.9](https://pypi.org/project/psycopg/3.3.9/)（LGPL-3.0-only）作为PostgreSQL官方驱动，版本及分发包哈希由backend/uv.lock锁定；保留wheel内驱动与其捆绑库的许可文件。数据库采用PostgreSQL16，遵循[PostgreSQL License](https://www.postgresql.org/about/licence/)。未复制外部业务代码；Alembic方言扩展和SQLAlchemy类型按既有MIT库公开API实现。云平台技术来源见[CLOUD-DEPLOYMENT.md](CLOUD-DEPLOYMENT.md)，套餐核实不等同于已部署。
