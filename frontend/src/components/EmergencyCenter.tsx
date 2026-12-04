@@ -29,7 +29,7 @@ export function EmergencyCenter({
   const { snapshot, runId, selectRun, update, select } = useCampus();
   const resultRef = useRef<HTMLDivElement>(null);
   const [buildingId, setBuildingId] = useState("bld-library");
-  const [radius, setRadius] = useState(20);
+  const [radius, setRadius] = useState(30);
   const [start, setStart] = useState("nav-grid-1-0");
   const [exit, setExit] = useState("nav-assembly");
   const [blocked, setBlocked] = useState<string[]>([]);
@@ -133,7 +133,7 @@ export function EmergencyCenter({
             min={1}
             max={40}
             value={radius}
-            onChange={(v) => setRadius(v ?? 20)}
+            onChange={(v) => setRadius(v ?? 30)}
           />
         </label>
         <label>

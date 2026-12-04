@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-0.7.0提供六模块共享数据库、REST/SSE与可交互三维场景，并已部署到 Cloudflare Pages Free + Render Free + Neon Free：[演示站点](https://campustwin-4t8.pages.dev)（API：https://campustwin-api.onrender.com）。公网六场景、跨源权限边界、restart/redeploy 数据持久化、自然休眠唤醒与 1920×1080 原图均通过；证据见 [M6 报告](docs/M6-REPORT.md)。
+0.8.0在六模块与云部署之上增加官渡校区示意复刻：24 个静态体块与 6 栋业务建筑（共 30 个建筑体块）、3 个相机预设与按真实道路重排的室外导航图，并新增“复刻说明”入口。复刻为**展示级示意，非测绘成果**：外廓由学校 2020 官方平面图逐点描图，比例尺以校区约 500 亩标定、田径场 14,619㎡ 交叉校验，不用于工程/导航/消防用途。云部署与 M6 证据仍见 [M6 报告](docs/M6-REPORT.md)，M7 证据见 [M7 报告](docs/M7-REPORT.md)。
 
 ## 首次安装
 
@@ -96,6 +96,10 @@ assets/              可替换模型资产契约
 ```
 
 阅读 [需求](docs/01-REQUIREMENTS.md)、[架构](docs/02-ARCHITECTURE.md)、[演示手册](DEMO-PLAYBOOK.md)、[M5报告](docs/M5-REPORT.md)、[测试证据](docs/TEST-REPORT.md)和[六张高清截图](docs/screenshots/README.md)。后续开发遵守 [AGENTS.md](AGENTS.md)。原始材料、本地提取文件、数据库、日志与 `.env` 均被忽略，不包含在公开仓库中。
+
+### M7 校园示意复刻进展
+
+M7（2026-12-04）在 `codex/m7-campus-replica` 分支开发：新增 `data/campus/derived/campus.geojson`（WGS84，含边界、道路、东湖/西湖、田径场、球场与校门）、`buildings.csv`、`transform.json` 与 `frontend/public/campus/campus-layout.json`；新增 `CampusBase`、`StaticBuilding`、`CampusLabels` 三个三维组件与“南门轴线 / 图书馆—西湖 / 田径场—东区宿舍”三个预设视角。六栋业务建筑改用真实名称与按底图更新的位置体量，D01 仍为 6 栋；室外导航图为 20 节点、46 条有向边，南门/东门/西门与集合点连通。数据来源、抓取状态与许可说明见 [sources.json](data/campus/sources.json)，复刻说明与限制见 [M7 报告](docs/M7-REPORT.md)。重新生成布局：`python scripts/build-campus-layout.py`（脚本内置几何校验，原始参考图在忽略的 `data/campus/raw/`）。
 
 ### M6 云部署进展
 

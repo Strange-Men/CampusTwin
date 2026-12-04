@@ -1,7 +1,17 @@
 import { create } from "zustand";
 import type { Snapshot } from "../api/client";
 
-export type CameraView = "overview" | "top" | "east" | "focus" | "tour";
+export type CameraPresetView =
+  | "south-axis"
+  | "library-westlake"
+  | "track-east-dorm";
+export type CameraView =
+  | "overview"
+  | "top"
+  | "east"
+  | "focus"
+  | "tour"
+  | CameraPresetView;
 interface TourState {
   ids: string[];
   index: number;
@@ -18,7 +28,7 @@ interface CampusState {
   update: (snapshot: Snapshot) => void;
   select: (id: string | null) => void;
   focus: () => void;
-  setView: (view: "overview" | "top" | "east") => void;
+  setView: (view: "overview" | "top" | "east" | CameraPresetView) => void;
   startTour: (ids: string[]) => void;
   pauseTour: () => void;
   resumeTour: () => void;

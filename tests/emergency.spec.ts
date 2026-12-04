@@ -28,7 +28,7 @@ test("D05 persists fire, reroutes, plays and replaces unreachable results", asyn
   await expect(result).toHaveAttribute("data-outcome", "reachable");
   const snapshot = (await (await request.get("/api/v1/snapshot")).json()).data;
   const run = snapshot.simulation_runs[0];
-  expect(snapshot.emergencies[0].risk_radius).toBe(20);
+  expect(snapshot.emergencies[0].risk_radius).toBe(30);
   expect(snapshot.emergencies[0].building_id).toBe("bld-library");
   expect(snapshot.alerts[0].trigger_event_id).toBe(snapshot.emergencies[0].id);
   await expect(result).toHaveAttribute("data-run-id", run.id);

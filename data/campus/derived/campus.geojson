@@ -1,0 +1,1905 @@
+{
+  "type": "FeatureCollection",
+  "name": "campus-guandu-replica",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "properties": {
+    "disclaimer": "展示级示意复刻，非测绘成果",
+    "scale_m_per_px": 0.187805,
+    "origin_px": [
+      2017.0,
+      2022.5
+    ],
+    "anchor": {
+      "lat": 21.67949,
+      "lon": 110.922573,
+      "feature": "south-gate"
+    },
+    "source": "S1"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9210553,
+              21.6819273
+            ],
+            [
+              110.9217942,
+              21.6819273
+            ],
+            [
+              110.9217942,
+              21.6815163
+            ],
+            [
+              110.9210553,
+              21.6815163
+            ],
+            [
+              110.9210553,
+              21.6819273
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld-library",
+        "name": "图书馆",
+        "kind": "building",
+        "category": "文化学习",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 5,
+        "height_m": 19,
+        "business_id": "bld-library"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9221028,
+              21.6812819
+            ],
+            [
+              110.9231213,
+              21.6812819
+            ],
+            [
+              110.9231213,
+              21.6805447
+            ],
+            [
+              110.9221028,
+              21.6805447
+            ],
+            [
+              110.9221028,
+              21.6812819
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld-teaching",
+        "name": "第一教学楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 6,
+        "height_m": 24,
+        "business_id": "bld-teaching"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9229016,
+              21.6801524
+            ],
+            [
+              110.9237312,
+              21.6801524
+            ],
+            [
+              110.9237312,
+              21.6795817
+            ],
+            [
+              110.9229016,
+              21.6795817
+            ],
+            [
+              110.9229016,
+              21.6801524
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld-lab",
+        "name": "学科实验楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 6,
+        "height_m": 24,
+        "business_id": "bld-lab"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9219576,
+              21.6824742
+            ],
+            [
+              110.9224296,
+              21.6824742
+            ],
+            [
+              110.9224296,
+              21.6821854
+            ],
+            [
+              110.9219576,
+              21.6821854
+            ],
+            [
+              110.9219576,
+              21.6824742
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld-sports",
+        "name": "体育馆",
+        "kind": "building",
+        "category": "文体活动",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 2,
+        "height_m": 14,
+        "business_id": "bld-sports"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9197973,
+              21.6830007
+            ],
+            [
+              110.920469,
+              21.6830007
+            ],
+            [
+              110.920469,
+              21.6824062
+            ],
+            [
+              110.9197973,
+              21.6824062
+            ],
+            [
+              110.9197973,
+              21.6830007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld-canteen",
+        "name": "第一食堂",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 3,
+        "height_m": 13,
+        "business_id": "bld-canteen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9207594,
+              21.6832555
+            ],
+            [
+              110.9215673,
+              21.6832555
+            ],
+            [
+              110.9215673,
+              21.682644
+            ],
+            [
+              110.9207594,
+              21.682644
+            ],
+            [
+              110.9207594,
+              21.6832555
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "bld-dorm",
+        "name": "学生宿舍一区",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 7,
+        "height_m": 23,
+        "business_id": "bld-dorm"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9221754,
+              21.6834338
+            ],
+            [
+              110.9226293,
+              21.6834338
+            ],
+            [
+              110.9226293,
+              21.683213
+            ],
+            [
+              110.9221754,
+              21.683213
+            ],
+            [
+              110.9221754,
+              21.6834338
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "tech-hall",
+        "name": "科技会堂",
+        "kind": "building",
+        "category": "文体活动",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 2,
+        "height_m": 13,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9221754,
+              21.683213
+            ],
+            [
+              110.9227927,
+              21.683213
+            ],
+            [
+              110.9227927,
+              21.6826525
+            ],
+            [
+              110.9221754,
+              21.6826525
+            ],
+            [
+              110.9221754,
+              21.683213
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "tech-building",
+        "name": "科技楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 6,
+        "height_m": 25,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9224931,
+              21.6824232
+            ],
+            [
+              110.9231104,
+              21.6824232
+            ],
+            [
+              110.9231104,
+              21.6822194
+            ],
+            [
+              110.9224931,
+              21.6822194
+            ],
+            [
+              110.9224931,
+              21.6824232
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "office-complex",
+        "name": "综合办公楼",
+        "kind": "building",
+        "category": "行政办公",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 8,
+        "height_m": 31,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9207649,
+              21.6808335
+            ],
+            [
+              110.9217343,
+              21.6808335
+            ],
+            [
+              110.9217343,
+              21.6802084
+            ],
+            [
+              110.9207649,
+              21.6802084
+            ],
+            [
+              110.9207649,
+              21.6808335
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "teaching-2",
+        "name": "第二教学楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 5,
+        "height_m": 20,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9207848,
+              21.6811698
+            ],
+            [
+              110.9218341,
+              21.6811698
+            ],
+            [
+              110.9218341,
+              21.6810577
+            ],
+            [
+              110.9207848,
+              21.6810577
+            ],
+            [
+              110.9207848,
+              21.6811698
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "secondary-school",
+        "name": "中专楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": 4,
+        "height_m": 15,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9218595,
+              21.6855348
+            ],
+            [
+              110.9223461,
+              21.6855348
+            ],
+            [
+              110.9223461,
+              21.6852851
+            ],
+            [
+              110.9218595,
+              21.6852851
+            ],
+            [
+              110.9218595,
+              21.6855348
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "canteen-2",
+        "name": "第二食堂",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 2,
+        "height_m": 10,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9193525,
+              21.6829158
+            ],
+            [
+              110.9197791,
+              21.6829158
+            ],
+            [
+              110.9197791,
+              21.6824912
+            ],
+            [
+              110.9193525,
+              21.6824912
+            ],
+            [
+              110.9193525,
+              21.6829158
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "canteen-4",
+        "name": "第四食堂",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 2,
+        "height_m": 9,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9200986,
+              21.6824521
+            ],
+            [
+              110.9205597,
+              21.6824521
+            ],
+            [
+              110.9205597,
+              21.6820954
+            ],
+            [
+              110.9200986,
+              21.6820954
+            ],
+            [
+              110.9200986,
+              21.6824521
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorm-2",
+        "name": "学生宿舍二区",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 6,
+        "height_m": 20,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9201531,
+              21.685579
+            ],
+            [
+              110.9209446,
+              21.685579
+            ],
+            [
+              110.9209446,
+              21.6850168
+            ],
+            [
+              110.9201531,
+              21.6850168
+            ],
+            [
+              110.9201531,
+              21.685579
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorm-3",
+        "name": "学生宿舍三区",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 6,
+        "height_m": 20,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9194069,
+              21.6836206
+            ],
+            [
+              110.9204599,
+              21.6836206
+            ],
+            [
+              110.9204599,
+              21.6830432
+            ],
+            [
+              110.9194069,
+              21.6830432
+            ],
+            [
+              110.9194069,
+              21.6836206
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorm-4",
+        "name": "学生宿舍四区",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 6,
+        "height_m": 20,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.923281,
+              21.6823281
+            ],
+            [
+              110.9238801,
+              21.6823281
+            ],
+            [
+              110.9238801,
+              21.6818525
+            ],
+            [
+              110.923281,
+              21.6818525
+            ],
+            [
+              110.923281,
+              21.6823281
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorm-5",
+        "name": "学生宿舍五区",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 6,
+        "height_m": 20,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9226656,
+              21.6852681
+            ],
+            [
+              110.9241706,
+              21.6852681
+            ],
+            [
+              110.9241706,
+              21.6845922
+            ],
+            [
+              110.9226656,
+              21.6845922
+            ],
+            [
+              110.9226656,
+              21.6852681
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "staff-dorm",
+        "name": "教工宿舍区",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 5,
+        "height_m": 16,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9211152,
+              21.6854635
+            ],
+            [
+              110.9216599,
+              21.6854635
+            ],
+            [
+              110.9216599,
+              21.6853565
+            ],
+            [
+              110.9211152,
+              21.6853565
+            ],
+            [
+              110.9211152,
+              21.6854635
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "staff-18",
+        "name": "教工18栋",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 5,
+        "height_m": 16,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9211534,
+              21.6852936
+            ],
+            [
+              110.9217071,
+              21.6852936
+            ],
+            [
+              110.9217071,
+              21.6851866
+            ],
+            [
+              110.9211534,
+              21.6851866
+            ],
+            [
+              110.9211534,
+              21.6852936
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorm-3d",
+        "name": "学生宿舍三区D栋",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 5,
+        "height_m": 16,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9216308,
+              21.6844189
+            ],
+            [
+              110.9220883,
+              21.6844189
+            ],
+            [
+              110.9220883,
+              21.6843221
+            ],
+            [
+              110.9216308,
+              21.6843221
+            ],
+            [
+              110.9216308,
+              21.6844189
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "construction-lab",
+        "name": "建工实验楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 3,
+        "height_m": 12,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9221645,
+              21.6844648
+            ],
+            [
+              110.9224223,
+              21.6844648
+            ],
+            [
+              110.9224223,
+              21.6843578
+            ],
+            [
+              110.9221645,
+              21.6843578
+            ],
+            [
+              110.9221645,
+              21.6844648
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "staff-7",
+        "name": "教工7栋",
+        "kind": "building",
+        "category": "生活服务",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 5,
+        "height_m": 16,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9204054,
+              21.6819833
+            ],
+            [
+              110.920685,
+              21.6819833
+            ],
+            [
+              110.920685,
+              21.6817405
+            ],
+            [
+              110.9204054,
+              21.6817405
+            ],
+            [
+              110.9204054,
+              21.6819833
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "computer-college",
+        "name": "计算机学院楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 5,
+        "height_m": 18,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.920055,
+              21.6816368
+            ],
+            [
+              110.9205652,
+              21.6816368
+            ],
+            [
+              110.9205652,
+              21.6815536
+            ],
+            [
+              110.920055,
+              21.6815536
+            ],
+            [
+              110.920055,
+              21.6816368
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "computer-lab-1",
+        "name": "计算机学院实验楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 3,
+        "height_m": 12,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.920055,
+              21.6813294
+            ],
+            [
+              110.9205652,
+              21.6813294
+            ],
+            [
+              110.9205652,
+              21.6812547
+            ],
+            [
+              110.920055,
+              21.6812547
+            ],
+            [
+              110.920055,
+              21.6813294
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "computer-lab-2",
+        "name": "计算机学院实验楼",
+        "kind": "building",
+        "category": "教学科研",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 3,
+        "height_m": 12,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9220229,
+              21.6819188
+            ],
+            [
+              110.9222626,
+              21.6819188
+            ],
+            [
+              110.9222626,
+              21.6818339
+            ],
+            [
+              110.9220229,
+              21.6818339
+            ],
+            [
+              110.9220229,
+              21.6819188
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "office-1",
+        "name": "办公楼",
+        "kind": "building",
+        "category": "行政办公",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 4,
+        "height_m": 14,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9220828,
+              21.6817778
+            ],
+            [
+              110.9223334,
+              21.6817778
+            ],
+            [
+              110.9223334,
+              21.6817031
+            ],
+            [
+              110.9220828,
+              21.6817031
+            ],
+            [
+              110.9220828,
+              21.6817778
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "office-2",
+        "name": "办公楼",
+        "kind": "building",
+        "category": "行政办公",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 4,
+        "height_m": 14,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9220629,
+              21.6816284
+            ],
+            [
+              110.9223025,
+              21.6816284
+            ],
+            [
+              110.9223025,
+              21.6815536
+            ],
+            [
+              110.9220629,
+              21.6815536
+            ],
+            [
+              110.9220629,
+              21.6816284
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "office-3",
+        "name": "办公楼",
+        "kind": "building",
+        "category": "行政办公",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 4,
+        "height_m": 14,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9221028,
+              21.6814602
+            ],
+            [
+              110.9223533,
+              21.6814602
+            ],
+            [
+              110.9223533,
+              21.6813855
+            ],
+            [
+              110.9221028,
+              21.6813855
+            ],
+            [
+              110.9221028,
+              21.6814602
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "office-4",
+        "name": "办公楼",
+        "kind": "building",
+        "category": "行政办公",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 4,
+        "height_m": 14,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9231013,
+              21.6812734
+            ],
+            [
+              110.9233409,
+              21.6812734
+            ],
+            [
+              110.9233409,
+              21.6811239
+            ],
+            [
+              110.9231013,
+              21.6811239
+            ],
+            [
+              110.9231013,
+              21.6812734
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "maintenance",
+        "name": "维修与能源管理中心",
+        "kind": "building",
+        "category": "后勤保障",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": 2,
+        "height_m": 8,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.921442,
+              21.684103
+            ],
+            [
+              110.9213681,
+              21.6837276
+            ],
+            [
+              110.9211661,
+              21.6834529
+            ],
+            [
+              110.9208901,
+              21.6833523
+            ],
+            [
+              110.9206142,
+              21.6834529
+            ],
+            [
+              110.9204122,
+              21.6837276
+            ],
+            [
+              110.9203382,
+              21.684103
+            ],
+            [
+              110.9204122,
+              21.6844784
+            ],
+            [
+              110.9206142,
+              21.6847531
+            ],
+            [
+              110.9208901,
+              21.6848537
+            ],
+            [
+              110.9211661,
+              21.6847531
+            ],
+            [
+              110.9213681,
+              21.6844784
+            ],
+            [
+              110.921442,
+              21.684103
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "track",
+        "name": "田径场",
+        "kind": "sports",
+        "category": "体育运动",
+        "source_id": "S1/S9",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 0.4,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9215164,
+              21.6850168
+            ],
+            [
+              110.9223842,
+              21.6850168
+            ],
+            [
+              110.9223842,
+              21.6845361
+            ],
+            [
+              110.9215164,
+              21.6845361
+            ],
+            [
+              110.9215164,
+              21.6850168
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "basketball",
+        "name": "篮球场",
+        "kind": "sports",
+        "category": "体育运动",
+        "source_id": "S1/S9",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 0.4,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.921442,
+              21.6838975
+            ],
+            [
+              110.9226456,
+              21.6838975
+            ],
+            [
+              110.9226456,
+              21.6835782
+            ],
+            [
+              110.921442,
+              21.6835782
+            ],
+            [
+              110.921442,
+              21.6838975
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sports-field",
+        "name": "运动场",
+        "kind": "sports",
+        "category": "体育运动",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 0.4,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9236459,
+              21.6833744
+            ],
+            [
+              110.9239364,
+              21.6833744
+            ],
+            [
+              110.9239364,
+              21.6829582
+            ],
+            [
+              110.9236459,
+              21.6829582
+            ],
+            [
+              110.9236459,
+              21.6833744
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "pool",
+        "name": "游泳池",
+        "kind": "water",
+        "category": "体育运动",
+        "source_id": "S1/S9",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 0.2,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9231194,
+              21.6833829
+            ],
+            [
+              110.9236641,
+              21.6833829
+            ],
+            [
+              110.9236641,
+              21.6826016
+            ],
+            [
+              110.9231194,
+              21.6826016
+            ],
+            [
+              110.9231194,
+              21.6833829
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "east-lake",
+        "name": "东湖",
+        "kind": "water",
+        "category": "景观水系",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 0.0,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9213639,
+              21.6799367
+            ],
+            [
+              110.9219231,
+              21.6799367
+            ],
+            [
+              110.9219231,
+              21.6796191
+            ],
+            [
+              110.9213639,
+              21.6796191
+            ],
+            [
+              110.9213639,
+              21.6799367
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "west-lake",
+        "name": "西湖",
+        "kind": "water",
+        "category": "景观水系",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 0.0,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9224024,
+              21.6795359
+            ],
+            [
+              110.9227418,
+              21.6795359
+            ],
+            [
+              110.9227418,
+              21.6794424
+            ],
+            [
+              110.9224024,
+              21.6794424
+            ],
+            [
+              110.9224024,
+              21.6795359
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "south-gate",
+        "name": "南门",
+        "kind": "gate",
+        "category": "校门",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 6,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9242268,
+              21.6847756
+            ],
+            [
+              110.9244447,
+              21.6847756
+            ],
+            [
+              110.9244447,
+              21.6846397
+            ],
+            [
+              110.9242268,
+              21.6846397
+            ],
+            [
+              110.9242268,
+              21.6847756
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "east-gate",
+        "name": "东门",
+        "kind": "gate",
+        "category": "校门",
+        "source_id": "S1/S12",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 6,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.9204417,
+              21.6806314
+            ],
+            [
+              110.9205325,
+              21.6806314
+            ],
+            [
+              110.9205325,
+              21.6805634
+            ],
+            [
+              110.9204417,
+              21.6805634
+            ],
+            [
+              110.9204417,
+              21.6806314
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "west-gate",
+        "name": "西门",
+        "kind": "gate",
+        "category": "校门",
+        "source_id": "S1",
+        "confidence": "B",
+        "floors": null,
+        "height_m": 6,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.91985716280239,
+              21.68584901210299
+            ],
+            [
+              110.91959574531812,
+              21.684592156078363
+            ],
+            [
+              110.91933614323305,
+              21.6822262095347
+            ],
+            [
+              110.91939605140652,
+              21.68053794617189
+            ],
+            [
+              110.91947592897117,
+              21.679617384056552
+            ],
+            [
+              110.92453181573278,
+              21.679787229465287
+            ],
+            [
+              110.92429036763967,
+              21.682790096291697
+            ],
+            [
+              110.92417055129272,
+              21.685585751719454
+            ],
+            [
+              110.91985716280239,
+              21.68584901210299
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "campus-boundary",
+        "name": "官渡校区边界（示意）",
+        "kind": "boundary",
+        "category": "校园边界",
+        "source_id": "S1/S8",
+        "confidence": "C",
+        "floors": null,
+        "height_m": 0,
+        "business_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              110.91947592897117,
+              21.679617384056552
+            ],
+            [
+              110.92099541809844,
+              21.67966324231691
+            ],
+            [
+              110.92262927737508,
+              21.679697211398658
+            ],
+            [
+              110.92453181573278,
+              21.679787229465287
+            ]
+          ],
+          [
+            [
+              110.91985716280239,
+              21.68584901210299
+            ],
+            [
+              110.92154003785733,
+              21.685769184760886
+            ],
+            [
+              110.92299235721434,
+              21.685675769786084
+            ],
+            [
+              110.92417055129272,
+              21.685585751719454
+            ]
+          ],
+          [
+            [
+              110.92417055129272,
+              21.685585751719454
+            ],
+            [
+              110.9242268286678,
+              21.684469867384074
+            ],
+            [
+              110.9243720606035,
+              21.68243172247927
+            ],
+            [
+              110.92453181573278,
+              21.679787229465287
+            ]
+          ],
+          [
+            [
+              110.92026925841994,
+              21.682066554850493
+            ],
+            [
+              110.92186680971265,
+              21.682092031661803
+            ],
+            [
+              110.92302866519826,
+              21.682117508473112
+            ],
+            [
+              110.92399082677228,
+              21.682142985284422
+            ]
+          ],
+          [
+            [
+              110.92036002837975,
+              21.683450794931673
+            ],
+            [
+              110.92186680971265,
+              21.683501748554292
+            ],
+            [
+              110.92302866519826,
+              21.68353571763604
+            ],
+            [
+              110.92380928685266,
+              21.683569686717785
+            ]
+          ],
+          [
+            [
+              110.92017848846012,
+              21.685191710371193
+            ],
+            [
+              110.92154003785733,
+              21.68514924901901
+            ],
+            [
+              110.92302866519826,
+              21.685106787666825
+            ],
+            [
+              110.92399082677228,
+              21.685081310855516
+            ]
+          ],
+          [
+            [
+              110.92302866519826,
+              21.68447835965451
+            ],
+            [
+              110.92353697697322,
+              21.684486851924948
+            ],
+            [
+              110.92429944463565,
+              21.684495344195383
+            ]
+          ],
+          [
+            [
+              110.92188496370461,
+              21.68514924901901
+            ],
+            [
+              110.92188496370461,
+              21.683501748554292
+            ],
+            [
+              110.92188496370461,
+              21.682092031661803
+            ],
+            [
+              110.92188496370461,
+              21.680563422983198
+            ]
+          ],
+          [
+            [
+              110.92302866519826,
+              21.685047341773767
+            ],
+            [
+              110.92302866519826,
+              21.682601567888003
+            ],
+            [
+              110.92313758915004,
+              21.68217695436617
+            ]
+          ],
+          [
+            [
+              110.92085018616274,
+              21.682261877070534
+            ],
+            [
+              110.92074126221097,
+              21.681412650026868
+            ],
+            [
+              110.92054156829937,
+              21.680563422983198
+            ],
+            [
+              110.92046895233152,
+              21.680138809461365
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "campus-roads",
+        "name": "校园主干道（示意）",
+        "kind": "road",
+        "category": "道路",
+        "source_id": "S1",
+        "confidence": "C",
+        "floors": null,
+        "height_m": 0,
+        "business_id": null
+      }
+    }
+  ]
+}

@@ -17,3 +17,5 @@ playwright-report/
 test-results/
 .runtime/
 *.log
+
+data/campus/raw/

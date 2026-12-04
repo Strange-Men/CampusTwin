@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Button, Select, Spin } from "antd";
 import type { GuidePlan } from "../api/client";
-import { useCampus } from "../state/campus";
+import { useCampus, type CameraPresetView } from "../state/campus";
 import { statusColors, statusLabels } from "../design";
 const Scene = lazy(() =>
   import("./CampusScene").then((m) => ({ default: m.CampusScene })),
@@ -37,7 +37,7 @@ export function ScenePanel({
           <i className="live-dot" />
           CAMPUS DIGITAL TWIN
         </span>
-        <small>可交互示意校园</small>
+        <small>示意复刻 · 非测绘成果</small>
       </div>
       <Suspense
         fallback={
@@ -65,13 +65,15 @@ export function ScenePanel({
           value={view === "focus" || view === "tour" ? "focus" : view}
           onChange={(v) => {
             if (v === "focus") focus();
-            else if (v === "overview" || v === "top" || v === "east")
-              setView(v);
+            else setView(v as "overview" | "top" | "east" | CameraPresetView);
           }}
           options={[
             { value: "overview", label: "校园全景" },
             { value: "top", label: "俯瞰视角" },
             { value: "east", label: "东侧视角" },
+            { value: "south-axis", label: "南门轴线" },
+            { value: "library-westlake", label: "图书馆—西湖" },
+            { value: "track-east-dorm", label: "田径场—东区宿舍" },
             { value: "focus", label: "选中建筑" },
           ]}
         />
@@ -99,7 +101,7 @@ export function ScenePanel({
         ))}
       </div>
       <div className="scene-coordinate">
-        N ↑<small>示意坐标 · 非测绘模型</small>
+        N ↑<small>展示级示意复刻 · 非测绘成果</small>
       </div>
       <div className="scene-help">
         拖动旋转 · 滚轮缩放 · 右键平移 · 方向键操作

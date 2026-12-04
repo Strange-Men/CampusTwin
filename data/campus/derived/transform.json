@@ -1,0 +1,97 @@
+{
+  "disclaimer": "展示级示意复刻，非测绘成果",
+  "source_image": "data/campus/raw/plan/guandu-plan-2020-p2.jpg",
+  "pixel_space": [
+    4111,
+    4394
+  ],
+  "scale_m_per_px": 0.187805,
+  "origin_px": [
+    2017.0,
+    2022.5
+  ],
+  "rotation_deg": 0.0,
+  "axes": {
+    "+X": "东",
+    "+Y": "上",
+    "+Z": "南",
+    "unit": "米"
+  },
+  "method": "从2020官方平面图逐点描图；以校区约500亩面积标定比例尺，以北为上（旋转0°）",
+  "control_points": [
+    {
+      "id": "south-gate",
+      "name": "南门",
+      "pixel": [
+        2368.5,
+        3932.5
+      ],
+      "meter": [
+        66.01,
+        358.71
+      ]
+    },
+    {
+      "id": "east-gate",
+      "name": "东门",
+      "pixel": [
+        3340.0,
+        860.0
+      ],
+      "meter": [
+        248.47,
+        -218.32
+      ]
+    },
+    {
+      "id": "west-gate",
+      "name": "西门",
+      "pixel": [
+        1220.0,
+        3280.0
+      ],
+      "meter": [
+        -149.68,
+        236.16
+      ]
+    },
+    {
+      "id": "bld-library",
+      "name": "图书馆",
+      "pixel": [
+        1736.5,
+        2618.0
+      ],
+      "meter": [
+        -52.68,
+        111.84
+      ]
+    },
+    {
+      "id": "track",
+      "name": "田径场",
+      "pixel": [
+        1442.0,
+        1216.0
+      ],
+      "meter": [
+        -107.99,
+        -151.46
+      ]
+    }
+  ],
+  "checks": {
+    "site_area_target_m2": 333333.0,
+    "site_area_measured_m2": 333333.0,
+    "site_area_residual_pct": 0.0,
+    "track_area_target_m2": 14619.0,
+    "track_area_measured_m2": 14888.0,
+    "track_area_residual_pct": 1.84
+  },
+  "anchor_wgs84": {
+    "lat": 21.67949,
+    "lon": 110.922573,
+    "feature": "south-gate"
+  },
+  "residual_note": "控制点为同一描图源的自洽配准，不构成测绘精度；残差仅为比例校验。"
+}

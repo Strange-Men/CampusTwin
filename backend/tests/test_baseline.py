@@ -32,6 +32,14 @@ def test_health_building_and_overview_are_backed_by_seed(client: TestClient, db:
     assert health.json()["data"]["revision"] == "0005"
     buildings = client.get("/api/v1/buildings").json()["data"]
     assert len(buildings) == db.scalar(select(func.count()).select_from(Building)) == 6
+    assert {b["id"]: b["name"] for b in buildings} == {
+        "bld-library": "图书馆",
+        "bld-teaching": "第一教学楼",
+        "bld-lab": "学科实验楼",
+        "bld-sports": "体育馆",
+        "bld-canteen": "第一食堂",
+        "bld-dorm": "学生宿舍一区",
+    }
     library = client.get("/api/v1/buildings/bld-library")
     assert library.json()["data"]["name"] == "图书馆"
     assert library.json()["data"]["occupancy"] == db.get(Building, "bld-library").occupancy
@@ -146,7 +154,7 @@ def test_migration_matches_models_and_roundtrips(db: Session) -> None:
 
 def test_openapi_is_available(client: TestClient) -> None:
     schema = client.get("/openapi.json").json()
-    assert schema["info"]["version"] == "0.7.0"
+    assert schema["info"]["version"] == "0.8.0"
     assert "/api/v1/buildings/{object_id}" in schema["paths"]
     validation_schema = schema["paths"]["/api/v1/telemetry"]["post"]["responses"]["422"]
     assert validation_schema["content"]["application/json"]["schema"]["$ref"].endswith(

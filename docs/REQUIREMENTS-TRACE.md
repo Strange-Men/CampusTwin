@@ -39,3 +39,15 @@ M5最终复核：五份原件已重新提取读取，六模块、统一适配/�
 | 访客只读、管理员会话、写鉴权、Origin/限流/重置确认          | api/access.py、api/auth.py、services/auth.py、repositories/auth.py、migration 0005；test_access、前端auth/adminClient/snapshotConnection | 本地已实现并通过：SQLite111+2、PG113、Vitest36、Playwright20；公网云验收已验证访客只读、管理员写、恶意Origin 403与未登录401                                                               |
 | 免费容量、租约、SSE与暂停零轮询                             | services/capacity.py、infrastructure/streams.py、simulator_worker.py；test_access、test_bootstrap                                        | 本地容量/租约/SSE/暂停测试通过；真实18.5分钟空闲后Neon计算节点inactive，冷启动28.02秒后health 0.69秒就绪，数据保留                                                                        |
 | Pages/Render公网六模块、鉴权、免费保护、冷启动/持久化及截图 | CLOUD-DEPLOYMENT、M6-REPORT、playwright.cloud.config.ts、tests/cloud                                                                     | ACCEPTED：Pages `campustwin-4t8.pages.dev` → Render `campustwin-api.onrender.com` → Neon；公网六场景49.4秒通过，restart/redeploy与休眠唤醒持久化、六张1920×1080原图见screenshots/cloud-m6 |
+
+## M7 校园示意复刻追踪（不替换 D01—D06）
+
+| 需求                       | 实现 / 验证位置                                                    | 证据状态                                                |
+| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
+| 公开资料落盘与来源记录     | data/campus/sources.json（12 项，含 1 项 444 拒绝、2 项部分获取）  | 已下载并记录状态；原始图片只在忽略的 raw/ 目录          |
+| 可复现底图与比例校验       | scripts/build-campus-layout.py、data/campus/derived/transform.json | 校区面积残差 0.00%、田径场面积 +1.84%；脚本内置几何校验 |
+| 至少 25 个建筑 footprint   | campus.geojson 39 个要素、buildings.csv 33 行                      | 建成 30 个建筑体块 + 3 门 + 2 湖 + 1 泳池 + 3 球场      |
+| 六栋业务建筑真实名称与位置 | seed.py BUILDINGS、campus-layout.json                              | D01 仍 6 栋；后端 test_baseline/test_emergencies 覆盖   |
+| 导航重排且不穿建筑/湖      | seed.py NAV_NODES/NAV_LINKS、build-campus-layout.py 校验           | 20 节点、46 边、3 集合点；图书馆到三门可达且不穿建筑    |
+| 示意图层标识与来源入口     | ReplicaNotes.tsx、ScenePanel.tsx、App.tsx                          | 页头“示意复刻/复刻说明/帮助”，场景标注非测绘成果        |
+| 相机预设                   | CameraRig.tsx、state/campus.ts、campus-layout.json                 | 三预设接入既有视角选择与中断逻辑                        |
