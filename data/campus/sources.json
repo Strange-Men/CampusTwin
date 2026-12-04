@@ -1,0 +1,133 @@
+{
+  "campus": "广东石油化工学院官渡校区",
+  "purpose": "M7 校园示意复刻的公开资料清单；原始文件只在本机 data/campus/raw/ 参考，不进入 git 与构建产物。",
+  "retrieved_at": "2026-12-04T11:10:00+08:00",
+  "disclaimer": "展示级示意复刻，非测绘成果",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.gdupt.edu.cn/info/1026/23185.htm",
+      "title": "官渡校区平面图（2020）",
+      "kind": "official-plan",
+      "license_note": "学校官网公开图片，仅作本地判读参考，不随仓库分发",
+      "used_for": "主拓扑来源：建筑相对位置、道路、水体、校门",
+      "local_path": "data/campus/raw/plan/guandu-plan-2020-p1.jpg;data/campus/raw/plan/guandu-plan-2020-p2.jpg",
+      "status": "fetched"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.gdupt.edu.cn/info/1026/23186.htm",
+      "title": "官渡校区导视图",
+      "kind": "official-guide-map",
+      "license_note": "学校官网公开图片，仅作本地判读参考",
+      "used_for": "校门与主要节点交叉核对",
+      "local_path": "data/campus/raw/plan/guandu-guide-p1.jpg;data/campus/raw/plan/guandu-guide-p2.jpg",
+      "status": "fetched"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.gdupt.edu.cn/xxjj/xyfg1/4.htm",
+      "title": "校园风光（含官渡校区航拍与全景）",
+      "kind": "official-photo-gallery",
+      "license_note": "学校官网公开图片，仅作本地判读参考",
+      "used_for": "建筑体量与朝向辅助判读；本地参考图 20 张",
+      "local_path": "data/campus/raw/photo/",
+      "status": "fetched"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.720yun.com/vr/bb8jzOkksy7",
+      "title": "官渡校区 VR 全景",
+      "kind": "vr-panorama",
+      "license_note": "第三方全景平台页面；未批量抓取瓦片，未再分发画面",
+      "used_for": "主要节点朝向参考（仅页面元数据，未截取节点画面）",
+      "local_path": "data/campus/raw/720yun-vr.html",
+      "status": "partial"
+    },
+    {
+      "id": "S5",
+      "url": "http://static.nfapp.southcn.com/content/202306/27/c7835577.html",
+      "title": "南方+ 官渡校区航拍",
+      "kind": "news-aerial",
+      "license_note": "媒体报道公开图片，带水印；仅作本地判读参考",
+      "used_for": "南门轴线与建筑高度辅助判读",
+      "local_path": "data/campus/raw/aerial/",
+      "status": "fetched"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.gdupt.edu.cn/yjsb/info/1059/2505.htm",
+      "title": "2024 研考手绘地图",
+      "kind": "hand-drawn-map",
+      "license_note": "学校官网公开页面，仅作本地判读参考",
+      "used_for": "建筑名称交叉核对",
+      "local_path": "data/campus/raw/www.gdupt.edu.cn_yjsb_info_1059_2505.htm.html",
+      "status": "fetched"
+    },
+    {
+      "id": "S7",
+      "url": "https://m.gengsan.com/gaokao/2338042.html",
+      "title": "2022 新生手绘地图",
+      "kind": "third-party-map",
+      "license_note": "第三方站点，拒绝访问本身即说明不可用于再分发",
+      "used_for": "未使用",
+      "local_path": "",
+      "status": "blocked-http-444"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.gdupt.edu.cn/zcjy/info/1028/2573.htm",
+      "title": "校区占地面积（官渡校区约 500 亩）",
+      "kind": "official-text",
+      "license_note": "学校官网公开文本，引用事实数据",
+      "used_for": "比例尺标定 333,333 平方米",
+      "local_path": "data/campus/raw/www.gdupt.edu.cn_zcjy_info_1028_2573.htm.html",
+      "status": "fetched"
+    },
+    {
+      "id": "S9",
+      "url": "https://site.gdupt.edu.cn/tiyuxi/info/1055/3081.htm",
+      "title": "官渡校区体育场地面积（田径场 14,619 平方米）",
+      "kind": "official-text",
+      "license_note": "学校官网公开文本，引用事实数据",
+      "used_for": "比例尺交叉校验（实测 +1.84%）",
+      "local_path": "data/campus/raw/site.gdupt.edu.cn_tiyuxi_info_1055_3081.htm.html",
+      "status": "fetched"
+    },
+    {
+      "id": "S10",
+      "url": "https://lib.gdupt.edu.cn/bggk.htm",
+      "title": "图书馆（档案馆）概况（官渡校区图书馆约 2 万平方米）",
+      "kind": "official-text",
+      "license_note": "学校官网公开文本，引用事实数据",
+      "used_for": "图书馆体量交叉校验",
+      "local_path": "data/campus/raw/lib.gdupt.edu.cn_bggk.htm.html",
+      "status": "fetched"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.gdupt.edu.cn/houqinbu/info/1073/5651.htm",
+      "title": "电梯维保楼栋表",
+      "kind": "official-notice",
+      "license_note": "学校官网公开页面；PDF 附件未解析",
+      "used_for": "楼栋名称参考（仅页面正文）",
+      "local_path": "data/campus/raw/www.gdupt.edu.cn_houqinbu_info_1073_5651.htm.html",
+      "status": "partial"
+    },
+    {
+      "id": "S12",
+      "url": "https://ditu.amap.com/place/B029C02S98",
+      "title": "高德地图官渡校区 POI",
+      "kind": "map-poi",
+      "license_note": "地图平台 POI 坐标，仅作锚点参考；未抓取地图瓦片",
+      "used_for": "WGS84 锚点 21.679490, 110.922573（南门附近）",
+      "local_path": "",
+      "status": "fetched-metadata"
+    }
+  ],
+  "not_found": [
+    "校医院：公开平面图与导视图均未标注，未建模，不做推测放置。",
+    "排球场/网球场：官方平面图只标注“篮球场”“运动场”，未单独标注，未单独描图。",
+    "西城校区、光华校区：不在 M7 范围。"
+  ]
+}
