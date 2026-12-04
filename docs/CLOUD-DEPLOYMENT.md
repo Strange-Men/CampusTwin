@@ -1,13 +1,13 @@
 # CampusTwin 免费云部署
 
-状态：**ACCEPTED（2026-12-03 真实公网验收通过）**。公开演示为 Cloudflare Pages `campustwin-4t8.pages.dev` 直连 Render `campustwin-api.onrender.com`，数据库为 Neon Free。仅创建本项目三个 Free 资源；无付款方式、无自定义域名、无 Pages Functions、无保活 Ping。复现证据与遗留边界见下文和 [M6 报告](M6-REPORT.md)。
+状态：**M7 已上线（2026-12-04）**。`main` 为唯一发布分支，当前 `ec214ee` / `v0.8.0`；公开演示为 Cloudflare Pages `campustwin-4t8.pages.dev` 直连 Render `campustwin-api.onrender.com`，数据库为 Neon Free。仅创建本项目三个 Free 资源；无付款方式、无自定义域名、无 Pages Functions、无保活 Ping。M6 历史验收见 [M6 报告](M6-REPORT.md)，M7 数据与精度见 [M7 报告](M7-REPORT.md)。
 
-## 实际部署与验收（2026-12-03）
+## 实际部署与验收（M6 2026-12-03；M7 生产切换 2026-12-04）
 
 | 资源             | 标识与配置                                                                                                                                                                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Cloudflare Pages | 项目 `campustwin`，生产分支 `codex/m6-cloud-deployment`，提交 `5dc101b`，域名 `https://campustwin-4t8.pages.dev`；构建 `pnpm install --frozen-lockfile && pnpm build:cloud`，输出 `frontend/dist`，Node 22.22.0 / pnpm 11.25.0，构建变量 `VITE_API_BASE_URL=https://campustwin-api.onrender.com`；无根404.html、无 Functions。 |
-| Render           | 服务 `campustwin-api`（`srv-dc8j2mui0phs73crsqe0`），Blueprint `campustwin`，Free/Oregon/Docker/单实例，存活探针 `/api/v1/live`，自动部署关闭；私密变量为 Neon 池化运行 URL、直接迁移 URL、管理员密码与会话密钥，公开变量 `CAMPUS_ADMIN_USERNAME` 与 `CAMPUS_CORS_ORIGINS=["https://campustwin-4t8.pages.dev"]`。              |
+| Cloudflare Pages | 项目 `campustwin`，生产分支 **`main`**，当前提交 `ec214ee`，生产部署 `9d5991d4-cf0f-4d0e-a096-b9a6375e069b`，域名 `https://campustwin-4t8.pages.dev`；构建 `pnpm install --frozen-lockfile && pnpm build:cloud`，输出 `frontend/dist`，Node 22.22.0 / pnpm 11.25.0，构建变量 `VITE_API_BASE_URL=https://campustwin-api.onrender.com`；无根404.html、无 Functions。 |
+| Render           | 服务 `campustwin-api`（`srv-dc8j2mui0phs73crsqe0`），Blueprint `campustwin`，Free/Oregon/Docker/单实例，存活探针 `/api/v1/live`，自动部署关闭；已切分支 `main`，M7 手动部署 `dep-dc97ma3rjlhs73bgmrqg` 成功（41.1 秒）。私密变量为 Neon 池化运行 URL、直接迁移 URL、管理员密码与会话密钥，公开变量 `CAMPUS_ADMIN_USERNAME` 与 `CAMPUS_CORS_ORIGINS=["https://campustwin-4t8.pages.dev"]`。              |
 | Neon             | 项目 `campustwin`，分支 `production`，数据库 `neondb`，AWS US West 2，Free 计划，实际版本 PostgreSQL 18.7；运行用 `-pooler` 连接、Alembic 用直接连接，均 `sslmode=require&channel_binding=require`。连接串只存在于 Render 私密变量和本地被忽略的 `.private/cloud.env`，未入库、未写入日志。                                    |
 
 公网验收证据：
@@ -24,6 +24,15 @@
 | 公网原图         | 六张 1920×1080 PNG（D01—D06）已逐张查看，三维、业务面板、SSE 与访客只读标识完整；见 [cloud-m6 截图说明](screenshots/cloud-m6/README.md)。                                                                                     |
 
 边界与遗留：限流是单进程内存窗口，仅适用于当前单个 Render 实例；Render 免费实例休眠、Neon 自动暂停和 Free 额度均由平台策略决定，额度耗尽时接受暂停而不付费扩容；未创建自定义域名、Pages Functions、保活 Ping 或任何付费资源，也未改动工作区中其他项目。Render 账单页显示 Hobby 计划、`No card on file` 与免费实例小时 0.55/750，未产生费用。
+
+### M7 生产切换（2026-12-04）
+
+- `main` 已合并 M6 `bdfc435`、M7 `ec214ee` 并推送；标签 `v0.7.0`、`v0.8.0` 均已推送。
+- Cloudflare Pages 生产分支由 `codex/m6-cloud-deployment` 改为 `main`；生产部署 `9d5991d4` 构建成功（2 分 41 秒，`ec214ee`），生产域名为 `https://campustwin-4t8.pages.dev`。
+- Render 服务由 `codex/m6-cloud-deployment` 改为 `main`，手动部署 `ec214ee` 成功（41.1 秒），health 返回 `status=ok`、`revision=0005`。
+- 生产库原为 M6 数据：6 栋建筑仍为旧名称/旧坐标，导航图为 20 节点、92 条有向边。已执行一次性数据校正（保留 occupancy、告警、遥测与历史记录）：6 栋建筑改名定位；20 个导航节点校正；删除 46 条旧边；最终 20 节点、46 条有向边、3 条不可通行边；设备名称同步新楼名。
+- 公网 `/api/v1/buildings` 已返回“图书馆、第一教学楼、学科实验楼、体育馆、第一食堂、学生宿舍一区”；`/api/v1/navigation` 为 20/46。生产页面头部 `复刻说明`、`示意复刻` 与 6 栋业务建筑 M7 布局可见。
+- 本次未重新执行完整公网六场景 Playwright；M7 的本地门禁、Compose 与远程 CI 证据见 [M7 报告](M7-REPORT.md)。登录入口为生产域名页头右上角“管理员登录”，账号密码只存放在本地 `.private/cloud.env` 与 Render 环境变量，不在前端或仓库中。
 
 ## 已核实的实施选择
 
@@ -100,6 +109,6 @@ Render探针设为 **/api/v1/live**，只验证应用进程，不访问数据库
 
 限流为单进程内存窗口，单实例Render下有效；忽略`X-Forwarded-For`等代理头，按平台看到的来源地址计数。扩容多实例前必须改为共享存储，否则各实例独立计数。
 
-render.yaml固定Free、单实例、Oregon、Dockerfile与存活探针，自动部署关闭以免半成品上线。部署时仅在新建CampusTwin项目中创建资源；先核对同名资源归属，不能让蓝图绑定未知既有服务。最终合并后将本项目服务切至main并手动部署指定提交。配置来源：[官方蓝图规范](https://render.com/docs/blueprint-spec)、[官方JSON Schema](https://render.com/schema/render.yaml.json)、[Web Service端口要求](https://render.com/docs/web-services)。这些配置通过不等同于Render公网验收。
+render.yaml固定Free、单实例、Oregon、Dockerfile与存活探针，自动部署关闭以免半成品上线。部署时仅在新建CampusTwin项目中创建资源；先核对同名资源归属，不能让蓝图绑定未知既有服务。已于2026-12-04将Pages生产分支和Render服务切至main并手动部署`ec214ee`。配置来源：[官方蓝图规范](https://render.com/docs/blueprint-spec)、[官方JSON Schema](https://render.com/schema/render.yaml.json)、[Web Service端口要求](https://render.com/docs/web-services)。这些配置通过不等同于Render公网验收。
 
 管理员会话、写保护与免费容量保护已随 M6.5 上线并完成公网验收。日常运维：Render 控制台执行 Restart service 或 Deploy latest commit；Neon 控制台查看计算节点与连接；Pages 对生产分支自动构建，合并 main 后需把生产分支切至 main 并重新部署。排障先看 `/api/v1/live`（仅进程）再看 `/api/v1/health`（数据库与迁移），两者均 200 才代表可用；回滚使用 Render 上一成功部署或 Neon 分支历史，重置仅通过带管理员会话的 API 并携带 `X-Campus-Confirm: reset`。

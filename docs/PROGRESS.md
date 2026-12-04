@@ -2,7 +2,9 @@
 
 M5 已封板：main/v0.6.0=772abe31d58b416f69aca8685d902138429172d7，[合并后完整CI46861326120](https://github.com/Strange-Men/CampusTwin/actions/runs/46861326120) 全部通过，PR#6已合并。
 
-**当前 M7：本地门禁通过，PR 待审查（2026-12-04）**，开发分支 `codex/m7-campus-replica`，基线 `codex/m6-cloud-deployment` HEAD 15a6924（M6 尚未合并入 main，PR #7 open）。M7 只做数据、场景、导航坐标与文档，不新增表、不改已交付迁移：新增 `data/campus/`（sources.json、campus.geojson、buildings.csv、transform.json）与 `frontend/public/campus/campus-layout.json`，三维新增 CampusBase/StaticBuilding/CampusLabels 与三个相机预设；六栋业务建筑改用真实名称与按底图更新的位置体量，D01 仍为 6 栋；室外导航图重排为 20 节点、46 条有向边（3 个集合点）。所有界面与文档标注“展示级示意复刻，非测绘成果”。本地 `python scripts/manage.py check` 退出码0（Ruff/格式、mypy 45文件、pytest 113通过+2项PG专属跳过、lifecycle 6、ESLint、tsc、Vitest 36、生产构建、Prettier、Playwright 20），`openapi --test` 退出码0，`git diff --check` 无空白错误；verify-runtime 全项 true（本机 40 次串行快照 p50 16.85 ms、p95 58.74 ms，非生产压测），verify-compose 退出码0（Compose 生产栈 baseline 20 节点/46 边、重启/卷持久化与生产浏览器回归通过）。未做 GPU 帧率基准，未宣称测绘精度。PR #8 已创建（base `codex/m6-cloud-deployment`），未合并、未打标签、未部署。详见[M7报告](M7-REPORT.md)。
+**当前 M7：已合并 main 并上线（2026-12-04）**，`main` HEAD `ec214ee`（M6 `bdfc435`、M7 `ec214ee`），标签 `v0.7.0`/`v0.8.0` 已推送。Cloudflare Pages 生产分支已切 `main`，生产部署 `9d5991d4` 成功（2分41秒）；Render 已切 `main`，手动部署 `ec214ee` 成功（41.1秒），health `revision 0005`。生产数据原为 M6：已一次性校正 6 栋建筑名称/坐标、20 个导航节点，删除 46 条旧边，最终 20 节点/46 边/3 条不可通行边，保留遥测、告警与 occupancy；公网 API 已返回 M7 名称与导航规模。公网入口 `https://campustwin-4t8.pages.dev`，页头右上角“管理员登录”。未重新跑完整公网六场景；M7 本地/Compose/CI 证据见[M7报告](M7-REPORT.md)，上线详情见[云部署说明](CLOUD-DEPLOYMENT.md)。
+
+**M8：方案冻结，未开发（2026-12-04）**。范围是全部 30 栋建筑提升到可辨识精细体量：6 栋业务楼最高 Detail、8 个地标 LOD2、其余 16 栋 LOD1.5；路网新增 30 栋入口节点并连接道路中心线，路径终点到入口，不穿建筑/双湖。只完成 [M8 方案](M8-PLAN.md)，未建分支、未改代码；需用户提供 6 栋业务楼正面照与入口位置后再启动。
 
 **M6：COMPLETED / ACCEPTED（2026-12-03 真实公网验收通过）**，开发分支 codex/m6-cloud-deployment，PR #7 待按发布流程合并。公开演示 Pages `https://campustwin-4t8.pages.dev` → Render `https://campustwin-api.onrender.com` → Neon Free（PostgreSQL 18.7）。按用户M6授权，在保留六模块和D01—D06的基础上完成Cloudflare Pages Free、Render Free和Neon Free部署与公网验收；v0.7.0由合并后的标签发布。详见[M6阶段记录](M6-REPORT.md)与[云部署说明](CLOUD-DEPLOYMENT.md)。
 

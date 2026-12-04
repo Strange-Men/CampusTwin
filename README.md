@@ -99,7 +99,7 @@ assets/              可替换模型资产契约
 
 ### M7 校园示意复刻进展
 
-M7（2026-12-04）在 `codex/m7-campus-replica` 分支开发：新增 `data/campus/derived/campus.geojson`（WGS84，含边界、道路、东湖/西湖、田径场、球场与校门）、`buildings.csv`、`transform.json` 与 `frontend/public/campus/campus-layout.json`；新增 `CampusBase`、`StaticBuilding`、`CampusLabels` 三个三维组件与“南门轴线 / 图书馆—西湖 / 田径场—东区宿舍”三个预设视角。六栋业务建筑改用真实名称与按底图更新的位置体量，D01 仍为 6 栋；室外导航图为 20 节点、46 条有向边，南门/东门/西门与集合点连通。数据来源、抓取状态与许可说明见 [sources.json](data/campus/sources.json)，复刻说明与限制见 [M7 报告](docs/M7-REPORT.md)。重新生成布局：`python scripts/build-campus-layout.py`（脚本内置几何校验，原始参考图在忽略的 `data/campus/raw/`）。
+M7（2026-12-04）已合并 `main` 并以 `v0.8.0` 上线：新增 `data/campus/derived/campus.geojson`（WGS84，含边界、道路、东湖/西湖、田径场、球场与校门）、`buildings.csv`、`transform.json` 与 `frontend/public/campus/campus-layout.json`；新增 `CampusBase`、`StaticBuilding`、`CampusLabels` 三个三维组件与“南门轴线 / 图书馆—西湖 / 田径场—东区宿舍”三个预设视角。六栋业务建筑改用真实名称与按底图更新的位置体量，D01 仍为 6 栋；室外导航图为 20 节点、46 条有向边，南门/东门/西门与集合点连通。数据来源、抓取状态与许可说明见 [sources.json](data/campus/sources.json)，复刻说明与限制见 [M7 报告](docs/M7-REPORT.md)。M8 精细建模与入口级路网只完成方案，见 [M8 方案](docs/M8-PLAN.md)，尚未开发。重新生成布局：`python scripts/build-campus-layout.py`（脚本内置几何校验，原始参考图在忽略的 `data/campus/raw/`）。
 
 ### M6 云部署进展
 

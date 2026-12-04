@@ -4,6 +4,7 @@
 - 范围：数据、场景、导航坐标与文档。不新增业务模块、不改 D01—D06 业务规则、不新增表、不改已交付迁移，迁移头仍为 `0005`。
 - 声明：本阶段产出为**展示级示意复刻，非测绘成果**，不得用于工程、导航或消防用途。
 - PR：[#8](https://github.com/Strange-Men/CampusTwin/pull/8)，base 为 `codex/m6-cloud-deployment`（M6 未合并，故不以 `main` 为 base）。
+- 生产状态（2026-12-04）：已合并 `main` `ec214ee`，标签 `v0.8.0`；Pages 生产分支与 Render 服务均已切 `main`，生产部署成功，公网 `https://campustwin-4t8.pages.dev`。生产 Neon 数据已从 M6 一次性对齐为 20 节点/46 边与 M7 六栋名称；本次未重跑完整公网六场景。
 
 ## 1. 完成项
 
