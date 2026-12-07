@@ -4,7 +4,7 @@ PR 标题：`feat(m8): detailed campus massing and entrance-level navigation`
 
 - 分支：`codex/m8-detailed-campus`（基于 `main` `79e5cac`）
 - 版本：0.9.0；无数据库 schema 变更、无 Alembic 迁移、不新增 Building 记录
-- 公网部署不在本 PR 范围；未合并 `main`
+- PR [#9](https://github.com/Strange-Men/CampusTwin/pull/9) 已合并 `main` `854b527`；标签 `v0.9.0` 已推送；公网部署见 [CLOUD-DEPLOYMENT.md](CLOUD-DEPLOYMENT.md)
 
 ### 数据口径
 
@@ -44,7 +44,7 @@ PR 标题：`feat(m8): detailed campus massing and entrance-level navigation`
 - `SceneProbe`：renderer 字符串与 30 栋/LOD/入口/标签计数只按 layout/graph/context 计算一次，`data-render-stats` 仅在变化时写入；`data-renderer` 与 30/14/16/30/12 口径不变。
 - 相机过渡至少渲染一帧中间帧，慢渲染下不直接跳站；过渡仍按 1.7s wall time 完成。
 
-修复后：完整 Playwright 24/24（含 delivery D06 与 guide D06），本地五项门禁全部通过，远程 CI [run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614)（HEAD `61bbfc8`）postgres 与 verify 均 success。
+修复后：完整 Playwright 24/24（含 delivery D06 与 guide D06），本地五项门禁全部通过，最终 push CI [run 47766845821](https://github.com/Strange-Men/CampusTwin/actions/runs/47766845821)（HEAD `63d952c`）与 PR CI [run 47772476844](https://github.com/Strange-Men/CampusTwin/actions/runs/47772476844) 的 postgres/verify 均 success。
 
 ### 测试结果
 
@@ -79,19 +79,18 @@ PR 标题：`feat(m8): detailed campus massing and entrance-level navigation`
 - `docs/screenshots/m8/performance.json`（SwiftShader 参考）
 - 说明：`docs/screenshots/m8/README.md`；完整报告：`docs/M8-REPORT.md`
 
-### 验收前置清单
+### 验收清单
 
-- [x] 远程 CI postgres/verify 均 success：[run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614)（HEAD `61bbfc8`）。
+- [x] 远程 CI postgres/verify 均 success：最终 push [run 47766845821](https://github.com/Strange-Men/CampusTwin/actions/runs/47766845821)，PR [run 47772476844](https://github.com/Strange-Men/CampusTwin/actions/runs/47772476844)（HEAD `63d952c`）。
 - [x] 本地与 CI 测试：后端 113 passed + 2 skipped、lifecycle 6、Vitest 46、Playwright 24（含 delivery D06 与 guide D06）。
-- [x] 分支 clean 并已推送；生产仍为 M7，未合并 `main`、未打 `v0.9.0`、未部署 Render/Pages。
-- [x] D05 默认起点 `nav-grid-1-0`、目标 `nav-assembly`、约 1006.4m；30 栋 / 30 入口 / 280 节点 / 584 边；探针 30/14/16/30/12 不变。
+- [x] PR #9 已创建、5/5 checks 通过；合并为 `main` `854b527`，标签 `v0.9.0` 已推送。
+- [x] Pages 与 Render 均已部署 `854b527`；生产导航 280 节点 / 584 边 / 560 可通行 / 24 静态入口。
+- [x] D05 默认起点 `nav-grid-1-0`、目标 `nav-assembly`、实测 1006.41m；30 栋 / 30 入口；探针 30/14/16/30/12 不变。
+- [x] 公网 `pnpm test:cloud` 1 passed（46.3s，访客只读、管理员写、六模块、reset）。
 - [x] 已知风险：D05 绕行为穿模校验后的必要变化；16 栋背景楼置信度 C；硬件 GPU 仅本机验证。
-- [ ] PR：本机无 GitHub CLI/认证，使用 compare 链接创建，待验收。
 
 ### 未验证项 / 风险
 
-- **PR 待创建**：本机无 GitHub CLI/认证；分支已推送，创建链接 `https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1`。
-- **未部署生产、未合并 `main`**；Production 仍为 M7。
 - 硬件 GPU 仅本机复测；未在 Render Free、其他显卡或其他机器验证。SwiftShader 14.67 fps 只作软件参考，不能宣称 30fps 达标。
 - 16 栋背景建筑多数没有单栋正面照，轮廓/入口为航拍、平面图和道路朝向推断，置信度 C。
 - 未做室内、BIM、照片级贴图、测绘级点云；建筑高度与 footprint 为公开资料近似。

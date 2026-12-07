@@ -4,7 +4,7 @@
 
 React / Three.js + FastAPI / SQLite 的模块化单体。所有数据均为模拟数据，校园模型为示意模型。
 
-0.9.0在六模块与云部署之上完成官渡校区精细示意复刻与入口级路网：30 栋建筑（6 栋业务楼最高 Detail、8 栋建筑地标 LOD2、16 栋背景 LOD1.5）、4 个场景地标、30/30 入口与 280 节点/584 边导航图。复刻为**展示级示意，非测绘成果**：外廓由学校 2020 官方平面图逐点描图，比例尺以校区约 500 亩标定、田径场 14,619㎡ 交叉校验，不用于工程/测量/消防用途。云部署与 M6 证据见 [M6 报告](docs/M6-REPORT.md)，M7 证据见 [M7 报告](docs/M7-REPORT.md)，M8 证据见 [M8 报告](docs/M8-REPORT.md)。
+0.9.0在六模块与云部署之上完成官渡校区精细示意复刻与入口级路网：30 栋建筑（6 栋业务楼最高 Detail、8 栋建筑地标 LOD2、16 栋背景 LOD1.5）、4 个场景地标、30/30 入口与 280 节点/584 边导航图。复刻为**展示级示意，非测绘成果**：外廓由学校 2020 官方平面图逐点描图，比例尺以校区约 500 亩标定、田径场 14,619㎡ 交叉校验，不用于工程/测量/消防用途。云部署与 M6 证据见 [M6 报告](docs/M6-REPORT.md)，M7 证据见 [M7 报告](docs/M7-REPORT.md)，M8 已部署生产（`main` `854b527` / `v0.9.0`，280 节点 / 584 边），证据见 [M8 报告](docs/M8-REPORT.md)。
 
 ## 首次安装
 
@@ -99,11 +99,11 @@ assets/              可替换模型资产契约
 
 ### M8 精细校园与入口级路网进展
 
-M8（2026-12-04，开发分支 `codex/m8-detailed-campus`）把 M7 的 30 个建筑体块升级为分层精细模型，并把导航终点落到入口：`data/campus/m8/buildings.json` 记录 30 栋 footprint、层数、高度、tier、立面、入口和参考 ID；`references.json` 登记 77 条公开来源（14 栋重点 ≥2 个独立来源，16 栋背景至少 1 个航拍/全景/街景来源，背景单栋正面缺失时置信度标 C）；`navigation.json` 记录路口、校门和连接关系，构建脚本把 30 个入口并入。`scripts/build-campus-layout.py` 是唯一生成器，输出 `campus-buildings.json`、`entrances.csv`、`roads.geojson`、`campus-layout.json` 和 `backend/app/data/campus-navigation.json`；`--check` 在临时目录重建并比对，漂移即失败。前端新增 `ProceduralBuilding`、`ProceduralBatch`、`EntranceLayer`、`SceneProbe`，导航统一读取 `/api/v1/navigation`，布局文件不再保存 navigation 数组。6 个业务入口 ID 保持 `nav-library`/`nav-teaching`/`nav-lab`/`nav-sports`/`nav-canteen`/`nav-dorm`，24 个静态入口为 `ent-{building_id}` 且 `building_id=null`，不新增 Building 记录、不新增数据库列、不做迁移。D05 默认起点 `nav-grid-1-0`、3 个集合点、6 条历史边 ID 与 D01—D06 规则不变；因新校验背景 footprint，默认路径绕开第二教学楼/中专楼/办公楼组，路径长度与 M7 不同。M8 未部署生产。详见 [M8 报告](docs/M8-REPORT.md)。
+M8（2026-12-07，开发分支 `codex/m8-detailed-campus`）把 M7 的 30 个建筑体块升级为分层精细模型，并把导航终点落到入口：`data/campus/m8/buildings.json` 记录 30 栋 footprint、层数、高度、tier、立面、入口和参考 ID；`references.json` 登记 77 条公开来源（14 栋重点 ≥2 个独立来源，16 栋背景至少 1 个航拍/全景/街景来源，背景单栋正面缺失时置信度标 C）；`navigation.json` 记录路口、校门和连接关系，构建脚本把 30 个入口并入。`scripts/build-campus-layout.py` 是唯一生成器，输出 `campus-buildings.json`、`entrances.csv`、`roads.geojson`、`campus-layout.json` 和 `backend/app/data/campus-navigation.json`；`--check` 在临时目录重建并比对，漂移即失败。前端新增 `ProceduralBuilding`、`ProceduralBatch`、`EntranceLayer`、`SceneProbe`，导航统一读取 `/api/v1/navigation`，布局文件不再保存 navigation 数组。6 个业务入口 ID 保持 `nav-library`/`nav-teaching`/`nav-lab`/`nav-sports`/`nav-canteen`/`nav-dorm`，24 个静态入口为 `ent-{building_id}` 且 `building_id=null`，不新增 Building 记录、不新增数据库列、不做迁移。D05 默认起点 `nav-grid-1-0`、3 个集合点、6 条历史边 ID 与 D01—D06 规则不变；因新校验背景 footprint，默认路径绕开第二教学楼/中专楼/办公楼组，路径长度与 M7 不同。M8 已合并 `main` `854b527`、标签 `v0.9.0`，Pages/Render 已部署，生产为 280 节点 / 584 边。详见 [M8 报告](docs/M8-REPORT.md)。
 
 ### M7 校园示意复刻进展（历史）
 
-M7（2026-12-04）已合并 `main` 并以 `v0.8.0` 上线：新增 `data/campus/derived/campus.geojson`（WGS84，含边界、道路、东湖/西湖、田径场、球场与校门）、`buildings.csv`、`transform.json` 与 `frontend/public/campus/campus-layout.json`；新增 `CampusBase`、`StaticBuilding`、`CampusLabels` 三个三维组件与“南门轴线 / 图书馆—西湖 / 田径场—东区宿舍”三个预设视角。六栋业务建筑改用真实名称与按底图更新的位置体量，D01 仍为 6 栋；室外导航图为 20 节点、46 条有向边，南门/东门/西门与集合点连通。数据来源、抓取状态与许可说明见 [sources.json](data/campus/sources.json)，复刻说明与限制见 [M7 报告](docs/M7-REPORT.md)。M8 已在 0.9.0 开发分支完成，见 [M8 报告](docs/M8-REPORT.md)。重新生成布局：`python scripts/build-campus-layout.py`；漂移检查：`python scripts/build-campus-layout.py --check`（脚本内置几何校验，原始参考图在忽略的 `data/campus/raw/`）。
+M7（2026-12-04）已合并 `main` 并以 `v0.8.0` 上线：新增 `data/campus/derived/campus.geojson`（WGS84，含边界、道路、东湖/西湖、田径场、球场与校门）、`buildings.csv`、`transform.json` 与 `frontend/public/campus/campus-layout.json`；新增 `CampusBase`、`StaticBuilding`、`CampusLabels` 三个三维组件与“南门轴线 / 图书馆—西湖 / 田径场—东区宿舍”三个预设视角。六栋业务建筑改用真实名称与按底图更新的位置体量，D01 仍为 6 栋；室外导航图为 20 节点、46 条有向边，南门/东门/西门与集合点连通。数据来源、抓取状态与许可说明见 [sources.json](data/campus/sources.json)，复刻说明与限制见 [M7 报告](docs/M7-REPORT.md)。M8 已合并 `main` `854b527` 并以 `v0.9.0` 上线，见 [M8 报告](docs/M8-REPORT.md)。重新生成布局：`python scripts/build-campus-layout.py`；漂移检查：`python scripts/build-campus-layout.py --check`（脚本内置几何校验，原始参考图在忽略的 `data/campus/raw/`）。
 
 ### M6 云部署进展
 

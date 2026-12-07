@@ -1,6 +1,6 @@
 # M8 精细校园建模与入口级路网报告
 
-状态：**CI 通过、PR 待验收，未部署**（M8 收口 2026-12-07）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`，已推送 `origin`。本机无 GitHub CLI/认证，按约定不伪造 PR，PR 待创建；创建链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
+状态：**已合并并部署生产（M8 收口 2026-12-07）**。合并提交 `main` `854b527`，PR [#9](https://github.com/Strange-Men/CampusTwin/pull/9)；标签 `v0.9.0` 已推送；Cloudflare Pages 生产与 Render `campustwin-api` 均已部署 `854b527`，生产 API 为 280 节点 / 584 边。PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)，生产发布与公网验收见第 9 节。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
 
 ## 1. 交付范围
 
@@ -70,7 +70,7 @@
 - `EmergencyCenter` 临时阻断通道：默认只列事件建筑入口/当前起点/目标集合点直接相邻的可通行有向边；新增“显示全部通道”开关与实时“周边 N 条 / 全部通道 M 条”；Select 可搜索，已选 ID 不因过滤丢失；切换事件建筑清空并提示。纯函数 `frontend/src/emergency/blockedEdges.ts` + 单测，e2e 覆盖远端边默认不出现、showAll 后可检索、D05 触发/重跑传递 blocked_edge_ids、切楼清空。
 
 - `CampusLabels`：6 业务（API）+ 8 建筑地标 + 4 场景地标，共 18 个主标签，无重复；`SceneProbe` 输出建筑/入口/LOD 计数与 renderer 统计。
-- 入口视角：相机以入口为靶点，向建筑外侧 30m、侧偏 8m、高 14m 取景；树木散布避开入口 9m 半径。
+- 入口视角：相机以入口为靶点，向建筑外侧 34m、侧偏 12m、高 18m 取景；树木散布避开入口 9m 半径。
 
 ### 4.1 硬件 GPU 复测（生产构建预览）
 
@@ -120,7 +120,7 @@
 | 前端 `vitest run`                               | 46 passed（新增 blockedEdges 5 项）                                                                                                                                                         |
 | Playwright                                      | 24 passed（新增 M8 2 项 + 临时阻断过滤 2 项 + 本轮 delivery D06 与 guide D06）                                                                                                              |
 
-2026-12-07 收口复跑使用冻结 Node 22.22.0：`build-campus-layout.py --check`、`manage.py check`、`openapi --test`、`verify-runtime`、`verify-compose` 均通过；远程 CI [run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614)（HEAD `61bbfc8`）的 postgres 与 verify 两个 job 均 success。
+2026-12-07 收口复跑使用冻结 Node 22.22.0：`build-campus-layout.py --check`、`manage.py check`、`openapi --test`、`verify-runtime`、`verify-compose` 均通过；最终 push CI [run 47766845821](https://github.com/Strange-Men/CampusTwin/actions/runs/47766845821)（HEAD `63d952c`）的 postgres 与 verify 两个 job 均 success。PR #9 创建后的 pull_request CI [run 47772476844](https://github.com/Strange-Men/CampusTwin/actions/runs/47772476844)（HEAD `63d952c`）同样两个 job 成功、5/5 checks 通过；PR 在检查通过后合并为 `854b527`。
 
 新增测试：
 
@@ -140,14 +140,15 @@
 - `docs/screenshots/m8/03-emergency-route-1920.png`：D05 默认路径与风险快照。
 - `docs/screenshots/m8/04-replica-notes-1920.png`：M8 复刻说明与来源表。
 - `docs/screenshots/m8/05-emergency-blocked-filter-1920.png`：临时阻断通道默认“周边通道 8 条 / 全部通道 560 条”与本地通道列表。
+- `docs/screenshots/m8/07-production-overview.png`：生产 `campustwin-4t8.pages.dev` 的 M8 总览实拍（1270×932，30 栋静态建筑与业务面板）。
 - `docs/screenshots/m8/performance-gpu.json`：本机 AMD Radeon D3D11、生产构建预览 60.67 fps 证据。
 - `docs/screenshots/m8/performance.json`：SwiftShader 软件参考（status=unverified）。
 - `frontend/public/campus/m8-overview.png`：复刻说明弹窗使用的 M8 总览图。
 - 说明见 [screenshots/m8/README.md](screenshots/m8/README.md)。
 
-## 7. 未完成、未验证与风险
+## 7. 发布状态、未验证与风险
 
-- **未部署生产、未合并 `main`**；分支已推送，PR 待创建（本机无 GitHub CLI/认证）。2026-12-07 收口修复 HEAD `61bbfc8` 的远程 CI [run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614) postgres 与 verify 均 success，完整 Playwright 24/24。历史提交 `5255120`、`20d971e`、`8bf941d`、`6019d1e` 的通过记录保留（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)、[run 47348744924](https://github.com/Strange-Men/CampusTwin/actions/runs/47348744924)、[run 47349264629](https://github.com/Strange-Men/CampusTwin/actions/runs/47349264629)）。
+- **生产已发布**：PR #9 合并为 `main` `854b527`，标签 `v0.9.0` 已推送；Cloudflare Pages 生产与 Render 均部署 `854b527`。生产 `/api/v1/navigation` 为 280 节点 / 584 边（560 可通行），30 栋静态建筑、24 个静态入口、6 个业务入口；`/api/v1/guide` 为 6 站；D05 默认路径实测 1006.41m。发布前最终 push CI [run 47766845821](https://github.com/Strange-Men/CampusTwin/actions/runs/47766845821)（HEAD `63d952c`）与 PR CI [run 47772476844](https://github.com/Strange-Men/CampusTwin/actions/runs/47772476844) 均通过。历史提交 `5255120`、`20d971e`、`8bf941d`、`6019d1e` 的通过记录保留（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)、[run 47348744924](https://github.com/Strange-Men/CampusTwin/actions/runs/47348744924)、[run 47349264629](https://github.com/Strange-Men/CampusTwin/actions/runs/47349264629)）。
 - **硬件 GPU 仅在本机复测**：AMD Radeon D3D11、生产构建预览 60.67 fps；未在 Render Free、其他显卡或其他机器验证。SwiftShader 14.67 fps 只作软件参考（status=unverified），不能外推。
 - **16 栋背景建筑**多数没有单栋正面照，轮廓/入口为航拍、平面图和道路朝向推断，置信度 C；不得把推断写成实测。
 - 参考图只登记公开 URL，不随仓库分发；公开图片版权与来源稳定性仍需在结题材料中保留声明。
@@ -155,14 +156,31 @@
 - D05 默认路径因新增 30 栋穿模校验而绕行，长度从 664.8m 变为约 1006.4m；规则、默认起点/集合点和历史边 ID 未变。
 - 已交付迁移 0001—0005 未改写；M8 无 schema 变更，因此没有新增迁移。
 
-## 8. 验收前置清单（2026-12-07）
+## 8. 验收清单（2026-12-07）
 
-- [x] 远程 CI 两个 job 绿：postgres success、verify success，[run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614)（HEAD `61bbfc8`）。
-- [ ] PR：本机无 GitHub CLI/认证，未创建；compare 链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，待验收阶段创建。
-- [x] 分支 clean 且已推送 `origin/codex/m8-detailed-campus`。
+- [x] 远程 CI 两个 job 绿：最终 push run [47766845821](https://github.com/Strange-Men/CampusTwin/actions/runs/47766845821)（HEAD `63d952c`），PR run [47772476844](https://github.com/Strange-Men/CampusTwin/actions/runs/47772476844)，postgres/verify 均 success。
+- [x] PR [#9](https://github.com/Strange-Men/CampusTwin/pull/9) 已创建、5/5 checks 通过并合并为 `main` `854b527`。
+- [x] 分支 clean 且已推送；标签 `v0.9.0` 已推送。
 - [x] 测试数字：后端 `pytest -q` 113 passed + 2 skipped、lifecycle 6、Vitest 46、Playwright 24（含 delivery D06 与 guide D06）。
-- [x] 生产仍为 M7；未合并 `main`、未打 `v0.9.0`、未部署。
-- [x] D05 默认起点 `nav-grid-1-0`、目标 `nav-assembly`、示意路径约 1006.4m。
-- [x] 30 栋 / 30 入口 / 280 节点 / 584 边。
+- [x] 生产已部署：Pages 与 Render 均为 `854b527`；`/api/v1/health` 为 ok/ready/revision 0005。
+- [x] 生产导航：280 节点 / 584 边 / 560 可通行 / 24 静态入口；`/api/v1/guide` 6 站。
+- [x] D05 默认起点 `nav-grid-1-0`、目标 `nav-assembly`、实测路径 1006.41m。
+- [x] 公网验收：`pnpm test:cloud` 1 passed（46.3s，访客只读、管理员写、六模块、重置）。
 - [x] 已知 C 置信度来源：16 栋背景楼无单栋正面照，轮廓与入口由航拍、2020 官方平面图和同类型立面推断，置信度 C。
 - [x] 性能证据边界：本机 AMD Radeon D3D11 60.67 fps；CI 使用 SwiftShader 仅作软件参考，不设 fps 硬断言。
+
+## 9. 生产发布与公网验收（2026-12-07）
+
+| 项目             | 结果                                                                                                                                                 |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 合并             | PR [#9](https://github.com/Strange-Men/CampusTwin/pull/9) 16 commits 合并为 `main` `854b527`                                                         |
+| 标签             | `v0.9.0` 注释标签已推送，指向 `854b527`                                                                                                              |
+| Cloudflare Pages | 生产分支 `main` 自动部署 `854b527`；`https://campustwin-4t8.pages.dev` 返回 200，生产 `EmergencyCenter` 分包包含“临时阻断通道 / 显示全部通道”M8 逻辑 |
+| Render           | 手动部署 `dep-dcb6rd40916s73dv91r0` 成功（38.8s），SOURCE `854b527`；启动继续执行 `alembic upgrade head` 与非破坏 Seed，无 schema 变更               |
+| 生产健康         | `/api/v1/health` → `status=ok`、`database=ready`、`revision=0005`、`source=simulator`                                                                |
+| 生产导航         | `/api/v1/navigation` → 280 节点 / 584 边 / 560 可通行 / 24 个 `ent-*` 静态入口                                                                       |
+| 导览             | `/api/v1/guide` → 6 站，站点节点为 `nav-library`、`nav-teaching`、`nav-lab`、`nav-sports`、`nav-canteen`、`nav-dorm`                                 |
+| D05              | 管理员触发 D05：`outcome=reachable`，路径 1006.41m，9 个节点；随后重置，`/api/v1/emergencies` 为 0                                                   |
+| 公网验收         | `pnpm test:cloud` 生产 Pages/API：1 passed（46.3s）；覆盖访客只读、管理员写、六模块与 reset                                                          |
+
+生产数据口径：M7 的 20 节点 / 46 边是 M8 本地导航集的子集；Render 启动 Seed 增量补齐 260 节点与 538 条边，没有删除或重写 M7 生产记录。M8 仍不新增 Building、不做 Alembic 迁移，0001—0005 未改写。D05 的 664.8m → 1006.41m 是 30 栋 footprint 穿模校验后的必要绕行，规则、默认起点、集合点与历史边 ID 未变。

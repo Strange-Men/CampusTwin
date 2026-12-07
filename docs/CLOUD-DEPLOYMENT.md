@@ -1,14 +1,14 @@
 # CampusTwin 免费云部署
 
-状态：**M7 已上线（2026-12-04）**。`main` 为唯一发布分支，当前 `ec214ee` / `v0.8.0`；公开演示为 Cloudflare Pages `campustwin-4t8.pages.dev` 直连 Render `campustwin-api.onrender.com`，数据库为 Neon Free。仅创建本项目三个 Free 资源；无付款方式、无自定义域名、无 Pages Functions、无保活 Ping。M6 历史验收见 [M6 报告](M6-REPORT.md)，M7 数据与精度见 [M7 报告](M7-REPORT.md)。
+状态：**M8 已上线（2026-12-07）**。`main` 为唯一发布分支，当前 `854b527` / `v0.9.0`；公开演示为 Cloudflare Pages `campustwin-4t8.pages.dev` 直连 Render `campustwin-api.onrender.com`，数据库为 Neon Free。生产 API 已为 280 节点 / 584 边。仅创建本项目三个 Free 资源；无付款方式、无自定义域名、无 Pages Functions、无保活 Ping。M6/M7 历史验收见 [M6 报告](M6-REPORT.md)、[M7 报告](M7-REPORT.md)，M8 生产切换见下节。
 
-## 实际部署与验收（M6 2026-12-03；M7 生产切换 2026-12-04）
+## 实际部署与验收（M6 2026-12-03；M7 2026-12-04；M8 2026-12-07）
 
-| 资源             | 标识与配置                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Cloudflare Pages | 项目 `campustwin`，生产分支 **`main`**，当前提交 `ec214ee`，生产部署 `9d5991d4-cf0f-4d0e-a096-b9a6375e069b`，域名 `https://campustwin-4t8.pages.dev`；构建 `pnpm install --frozen-lockfile && pnpm build:cloud`，输出 `frontend/dist`，Node 22.22.0 / pnpm 11.25.0，构建变量 `VITE_API_BASE_URL=https://campustwin-api.onrender.com`；无根404.html、无 Functions。                         |
-| Render           | 服务 `campustwin-api`（`srv-dc8j2mui0phs73crsqe0`），Blueprint `campustwin`，Free/Oregon/Docker/单实例，存活探针 `/api/v1/live`，自动部署关闭；已切分支 `main`，M7 手动部署 `dep-dc97ma3rjlhs73bgmrqg` 成功（41.1 秒）。私密变量为 Neon 池化运行 URL、直接迁移 URL、管理员密码与会话密钥，公开变量 `CAMPUS_ADMIN_USERNAME` 与 `CAMPUS_CORS_ORIGINS=["https://campustwin-4t8.pages.dev"]`。 |
-| Neon             | 项目 `campustwin`，分支 `production`，数据库 `neondb`，AWS US West 2，Free 计划，实际版本 PostgreSQL 18.7；运行用 `-pooler` 连接、Alembic 用直接连接，均 `sslmode=require&channel_binding=require`。连接串只存在于 Render 私密变量和本地被忽略的 `.private/cloud.env`，未入库、未写入日志。                                                                                                |
+| 资源             | 标识与配置                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare Pages | 项目 `campustwin`，生产分支 **`main`**，当前提交 `854b527`（M8，2026-12-07 自动部署成功），域名 `https://campustwin-4t8.pages.dev`；构建 `pnpm install --frozen-lockfile && pnpm build:cloud`，输出 `frontend/dist`，Node 22.22.0 / pnpm 11.25.0，构建变量 `VITE_API_BASE_URL=https://campustwin-api.onrender.com`；无根404.html、无 Functions。                                                         |
+| Render           | 服务 `campustwin-api`（`srv-dc8j2mui0phs73crsqe0`），Blueprint `campustwin`，Free/Oregon/Docker/单实例，存活探针 `/api/v1/live`，自动部署关闭；分支 `main`，M8 手动部署 `dep-dcb6rd40916s73dv91r0` 成功（38.8 秒，SOURCE `854b527`）。私密变量为 Neon 池化运行 URL、直接迁移 URL、管理员密码与会话密钥，公开变量 `CAMPUS_ADMIN_USERNAME` 与 `CAMPUS_CORS_ORIGINS=["https://campustwin-4t8.pages.dev"]`。 |
+| Neon             | 项目 `campustwin`，分支 `production`，数据库 `neondb`，AWS US West 2，Free 计划，实际版本 PostgreSQL 18.7；运行用 `-pooler` 连接、Alembic 用直接连接，均 `sslmode=require&channel_binding=require`。连接串只存在于 Render 私密变量和本地被忽略的 `.private/cloud.env`，未入库、未写入日志。                                                                                                              |
 
 公网验收证据：
 
@@ -33,6 +33,16 @@
 - 生产库原为 M6 数据：6 栋建筑仍为旧名称/旧坐标，导航图为 20 节点、92 条有向边。已执行一次性数据校正（保留 occupancy、告警、遥测与历史记录）：6 栋建筑改名定位；20 个导航节点校正；删除 46 条旧边；最终 20 节点、46 条有向边、3 条不可通行边；设备名称同步新楼名。
 - 公网 `/api/v1/buildings` 已返回“图书馆、第一教学楼、学科实验楼、体育馆、第一食堂、学生宿舍一区”；`/api/v1/navigation` 为 20/46。生产页面头部 `复刻说明`、`示意复刻` 与 6 栋业务建筑 M7 布局可见。
 - 本次未重新执行完整公网六场景 Playwright；M7 的本地门禁、Compose 与远程 CI 证据见 [M7 报告](M7-REPORT.md)。登录入口为生产域名页头右上角“管理员登录”，账号密码只存放在本地 `.private/cloud.env` 与 Render 环境变量，不在前端或仓库中。
+
+### M8 生产切换（2026-12-07）
+
+- PR #9 合并为 `main` `854b527`（16 commits，5/5 checks 通过）；标签 `v0.9.0` 已推送。
+- Cloudflare Pages 生产分支 `main` 自动部署 `854b527` 成功；`https://campustwin-4t8.pages.dev` 返回 200，生产 `EmergencyCenter` 分包已包含“临时阻断通道 / 显示全部通道” M8 逻辑。
+- Render 服务 `campustwin-api` 手动部署 `dep-dcb6rd40916s73dv91r0` 成功（38.8 秒，SOURCE `854b527`）；启动执行 `alembic upgrade head` 与非破坏 Seed，无 schema 变更。
+- 生产数据从 M7 的 20 节点 / 46 边增量升级为 280 节点 / 584 边：560 条可通行、24 条不可通行边、24 个 `ent-*` 静态入口；M7 边集是 M8 本地导航集子集，Seed 只补缺失节点/边，不删除 M7 生产记录。
+- 生产健康 `/api/v1/health` 返回 `status=ok`、`database=ready`、`revision=0005`、`source=simulator`；`/api/v1/guide` 为 6 站。
+- 生产 D05：`outcome=reachable`，1006.41m，9 个节点；验证后重置，`/api/v1/emergencies` 为 0。
+- 公网 `pnpm test:cloud`：1 passed（46.3s），覆盖访客只读、管理员写、六模块与 reset。生产总览实拍见 [07-production-overview.png](screenshots/m8/07-production-overview.png)。
 
 ## 已核实的实施选择
 
