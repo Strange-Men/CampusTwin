@@ -158,9 +158,11 @@ test("delivery D06 search and paused campus tour", async ({
     "data-stop",
     "bld-library",
   );
+  // Pause while the first transition is still in flight: the camera must freeze here
+  // and report idle instead of keeping a motion that can never advance.
   await expect(
     page.getByTestId("campus-canvas").locator("canvas"),
-  ).toHaveAttribute("data-camera-state", "idle");
+  ).toHaveAttribute("data-camera-state", "moving");
   await page.getByRole("button", { name: "暂停漫游", exact: true }).click();
   await expect(page.getByTestId("tour-status")).toHaveAttribute(
     "data-state",

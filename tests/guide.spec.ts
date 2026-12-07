@@ -1,4 +1,58 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+
+interface CameraMotionStore {
+  samples: string[];
+  observer: MutationObserver;
+}
+
+/**
+ * Records data-camera-position on every mutation that reports data-camera-state
+ * "moving". The observer callback still runs in the same frame task that wrote the
+ * position, so slow software rasterizers cannot advance the transition between the
+ * state check and the position read.
+ */
+async function recordCameraMotion(page: Page) {
+  await page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>(
+      '[data-testid="campus-canvas"] canvas',
+    );
+    if (!canvas) throw new Error("campus canvas missing");
+    const samples: string[] = [];
+    const observer = new MutationObserver(() => {
+      if (canvas.dataset.cameraState !== "moving") return;
+      const position = canvas.dataset.cameraPosition;
+      if (position) samples.push(position);
+    });
+    observer.observe(canvas, {
+      attributes: true,
+      attributeFilter: ["data-camera-state"],
+    });
+    (
+      window as unknown as { __cameraMotion?: CameraMotionStore }
+    ).__cameraMotion = { samples, observer };
+  });
+}
+
+async function firstMotionPosition(page: Page) {
+  await page.waitForFunction(
+    () =>
+      Boolean(
+        (window as unknown as { __cameraMotion?: CameraMotionStore })
+          .__cameraMotion?.samples.length,
+      ),
+    undefined,
+    { polling: 50 },
+  );
+  const position = await page.evaluate(() => {
+    const store = (window as unknown as { __cameraMotion?: CameraMotionStore })
+      .__cameraMotion;
+    store?.observer.disconnect();
+    return store?.samples[0] ?? null;
+  });
+  expect(position).not.toBeNull();
+  return position as string;
+}
 
 test.beforeEach(async ({ request }) => {
   expect(
@@ -40,9 +94,9 @@ test("D06 shared search smooth views interruptible tour and current risk", async
     .locator(".ant-select")
     .filter({ has: page.getByRole("combobox", { name: "校园预设视角" }) })
     .click();
+  await recordCameraMotion(page);
   await page.getByRole("option", { name: "俯瞰视角", exact: true }).click();
-  await expect(canvas).toHaveAttribute("data-camera-state", "moving");
-  const inMotion = await canvas.getAttribute("data-camera-position");
+  const inMotion = await firstMotionPosition(page);
   await expect(canvas).toHaveAttribute("data-camera-state", "idle");
   const top = await canvas.getAttribute("data-camera-position");
   expect(top).not.toBe(focused);
@@ -202,9 +256,9 @@ test("camera transition completes on wall time with a slow render loop", async (
     .locator(".ant-select")
     .filter({ has: page.getByRole("combobox", { name: "校园预设视角" }) })
     .click();
+  await recordCameraMotion(page);
   await page.getByRole("option", { name: "俯瞰视角", exact: true }).click();
-  await expect(canvas).toHaveAttribute("data-camera-state", "moving");
-  const partial = await canvas.getAttribute("data-camera-position");
+  const partial = await firstMotionPosition(page);
   await expect(canvas).toHaveAttribute("data-camera-state", "idle");
   expect(await canvas.getAttribute("data-camera-position")).not.toBe(partial);
   expect(
