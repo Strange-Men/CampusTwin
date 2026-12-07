@@ -133,7 +133,7 @@ export function CameraRig({
       const nx = dx / length;
       const nz = dz / length;
       target.set(ex, 4, ez);
-      position.set(ex + nx * 30 - nz * 8, 14, ez + nz * 30 + nx * 8);
+      position.set(ex + nx * 34 - nz * 12, 18, ez + nz * 34 + nx * 12);
     }
     if ((view === "focus" || view === "tour") && selected) {
       target.set(selected.x, selected.height * 0.36, selected.z);

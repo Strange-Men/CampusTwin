@@ -112,7 +112,7 @@ export function CampusLabels({
               feature?.center[1] ?? building.z,
             ]}
             color={color}
-            scale={building.id === selectedId ? 1.32 : 1}
+            scale={building.id === selectedId ? 1.15 : 0.9}
             onClick={() => onSelect(building.id)}
           />
         );
@@ -123,7 +123,7 @@ export function CampusLabels({
           name={label.name}
           position={[label.x, label.y, label.z]}
           color={label.tier === "scene" ? "#9bbfc2" : "#8fb6c4"}
-          scale={label.tier === "scene" ? 0.82 : 0.92}
+          scale={label.tier === "scene" ? 0.68 : 0.78}
         />
       ))}
     </group>

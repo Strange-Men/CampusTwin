@@ -40,8 +40,10 @@
     "capture": "Vite dev server (CampusTwin demo seed 25) + Playwright Chromium at 1920x1080",
     "renderer": "Chromium --use-gl=angle --use-angle=swiftshader (software rasterizer)",
     "fps_measurement": "frames counted over 1.5 s during a camera transition; demand rendering",
-    "note": "Not a hardware-GPU, production or Render benchmark. Do not extrapolate the 14.67 fps to real GPUs.",
+    "note": "SwiftShader software rasterizer; not a hardware-GPU, production or Render benchmark. status=unverified; do not claim 30fps from this file.",
     "console_errors": 0
   },
-  "fps": 14.67
+  "fps": 14.67,
+  "status": "unverified",
+  "role": "software rasterizer reference only; use performance-gpu.json for the hardware result"
 }

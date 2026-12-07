@@ -200,9 +200,9 @@ export function EntranceLayer({
         <Label
           key={entry.feature.id}
           name={`${entry.feature.name}入口`}
-          position={[entry.x, 5.6, entry.z]}
+          position={[entry.x, 5.2, entry.z]}
           color={entry.color}
-          scale={0.56}
+          scale={0.44}
         />
       ))}
     </group>

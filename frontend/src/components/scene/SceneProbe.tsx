@@ -42,6 +42,18 @@ export function SceneProbe({
       "data-render-stats",
       `${gl.info.render.calls}/${gl.info.render.triangles}`,
     );
+    const context = gl.getContext();
+    const debug = context.getExtension("WEBGL_debug_renderer_info") as {
+      UNMASKED_RENDERER_WEBGL: number;
+    } | null;
+    element.setAttribute(
+      "data-renderer",
+      String(
+        debug
+          ? context.getParameter(debug.UNMASKED_RENDERER_WEBGL)
+          : context.getParameter(context.RENDERER),
+      ),
+    );
   });
   return null;
 }
