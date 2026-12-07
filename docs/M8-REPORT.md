@@ -1,6 +1,6 @@
 # M8 精细校园建模与入口级路网报告
 
-状态：**开发完成，分支已推送，PR 未创建（认证不可用），未部署**（M8 收口 2026-12-07）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`，已推送 `origin`。本机 GitHub CLI 未登录，按约定不伪造 PR；创建链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
+状态：**CI 通过、PR 待验收，未部署**（M8 收口 2026-12-07）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`，已推送 `origin`。本机无 GitHub CLI/认证，按约定不伪造 PR，PR 待创建；创建链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
 
 ## 1. 交付范围
 
@@ -94,18 +94,33 @@
 
 **性能边界：** M7 同机基线未在本轮重测，因此不宣称“≤1.5 倍”已满足；未给 CI 增加依赖环境的 fps 硬断言。已做的优化是背景合并几何/实例化、背景连续窗带和删除道路中心线额外 mesh。
 
+### 4.3 收口修复：D06 相机暂停与探针开销（2026-12-07）
+
+远程 CI [run 47747583653](https://github.com/Strange-Men/CampusTwin/actions/runs/47747583653)（HEAD `47dfe5d`）结论 failure：postgres 成功，verify 在 `manage.py check` 的 Playwright 阶段 22 passed / 2 failed。失败记录保留，不以重跑或放宽断言替代。
+
+| 用例                             | 现象                                                                   | 根因                                                                                                                     | 修复                                                                                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/delivery.spec.ts:140` D06 | 暂停漫游后 `data-camera-state` 长时间为 moving，capture 等待 idle 超时 | `CameraRig` 在 `tourStatus=paused` 时跳过推进，但保留 `motion.current`，`useFrame` 每帧仍报告 moving                     | 暂停时清空在途 Motion、清 hold 并 invalidate；暂停态下显式相机命令立即生效；恢复漫游由 `resumeTour` 的 `focusVersion` 重新发起过渡           |
+| `tests/guide.spec.ts` D06        | 第 49 行 `top` 与 `inMotion` 的 `data-camera-position` 相同            | `toHaveAttribute("moving")` 与随后的 `getAttribute` 是两次独立采样；SwiftShader 慢帧下第二次读取可能已跨过 1.7s 过渡终点 | 用 MutationObserver 在 `data-camera-state` 首次变为 moving 的同一次变更中记录位置，再与 idle 后位置比较；保留 focused/top 与 inMotion 双断言 |
+
+同时修复探针开销：`SceneProbe` 原每帧调用 `getExtension("WEBGL_debug_renderer_info")`、`getParameter` 并重复过滤 30 栋建筑，在 SwiftShader 下放大停顿（CI 日志曾出现 5 秒仅 20 帧）。现改为按 layout/graph 记忆建筑/LOD/入口/标签计数、按 WebGL 上下文只取一次 renderer 字符串，`data-render-stats` 仅在 draw calls/triangles 变化时写入；`data-renderer` 属性与 30/14/16/30/12 探针口径不变。相机过渡额外保证至少渲染一帧中间帧，避免首个渲染帧晚于 1.7s 时直接跳站。
+
+回归：delivery D06 改为在首次漫游过渡进行中暂停（直接覆盖永久 moving 缺陷）；guide D06 与慢渲染用例共用确定性采样。修复后完整 Playwright 24/24，交付截图重新生成于被忽略的 `test-results/`。
+
 ## 5. 测试与验证
 
-| 命令                                            | 结果                                                                                                                                                                         |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `python scripts/build-campus-layout.py --check` | 通过；临时目录重建后与提交产物一致（JSON 语义比对，CSV 文本比对）                                                                                                            |
-| `python scripts/manage.py check`                | 全部步骤完成：Ruff/mypy、后端 113 通过 + 2 项 PG 专属跳过、lifecycle 6、ESLint（0 error，1 个 Fast Refresh warning）、tsc、Vitest 46、生产构建、Prettier、Playwright 24 通过 |
-| `python scripts/manage.py openapi --test`       | 退出码 0；`docs/openapi.json` 仅版本元数据随 0.9.0 更新                                                                                                                      |
-| `python scripts/manage.py verify-runtime`       | 通过；使用冻结 Node 22.22.0；own start/stop、API restart、同页 SSE 恢复、持久化与 reset                                                                                      |
-| `python scripts/manage.py verify-compose`       | 通过；Compose 生产预览 24 项浏览器通过；基线 280 导航节点 / 584 边、revision 0005、外键 0 错误；重启/卷持久化/reset 通过                                                     |
-| 后端 `pytest -q`                                | 113 passed, 2 skipped                                                                                                                                                        |
-| 前端 `vitest run`                               | 46 passed（新增 blockedEdges 5 项）                                                                                                                                          |
-| Playwright                                      | 24 passed（新增 M8 2 项 + 临时阻断过滤 2 项）                                                                                                                                |
+| 命令                                            | 结果                                                                                                                                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python scripts/build-campus-layout.py --check` | 通过；临时目录重建后与提交产物一致（JSON 语义比对，CSV 文本比对）                                                                                                                           |
+| `python scripts/manage.py check`                | 2026-12-07 收口复跑退出码 0：Ruff/mypy、后端 113 通过 + 2 项 PG 专属跳过、lifecycle 6、ESLint（0 error，1 个 Fast Refresh warning）、tsc、Vitest 46、生产构建、Prettier、Playwright 24 通过 |
+| `python scripts/manage.py openapi --test`       | 退出码 0；`docs/openapi.json` 仅版本元数据随 0.9.0 更新                                                                                                                                     |
+| `python scripts/manage.py verify-runtime`       | 通过；使用冻结 Node 22.22.0；own start/stop、API restart、同页 SSE 恢复、持久化与 reset                                                                                                     |
+| `python scripts/manage.py verify-compose`       | 通过；Compose 生产预览 24 项浏览器通过；基线 280 导航节点 / 584 边、revision 0005、外键 0 错误；重启/卷持久化/reset 通过                                                                    |
+| 后端 `pytest -q`                                | 113 passed, 2 skipped                                                                                                                                                                       |
+| 前端 `vitest run`                               | 46 passed（新增 blockedEdges 5 项）                                                                                                                                                         |
+| Playwright                                      | 24 passed（新增 M8 2 项 + 临时阻断过滤 2 项 + 本轮 delivery D06 与 guide D06）                                                                                                              |
+
+2026-12-07 收口复跑使用冻结 Node 22.22.0：`build-campus-layout.py --check`、`manage.py check`、`openapi --test`、`verify-runtime`、`verify-compose` 均通过；远程 CI [run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614)（HEAD `61bbfc8`）的 postgres 与 verify 两个 job 均 success。
 
 新增测试：
 
@@ -132,10 +147,22 @@
 
 ## 7. 未完成、未验证与风险
 
-- **未部署生产、未合并 `main`**；分支已推送，但 PR 未创建（本机 GitHub CLI 未认证）。远程 CI 中提交 `5255120`、`20d971e`、`8bf941d`、`6019d1e` 均已通过（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)、[run 47348744924](https://github.com/Strange-Men/CampusTwin/actions/runs/47348744924)、[run 47349264629](https://github.com/Strange-Men/CampusTwin/actions/runs/47349264629)）；本轮收口提交的 CI 以最新运行页为准。
+- **未部署生产、未合并 `main`**；分支已推送，PR 待创建（本机无 GitHub CLI/认证）。2026-12-07 收口修复 HEAD `61bbfc8` 的远程 CI [run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614) postgres 与 verify 均 success，完整 Playwright 24/24。历史提交 `5255120`、`20d971e`、`8bf941d`、`6019d1e` 的通过记录保留（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)、[run 47348744924](https://github.com/Strange-Men/CampusTwin/actions/runs/47348744924)、[run 47349264629](https://github.com/Strange-Men/CampusTwin/actions/runs/47349264629)）。
 - **硬件 GPU 仅在本机复测**：AMD Radeon D3D11、生产构建预览 60.67 fps；未在 Render Free、其他显卡或其他机器验证。SwiftShader 14.67 fps 只作软件参考（status=unverified），不能外推。
 - **16 栋背景建筑**多数没有单栋正面照，轮廓/入口为航拍、平面图和道路朝向推断，置信度 C；不得把推断写成实测。
 - 参考图只登记公开 URL，不随仓库分发；公开图片版权与来源稳定性仍需在结题材料中保留声明。
 - 未做室内、BIM、照片级贴图、测绘级点云；建筑高度与 footprint 为公开资料近似。
 - D05 默认路径因新增 30 栋穿模校验而绕行，长度从 664.8m 变为约 1006.4m；规则、默认起点/集合点和历史边 ID 未变。
 - 已交付迁移 0001—0005 未改写；M8 无 schema 变更，因此没有新增迁移。
+
+## 8. 验收前置清单（2026-12-07）
+
+- [x] 远程 CI 两个 job 绿：postgres success、verify success，[run 47764419614](https://github.com/Strange-Men/CampusTwin/actions/runs/47764419614)（HEAD `61bbfc8`）。
+- [ ] PR：本机无 GitHub CLI/认证，未创建；compare 链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，待验收阶段创建。
+- [x] 分支 clean 且已推送 `origin/codex/m8-detailed-campus`。
+- [x] 测试数字：后端 `pytest -q` 113 passed + 2 skipped、lifecycle 6、Vitest 46、Playwright 24（含 delivery D06 与 guide D06）。
+- [x] 生产仍为 M7；未合并 `main`、未打 `v0.9.0`、未部署。
+- [x] D05 默认起点 `nav-grid-1-0`、目标 `nav-assembly`、示意路径约 1006.4m。
+- [x] 30 栋 / 30 入口 / 280 节点 / 584 边。
+- [x] 已知 C 置信度来源：16 栋背景楼无单栋正面照，轮廓与入口由航拍、2020 官方平面图和同类型立面推断，置信度 C。
+- [x] 性能证据边界：本机 AMD Radeon D3D11 60.67 fps；CI 使用 SwiftShader 仅作软件参考，不设 fps 硬断言。
