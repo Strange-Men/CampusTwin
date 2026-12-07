@@ -12,6 +12,7 @@ interface Motion {
   fromTarget: Vector3;
   toTarget: Vector3;
   startedAt: number;
+  advanced?: boolean;
 }
 export function CameraRig({
   buildings,
@@ -147,10 +148,12 @@ export function CameraRig({
         selected.z + reach,
       );
     }
-    if (initial) {
+    if (initial || tourStatus === "paused") {
       camera.position.copy(position);
       controls.current.target.copy(target);
       controls.current.update();
+      motion.current = null;
+      hold.current = null;
     } else
       motion.current = {
         from: camera.position.clone(),
@@ -171,15 +174,30 @@ export function CameraRig({
     aspect,
     camera,
     invalidate,
+    tourStatus,
   ]);
+  // Pausing freezes the camera where it is: drop the in-flight transition instead of
+  // leaving a motion that can never advance, and repaint so the probe reports idle.
+  useEffect(() => {
+    if (tourStatus !== "paused" || !motion.current) return;
+    motion.current = null;
+    hold.current = null;
+    invalidate();
+  }, [tourStatus, invalidate]);
   useFrame(() => {
     const now = performance.now();
     const orbit = controls.current;
     if (!orbit) return;
-    const moving = motion.current;
-    if (moving && !(view === "tour" && tourStatus === "paused")) {
-      const t = Math.min(1, Math.max(0, (now - moving.startedAt) / 1700)),
-        ease = t * t * (3 - 2 * t);
+    const moving = tourStatus === "paused" ? null : motion.current;
+    if (moving) {
+      let t = Math.min(1, Math.max(0, (now - moving.startedAt) / 1700));
+      // Render at least one intermediate frame even when the first frame arrives late,
+      // so a slow software rasterizer never teleports between stations.
+      if (!moving.advanced) {
+        moving.advanced = true;
+        t = Math.min(t, 0.98);
+      }
+      const ease = t * t * (3 - 2 * t);
       camera.position.lerpVectors(moving.from, moving.to, ease);
       orbit.target.lerpVectors(moving.fromTarget, moving.toTarget, ease);
       if (t === 1) motion.current = null;
