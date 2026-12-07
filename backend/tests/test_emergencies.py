@@ -17,7 +17,15 @@ from app.domain.models import (
     SimulatorState,
 )
 from app.domain.routing import plan_route, segment_hits_circle
-from app.services.seed import BASE_TIME, crosses_building, seed
+from app.services.seed import BASE_TIME, seed
+from campus_geometry import (
+    BUSINESS_ENTRANCE_IDS,
+    NAVIGATION,
+    active_crossings,
+    obstacles,
+    reachable,
+    segment_hits_polygon,
+)
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
@@ -45,6 +53,18 @@ def test_seed_moves_only_legacy_graph_coordinates(client: TestClient, db: Sessio
     edge = db.get(NavigationEdge, "edge-nav-grid-1-0-nav-grid-1-1")
     assert edge is not None
     assert edge.distance == pytest.approx(math.hypot(-7.0 - 3.0, -190.0 - 7.0), abs=0.01)
+    # M7 business entrance positions upgrade once; manually adjusted coordinates stay put.
+    positions = {node["id"]: (node["x"], node["z"]) for node in NAVIGATION["nodes"]}
+    library = db.get(NavigationNode, "nav-library")
+    library.x, library.z = -53.0, 137.0
+    manual = db.get(NavigationNode, "nav-teaching")
+    manual.x, manual.z = 1.0, 2.0
+    db.commit()
+    assert seed(db) is True
+    db.refresh(library)
+    db.refresh(manual)
+    assert (library.x, library.z) == positions["nav-library"]
+    assert (manual.x, manual.z) == (1.0, 2.0)
     assert seed(db) is False
 
 
@@ -52,18 +72,25 @@ def test_navigation_seed_is_connected_safe_and_preserves_stable_ids(
     client: TestClient, db: Session
 ) -> None:
     graph = NavigationGraph.model_validate(client.get("/api/v1/navigation").json()["data"])
-    assert len(graph.nodes) == 20
+    assert len(graph.nodes) == len(NAVIGATION["nodes"])
     assert len([n for n in graph.nodes if n.is_exit]) == 3
-    nodes = {n.id: n for n in graph.nodes}
-    buildings = list(db.scalars(select(Building)))
-    for e in graph.edges:
-        if e.accessible:
-            a, b = nodes[e.from_node_id], nodes[e.to_node_id]
-            assert not any(crosses_building(a.x, a.z, b.x, b.z, building) for building in buildings)
-    for n in graph.nodes:
-        route = plan_route(graph, n.id, "nav-assembly", [], [])
-        assert route.outcome == "reachable", n.id
-        assert route.distance_m == pytest.approx(dijkstra(graph, n.id, "nav-assembly", set()))
+    entrance_nodes = [
+        n.id for n in graph.nodes if n.id in BUSINESS_ENTRANCE_IDS or n.id.startswith("ent-")
+    ]
+    assert len(entrance_nodes) == 30
+    assert len([n for n in graph.nodes if n.id.startswith("ent-")]) == 24
+    for node in graph.nodes:
+        if node.id.startswith("ent-"):
+            assert node.building_id is None
+        if node.id in BUSINESS_ENTRANCE_IDS:
+            assert node.building_id is not None
+    assert active_crossings(graph.model_dump(mode="json")) == []
+    exits = [n.id for n in graph.nodes if n.is_exit]
+    reached = {exit_id: reachable(graph.model_dump(mode="json"), exit_id) for exit_id in exits}
+    assert set().union(*reached.values()) == {n.id for n in graph.nodes}
+    for business_id in BUSINESS_ENTRANCE_IDS:
+        for reached_ids in reached.values():
+            assert business_id in reached_ids
     assert db.get(NavigationEdge, "edge-nav-library-assembly") is not None
     db.get(Building, "bld-library").description = "preserved"
     db.commit()
@@ -79,20 +106,21 @@ def test_navigation_seed_is_connected_safe_and_preserves_stable_ids(
         text("DELETE FROM navigation_nodes WHERE id LIKE 'nav-grid-%' OR id='nav-west-assembly'")
     )
     assert seed(db) is True
-    assert db.scalar(select(func.count()).select_from(NavigationNode)) == 20
+    assert db.scalar(select(func.count()).select_from(NavigationNode)) == len(NAVIGATION["nodes"])
     assert seed(db) is False
 
 
 def test_library_reaches_every_gate_without_crossing_a_building(
-    client: TestClient, db: Session
+    client: TestClient,
 ) -> None:
     graph = NavigationGraph.model_validate(client.get("/api/v1/navigation").json()["data"])
-    buildings = list(db.scalars(select(Building)))
     for exit_id in ("nav-assembly", "nav-east-assembly", "nav-west-assembly"):
         route = plan_route(graph, "nav-library", exit_id, [], [])
         assert route.outcome == "reachable", exit_id
         for a, b in zip(route.points, route.points[1:], strict=False):
-            assert not any(crosses_building(a.x, a.z, b.x, b.z, building) for building in buildings)
+            assert not any(
+                segment_hits_polygon((a.x, a.z), (b.x, b.z), polygon) for _, polygon in obstacles()
+            )
 
 
 def test_d05_persists_avoiding_route_first_evidence_and_replays(

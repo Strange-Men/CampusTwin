@@ -8,7 +8,7 @@ const sources = [
     id: "S1",
     title: "官渡校区平面图（2020）",
     url: "https://www.gdupt.edu.cn/info/1026/23185.htm",
-    use: "主拓扑来源：建筑相对位置、道路走向、水体",
+    use: "主拓扑：30 栋 footprint、道路、水体、校门",
     status: "已获取",
   },
   {
@@ -20,16 +20,16 @@ const sources = [
   },
   {
     id: "S3",
-    title: "校园风光（官渡航拍/全景）",
+    title: "校园风光（官渡航拍/全景/南门）",
     url: "https://www.gdupt.edu.cn/xxjj/xyfg1/4.htm",
-    use: "体量与朝向辅助判读，20 张参考图",
+    use: "全校区体量、朝向与南门轴线",
     status: "已获取",
   },
   {
     id: "S4",
-    title: "官渡校区 VR 全景",
+    title: "官渡校区 720° VR 全景",
     url: "https://www.720yun.com/vr/bb8jzOkksy7",
-    use: "主要节点朝向参考（未批量抓取瓦片）",
+    use: "主要节点朝向参考（未批量抓取画面）",
     status: "部分获取",
   },
   {
@@ -45,13 +45,6 @@ const sources = [
     url: "https://www.gdupt.edu.cn/yjsb/info/1059/2505.htm",
     use: "建筑名称交叉核对",
     status: "已获取",
-  },
-  {
-    id: "S7",
-    title: "2022 新生手绘地图",
-    url: "https://m.gengsan.com/gaokao/2338042.html",
-    use: "建筑名称交叉核对",
-    status: "访问被拒绝（HTTP 444）",
   },
   {
     id: "S8",
@@ -88,6 +81,34 @@ const sources = [
     use: "WGS84 锚点 21.679490, 110.922573",
     status: "已获取",
   },
+  {
+    id: "S13",
+    title: "图书馆印象（正面/中庭）",
+    url: "https://lib.gdupt.edu.cn/xszl/index2fanye.html",
+    use: "图书馆南侧主入口、台阶与幕墙",
+    status: "已获取",
+  },
+  {
+    id: "S14",
+    title: "校园风光 p2（学科实验楼/第二教学楼）",
+    url: "https://www.gdupt.edu.cn/xxjj/xyfg1/2.htm",
+    use: "学科实验楼与第二教学楼正面",
+    status: "已获取",
+  },
+  {
+    id: "S15",
+    title: "校园风光 p3（图书馆/第二教学楼）",
+    url: "https://www.gdupt.edu.cn/xxjj/xyfg1/3.htm",
+    use: "图书馆与第二教学楼第二视角",
+    status: "已获取",
+  },
+  {
+    id: "S16",
+    title: "校园风光 p4（第一教学楼/南门）",
+    url: "https://www.gdupt.edu.cn/xxjj/xyfg1/4.htm",
+    use: "第一教学楼夜景投影与南门正面",
+    status: "已获取",
+  },
 ];
 
 export function ReplicaNotesButton() {
@@ -101,29 +122,50 @@ export function ReplicaNotesButton() {
         open={open}
         onCancel={() => setOpen(false)}
         footer={null}
-        width={880}
-        title="校园复刻说明"
+        width={920}
+        title="校园复刻说明 · M8 精细体量与入口级路网"
         styles={{ body: { maxHeight: "68vh", overflow: "auto" } }}
       >
         <Typography.Paragraph>
           <Tag color="gold">展示级示意</Tag>
           <strong>{disclaimer}</strong>
-          。建筑外廓由公开平面图逐点描图得到，比例尺以校区约 500
-          亩标定，田径场面积 14,619㎡
-          作为交叉校验；坐标不是测绘控制点，不能用于工程、导航或消防用途。
+          。30 栋建筑外廓由 2020
+          官方平面图逐点描图，并用航拍、官网照片和校门位置交叉校正；比例尺以校区约
+          500 亩标定，田径场面积 14,619㎡
+          作为交叉校验；坐标不是测绘控制点，不能用于工程、测量或消防用途。
         </Typography.Paragraph>
         <Typography.Paragraph>
           <strong>分层说明：</strong>业务 6
-          栋（图书馆、第一教学楼、学科实验楼、体育馆、第一食堂、
-          学生宿舍一区）从后端 API
-          读取名称、容量、状态、告警与设备，可点击、可导航；地标 8
-          个（南门、第二教学楼、科技楼、科技会堂、综合办公楼、东湖、西湖、田径场）只做可辨识体块与标签；其余约
-          25 个体块为背景层，无可交互业务数据。
+          栋（图书馆、第一教学楼、学科实验楼、体育馆、第一食堂、学生宿舍一区）从后端
+          API 读取名称、容量、状态、告警与设备，可点击、可告警、可导航，为最高
+          Detail；建筑地标 8
+          栋（第二教学楼、科技楼、科技会堂、综合办公楼、中专楼、计算机学院楼、第二食堂、学生宿舍二区）为
+          LOD2，带入口、雨棚、屋顶形态和可读名称；背景 16 栋为
+          LOD1.5，有准确体量、层带和窗带，不可选、无业务数据；南门、东湖、西湖、田径场
+          4 个场景地标单独增强，不占 30 栋建筑的 LOD 配额。
+        </Typography.Paragraph>
+        <Typography.Paragraph>
+          <strong>入口级路网：</strong>以校园道路中心线为骨架，30
+          栋建筑全部有入口标记。6 栋业务楼保持
+          nav-library、nav-teaching、nav-lab、nav-sports、nav-canteen、nav-dorm
+          稳定 ID；其余 24 栋为 ent-{"{building_id}"}
+          ，只参与图连通和前端展示，不是业务对象，也不会出现在告警、能耗或导览站点中。导航以
+          <code> /api/v1/navigation </code>
+          为唯一来源；前端布局不再保存导航数组。构建脚本逐边校验，可通行边不穿过
+          30 栋 footprint、东湖或西湖。D05 默认起点 nav-grid-1-0、3 个集合点和 6
+          条历史边 ID 保持不变。
+        </Typography.Paragraph>
+        <Typography.Paragraph>
+          <strong>参考来源：</strong>M8 参考矩阵登记 77 条公开来源，30/30
+          栋至少有 1 个航拍、全景或街景来源；14 栋重点建筑至少有 2
+          个独立来源；16 栋背景建筑没有单栋正面照时，用航拍裁切、2020
+          平面图和同类型立面推断，置信度标 C。仓库只保存
+          URL、标题、视角、等级和版权备注，不打包原图，也不把无源转发图作为验收依据。
         </Typography.Paragraph>
         <Typography.Paragraph style={{ marginTop: 16 }}>
           <strong>复刻前后对比</strong>
         </Typography.Paragraph>
-        <div style={{ display: "flex", gap: 12 }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Image
             width={420}
             src="/campus/replica-before.png"
@@ -132,9 +174,9 @@ export function ReplicaNotesButton() {
           />
           <Image
             width={420}
-            src="/campus/replica-after.png"
-            alt="复刻后示意校园"
-            fallback="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='236'%3E%3Crect width='420' height='236' fill='%230d1d27'/%3E%3Ctext x='210' y='120' fill='%238fb6c4' font-size='14' text-anchor='middle'%3E复刻后截图未生成%3C/text%3E%3C/svg%3E"
+            src="/campus/m8-overview.png"
+            alt="M8 精细校园全景"
+            fallback="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='236'%3E%3Crect width='420' height='236' fill='%230d1d27'/%3E%3Ctext x='210' y='120' fill='%238fb6c4' font-size='14' text-anchor='middle'%3EM8 截图待生成%3C/text%3E%3C/svg%3E"
           />
         </div>
         <Typography.Paragraph style={{ marginTop: 16 }}>
@@ -158,7 +200,7 @@ export function ReplicaNotesButton() {
               ),
             },
             { title: "用途", dataIndex: "use" },
-            { title: "状态", dataIndex: "status", width: 120 },
+            { title: "状态", dataIndex: "status", width: 110 },
           ]}
         />
       </Modal>
@@ -170,7 +212,7 @@ const helpItems = [
   {
     key: "select",
     label: "怎么选建筑",
-    body: "左侧搜索框输入建筑名称、分类或 ID 后回车，或在三维场景中单击建筑与标牌。选中后右侧面板显示档案；空白处单击取消选择。",
+    body: "左侧搜索框输入建筑名称、分类或 ID 后回车，或在三维场景中单击业务建筑与标牌。选中后右侧面板显示档案；空白处单击取消选择。背景建筑与场景地标不进入业务查询。",
   },
   {
     key: "alert",
@@ -180,7 +222,7 @@ const helpItems = [
   {
     key: "replica",
     label: "哪些是示意",
-    body: `${disclaimer}。只有 6 栋业务建筑带真实业务数据；8 个地标只有名称与体块；其余体块是背景层，不能点击、不会告警。`,
+    body: `${disclaimer}。只有 6 栋业务建筑带真实业务数据；8 栋建筑地标是 LOD2 静态体量；16 栋背景是 LOD1.5 体量；南门、东湖、西湖、田径场是场景地标。30 栋都有入口标记，但静态建筑入口不参与火灾推演起点。`,
   },
 ];
 

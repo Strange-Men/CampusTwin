@@ -1,0 +1,42 @@
+{
+  "context": {
+    "capture": "Production build preview (vite preview) + FastAPI test seed 25; Playwright",
+    "viewport": "1920x1080",
+    "measurement": "frames counted over 1.5 s during a camera transition; demand rendering"
+  },
+  "status": "verified",
+  "selected": {
+    "label": "chrome-headful-d3d11",
+    "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "status": "verified",
+    "gpuAcceleration": true,
+    "fps": 60.67,
+    "framesMeasured": 91,
+    "measurementSeconds": 1.5,
+    "drawCalls": 233,
+    "triangles": 137756,
+    "consoleErrors": [],
+    "failedResponses": []
+  },
+  "attempts": [
+    {
+      "label": "chrome-headful-d3d11",
+      "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "status": "verified",
+      "gpuAcceleration": true,
+      "fps": 60.67,
+      "framesMeasured": 91,
+      "measurementSeconds": 1.5,
+      "drawCalls": 233,
+      "triangles": 137756,
+      "consoleErrors": [],
+      "failedResponses": []
+    }
+  ],
+  "notes": [
+    "verified means the WebGL renderer string identifies a hardware D3D11/AMD/Intel/NVIDIA adapter; unverified means SwiftShader/software.",
+    "A software result must not be used to claim the 1080p >=30 fps target.",
+    "No CI fps hard assertion is added."
+  ],
+  "capturedAt": "2026-12-07T03:01:18.894Z"
+}

@@ -9,6 +9,7 @@ export type CameraView =
   | "overview"
   | "top"
   | "east"
+  | "entrance"
   | "focus"
   | "tour"
   | CameraPresetView;
@@ -28,7 +29,9 @@ interface CampusState {
   update: (snapshot: Snapshot) => void;
   select: (id: string | null) => void;
   focus: () => void;
-  setView: (view: "overview" | "top" | "east" | CameraPresetView) => void;
+  setView: (
+    view: "overview" | "top" | "east" | "entrance" | CameraPresetView,
+  ) => void;
   startTour: (ids: string[]) => void;
   pauseTour: () => void;
   resumeTour: () => void;

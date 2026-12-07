@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Building, NavigationGraph } from "../../api/client";
-import type { CameraPreset } from "../../campus/layout";
+import type { CampusLayout, CameraPreset } from "../../campus/layout";
 import { useCampus } from "../../state/campus";
 
 interface Motion {
@@ -12,16 +12,19 @@ interface Motion {
   fromTarget: Vector3;
   toTarget: Vector3;
   startedAt: number;
+  advanced?: boolean;
 }
 export function CameraRig({
   buildings,
   graph,
+  layout,
   presets,
   selected,
   focusVersion,
 }: {
   buildings: Building[];
   graph: NavigationGraph;
+  layout?: CampusLayout | null;
   presets: CameraPreset[];
   selected?: Building;
   focusVersion: number;
@@ -113,6 +116,26 @@ export function CameraRig({
       target.set(...preset.target);
       position.set(...preset.position);
     }
+    if (view === "entrance" && selected) {
+      const feature = layout?.features.find(
+        (item) => item.business_id === selected.id || item.id === selected.id,
+      );
+      const entrance = feature?.entrance;
+      const node = entrance
+        ? graph.nodes.find((item) => item.id === entrance.node_id)
+        : undefined;
+      const ex = node?.x ?? entrance?.x ?? selected.x;
+      const ez = node?.z ?? entrance?.z ?? selected.z;
+      const cx = feature?.center[0] ?? selected.x;
+      const cz = feature?.center[1] ?? selected.z;
+      const dx = ex - cx;
+      const dz = ez - cz;
+      const length = Math.hypot(dx, dz) || 1;
+      const nx = dx / length;
+      const nz = dz / length;
+      target.set(ex, 4, ez);
+      position.set(ex + nx * 34 - nz * 12, 18, ez + nz * 34 + nx * 12);
+    }
     if ((view === "focus" || view === "tour") && selected) {
       target.set(selected.x, selected.height * 0.36, selected.z);
       const reach =
@@ -125,10 +148,12 @@ export function CameraRig({
         selected.z + reach,
       );
     }
-    if (initial) {
+    if (initial || tourStatus === "paused") {
       camera.position.copy(position);
       controls.current.target.copy(target);
       controls.current.update();
+      motion.current = null;
+      hold.current = null;
     } else
       motion.current = {
         from: camera.position.clone(),
@@ -144,19 +169,35 @@ export function CameraRig({
     selected,
     buildings,
     graph,
+    layout,
     presets,
     aspect,
     camera,
     invalidate,
+    tourStatus,
   ]);
+  // Pausing freezes the camera where it is: drop the in-flight transition instead of
+  // leaving a motion that can never advance, and repaint so the probe reports idle.
+  useEffect(() => {
+    if (tourStatus !== "paused" || !motion.current) return;
+    motion.current = null;
+    hold.current = null;
+    invalidate();
+  }, [tourStatus, invalidate]);
   useFrame(() => {
     const now = performance.now();
     const orbit = controls.current;
     if (!orbit) return;
-    const moving = motion.current;
-    if (moving && !(view === "tour" && tourStatus === "paused")) {
-      const t = Math.min(1, Math.max(0, (now - moving.startedAt) / 1700)),
-        ease = t * t * (3 - 2 * t);
+    const moving = tourStatus === "paused" ? null : motion.current;
+    if (moving) {
+      let t = Math.min(1, Math.max(0, (now - moving.startedAt) / 1700));
+      // Render at least one intermediate frame even when the first frame arrives late,
+      // so a slow software rasterizer never teleports between stations.
+      if (!moving.advanced) {
+        moving.advanced = true;
+        t = Math.min(t, 0.98);
+      }
+      const ease = t * t * (3 - 2 * t);
       camera.position.lerpVectors(moving.from, moving.to, ease);
       orbit.target.lerpVectors(moving.fromTarget, moving.toTarget, ease);
       if (t === 1) motion.current = null;

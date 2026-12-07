@@ -40,14 +40,27 @@ M5最终复核：五份原件已重新提取读取，六模块、统一适配/�
 | 免费容量、租约、SSE与暂停零轮询                             | services/capacity.py、infrastructure/streams.py、simulator_worker.py；test_access、test_bootstrap                                        | 本地容量/租约/SSE/暂停测试通过；真实18.5分钟空闲后Neon计算节点inactive，冷启动28.02秒后health 0.69秒就绪，数据保留                                                                        |
 | Pages/Render公网六模块、鉴权、免费保护、冷启动/持久化及截图 | CLOUD-DEPLOYMENT、M6-REPORT、playwright.cloud.config.ts、tests/cloud                                                                     | ACCEPTED：Pages `campustwin-4t8.pages.dev` → Render `campustwin-api.onrender.com` → Neon；公网六场景49.4秒通过，restart/redeploy与休眠唤醒持久化、六张1920×1080原图见screenshots/cloud-m6 |
 
-## M7 校园示意复刻追踪（不替换 D01—D06）
+## M7 校园示意复刻追踪（历史，不替换 D01—D06）
 
-| 需求                       | 实现 / 验证位置                                                    | 证据状态                                                |
-| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
-| 公开资料落盘与来源记录     | data/campus/sources.json（12 项，含 1 项 444 拒绝、2 项部分获取）  | 已下载并记录状态；原始图片只在忽略的 raw/ 目录          |
-| 可复现底图与比例校验       | scripts/build-campus-layout.py、data/campus/derived/transform.json | 校区面积残差 0.00%、田径场面积 +1.84%；脚本内置几何校验 |
-| 至少 25 个建筑 footprint   | campus.geojson 39 个要素、buildings.csv 33 行                      | 建成 30 个建筑体块 + 3 门 + 2 湖 + 1 泳池 + 3 球场      |
-| 六栋业务建筑真实名称与位置 | seed.py BUILDINGS、campus-layout.json                              | D01 仍 6 栋；后端 test_baseline/test_emergencies 覆盖   |
-| 导航重排且不穿建筑/湖      | seed.py NAV_NODES/NAV_LINKS、build-campus-layout.py 校验           | 20 节点、46 边、3 集合点；图书馆到三门可达且不穿建筑    |
-| 示意图层标识与来源入口     | ReplicaNotes.tsx、ScenePanel.tsx、App.tsx                          | 页头“示意复刻/复刻说明/帮助”，场景标注非测绘成果        |
-| 相机预设                   | CameraRig.tsx、state/campus.ts、campus-layout.json                 | 三预设接入既有视角选择与中断逻辑                        |
+| 需求                       | 实现 / 验证位置                                                    | 证据状态                                                                      |
+| -------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| 公开资料落盘与来源记录     | data/campus/sources.json（12 项，含 1 项 444 拒绝、2 项部分获取）  | 已下载并记录状态；原始图片只在忽略的 raw/ 目录                                |
+| 可复现底图与比例校验       | scripts/build-campus-layout.py、data/campus/derived/transform.json | 校区面积残差 0.00%、田径场面积 +1.84%；脚本内置几何校验                       |
+| 至少 25 个建筑 footprint   | campus.geojson 39 个要素、buildings.csv 33 行                      | 建成 30 个建筑体块 + 3 门 + 2 湖 + 1 泳池 + 3 球场                            |
+| 六栋业务建筑真实名称与位置 | seed.py BUILDINGS、campus-layout.json                              | D01 仍 6 栋；后端 test_baseline/test_emergencies 覆盖                         |
+| 导航重排且不穿建筑/湖      | seed.py NAV_NODES/NAV_LINKS、build-campus-layout.py 校验           | 历史 M7：20 节点、46 边、3 集合点；图书馆到三门可达且不穿建筑；当前 M8 见下节 |
+| 示意图层标识与来源入口     | ReplicaNotes.tsx、ScenePanel.tsx、App.tsx                          | 页头“示意复刻/复刻说明/帮助”，场景标注非测绘成果                              |
+| 相机预设                   | CameraRig.tsx、state/campus.ts、campus-layout.json                 | 三预设接入既有视角选择与中断逻辑                                              |
+
+## M8 精细校园与入口级路网追踪（当前，不替换 D01—D06）
+
+| 需求                        | 实现 / 验证位置                                                                                    | 当前证据状态                                                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 30 栋分层与 30 入口         | `data/campus/m8/buildings.json`、`campus-buildings.json`、`scripts/build-campus-layout.py`         | 6 业务 / 8 建筑地标 LOD2 / 16 背景 LOD1.5 / 30 入口 / 12 布局标签；30/30 入口有坐标                                             |
+| 30/30 街景与重点参考覆盖    | `data/campus/m8/references.json`、`building-references.json`                                       | 77 条来源；30/30 有航拍/全景/街景；14/14 重点 ≥2 独立来源；16/16 背景有航拍来源                                                 |
+| 入口级导航图与稳定 ID       | `backend/app/data/campus-navigation.json`、`seed.py`、`test_emergencies.py`                        | 280 节点 / 584 边（560 可通行、24 历史/停用）；6 业务 ID 不变；24 静态 `ent-*` 且 `building_id=null`                            |
+| 不穿 30 栋 footprint 与双湖 | 构建脚本 `--check`、`backend/tests/campus_geometry.py`                                             | 任意可通行边校验通过；D05 第一跳仍 `nav-grid-1-1`                                                                               |
+| D05 规则与集合点不回归      | `test_emergencies.py`、`tests/emergency.spec.ts`、`tests/delivery.spec.ts`                         | 默认起点 `nav-grid-1-0`、目标 `nav-assembly`、3 集合点、6 历史边 ID 不变；664.8m→约 1006.4m 为 30 栋 footprint 校验后的必要绕行 |
+| 临时阻断通道可用性          | `frontend/src/emergency/blockedEdges.ts`、`EmergencyCenter.tsx`、`tests/emergency-blocked.spec.ts` | 默认只列入口/起点/出口相邻可通行边；实时“周边 N / 全部 M”；showAll 可搜索；已选 ID 不丢失；切楼清空并提示                       |
+| 1920×1080 视觉与性能        | `ProceduralBuilding/Batch`、`EntranceLayer`、`SceneProbe`、`performance-gpu.json`                  | 本机 AMD Radeon D3D11 生产构建预览 60.67fps、233 calls、137,756 tris、0 console error；SwiftShader 14.67fps 仅软件参考          |
+| 门禁与交付                  | `manage.py check`、`openapi --test`、`verify-runtime`、`verify-compose`、GitHub Actions            | 本地全通过；代码/文档提交 CI 已通过（最新 `6019d1e`）；PR 未创建（gh 未认证），分支已推送                                       |

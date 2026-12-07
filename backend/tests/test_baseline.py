@@ -154,7 +154,7 @@ def test_migration_matches_models_and_roundtrips(db: Session) -> None:
 
 def test_openapi_is_available(client: TestClient) -> None:
     schema = client.get("/openapi.json").json()
-    assert schema["info"]["version"] == "0.8.0"
+    assert schema["info"]["version"] == "0.9.0"
     assert "/api/v1/buildings/{object_id}" in schema["paths"]
     validation_schema = schema["paths"]["/api/v1/telemetry"]["post"]["responses"]["422"]
     assert validation_schema["content"]["application/json"]["schema"]["$ref"].endswith(

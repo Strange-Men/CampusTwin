@@ -1,0 +1,49 @@
+{
+  "overview": {
+    "buildings": 30,
+    "lod2": 14,
+    "lod15": 16,
+    "entrances": 30,
+    "labels": 12,
+    "render": "0/0",
+    "frames": 1
+  },
+  "fps_2s": 14.666666666666666,
+  "before": {
+    "buildings": 30,
+    "lod2": 14,
+    "lod15": 16,
+    "entrances": 30,
+    "labels": 12,
+    "render": "233/137756",
+    "frames": 3
+  },
+  "after": {
+    "buildings": 30,
+    "lod2": 14,
+    "lod15": 16,
+    "entrances": 30,
+    "labels": 12,
+    "render": "233/137756",
+    "frames": 25
+  },
+  "errors": [],
+  "captured": [
+    "00-overview-1920.png",
+    "01-library-entrance-1920.png",
+    "02-guide-south-axis-1920.png",
+    "03-emergency-route-1920.png",
+    "04-replica-notes-1920.png",
+    "performance.json"
+  ],
+  "context": {
+    "capture": "Vite dev server (CampusTwin demo seed 25) + Playwright Chromium at 1920x1080",
+    "renderer": "Chromium --use-gl=angle --use-angle=swiftshader (software rasterizer)",
+    "fps_measurement": "frames counted over 1.5 s during a camera transition; demand rendering",
+    "note": "SwiftShader software rasterizer; not a hardware-GPU, production or Render benchmark. status=unverified; do not claim 30fps from this file.",
+    "console_errors": 0
+  },
+  "fps": 14.67,
+  "status": "unverified",
+  "role": "software rasterizer reference only; use performance-gpu.json for the hardware result"
+}

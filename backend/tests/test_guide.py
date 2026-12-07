@@ -1,4 +1,5 @@
 from app.domain.models import Building, NavigationNode, Telemetry
+from campus_geometry import BUSINESS_ENTRANCE_IDS
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -12,6 +13,10 @@ def test_guide_uses_shared_building_metadata_navigation_and_is_read_only(
     assert response.status_code == 200, response.text
     plan = response.json()["data"]
     assert len(plan["stops"]) == 6 and len(plan["legs"]) == 7
+    assert {stop["node_id"] for stop in plan["stops"]} == BUSINESS_ENTRANCE_IDS
+    assert not {stop["node_id"] for stop in plan["stops"]} & {
+        node["id"] for node in before["navigation"]["nodes"] if node["id"].startswith("ent-")
+    }
     assert plan["blocked_legs"] == 0 and plan["distance_m"] > 0
     nodes = {n["id"]: n for n in before["navigation"]["nodes"]}
     pairs = {

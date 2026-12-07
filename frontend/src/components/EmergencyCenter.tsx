@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import {
   Alert,
   Button,
+  Checkbox,
   Empty,
   InputNumber,
   Select,
@@ -10,6 +11,7 @@ import {
   Table,
   Tag,
 } from "antd";
+import { selectBlockedEdges } from "../emergency/blockedEdges";
 import {
   ApiError,
   loadSnapshot,
@@ -33,6 +35,7 @@ export function EmergencyCenter({
   const [start, setStart] = useState("nav-grid-1-0");
   const [exit, setExit] = useState("nav-assembly");
   const [blocked, setBlocked] = useState<string[]>([]);
+  const [showAll, setShowAll] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -46,6 +49,15 @@ export function EmergencyCenter({
   );
   const nodes = snapshot.navigation.nodes;
   const nodeName = (id: string) => nodes.find((n) => n.id === id)?.name || id;
+  const blockedSelection = selectBlockedEdges({
+    edges: snapshot.navigation.edges,
+    nodes,
+    buildingId,
+    startNodeId: start,
+    exitNodeId: exit,
+    selectedIds: blocked,
+    showAll,
+  });
   const act = async (action: "trigger" | "rerun" | "close") => {
     setPending(true);
     setError("");
@@ -119,7 +131,13 @@ export function EmergencyCenter({
             virtual={false}
             aria-label="事件建筑"
             value={buildingId}
-            onChange={setBuildingId}
+            onChange={(value) => {
+              setBuildingId(value);
+              if (blocked.length) {
+                setBlocked([]);
+                setNotice("已切换事件建筑，临时阻断通道已清空。");
+              }
+            }}
             options={snapshot.buildings.map((b) => ({
               value: b.id,
               label: b.name,
@@ -143,7 +161,12 @@ export function EmergencyCenter({
             aria-label="导航起点"
             value={start}
             onChange={setStart}
-            options={nodes.map((n) => ({ value: n.id, label: n.name }))}
+            options={nodes
+              .filter(
+                (node) =>
+                  !node.id.startsWith("ent-") && !node.id.startsWith("road-"),
+              )
+              .map((n) => ({ value: n.id, label: n.name }))}
           />
         </label>
         <label>
@@ -187,7 +210,7 @@ export function EmergencyCenter({
           onClick={() =>
             setBlocked(
               snapshot.navigation.edges
-                .filter((e) => e.to_node_id === exit)
+                .filter((e) => e.accessible && e.to_node_id === exit)
                 .map((e) => e.id),
             )
           }
@@ -199,22 +222,34 @@ export function EmergencyCenter({
         </Button>
         <Tag>{active ? "模拟事件进行中" : "所选建筑无活动事件"}</Tag>
       </Space>
-      <label className="blocked-select">
-        临时阻断通道（有向）
+      <div className="blocked-select">
+        <span>临时阻断通道（有向）</span>
+        <div className="blocked-edge-toolbar">
+          <span data-testid="blocked-edge-count">
+            周边通道 {blockedSelection.peripheralCount} 条 / 全部通道{" "}
+            {blockedSelection.allCount} 条
+          </span>
+          <Checkbox
+            checked={showAll}
+            onChange={(event) => setShowAll(event.target.checked)}
+          >
+            显示全部通道
+          </Checkbox>
+        </div>
         <Select
           mode="multiple"
+          showSearch
+          optionFilterProp="label"
           aria-label="临时阻断通道"
           value={blocked}
           onChange={setBlocked}
           maxTagCount={2}
-          options={snapshot.navigation.edges
-            .filter((e) => e.accessible)
-            .map((e) => ({
-              value: e.id,
-              label: nodeName(e.from_node_id) + " → " + nodeName(e.to_node_id),
-            }))}
+          options={blockedSelection.options.map((option) => ({
+            value: option.id,
+            label: option.label,
+          }))}
         />
-      </label>
+      </div>
       {!run ? (
         <Empty description="尚无推演记录，请选择事件参数后触发模拟" />
       ) : (

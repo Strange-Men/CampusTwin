@@ -145,6 +145,14 @@ export function CampusLandscape({
           )
         )
           continue;
+        if (
+          layout?.features.some(
+            (feature) =>
+              feature.entrance &&
+              Math.hypot(feature.entrance.x - x, feature.entrance.z - z) < 9,
+          )
+        )
+          continue;
         result.push([x, z]);
       }
     return result;

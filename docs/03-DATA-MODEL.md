@@ -67,7 +67,7 @@ erDiagram
 
 ## 初始化
 
-`alembic upgrade head` 当前创建14张领域表及alembic_version（M0最初12表）。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、306 遥测、288 小时能耗记录（6×24×2）、20 节点、46 有向边；告警、操作、事件和推演为空。
+`alembic upgrade head` 当前创建14张领域表及alembic_version（M0最初12表）。Seed=25、模拟时钟固定 UTC `2026-12-02 00:00:00`：1 校园、6 建筑、12 设备、306 遥测、288 小时能耗记录（6×24×2）、280 节点、584 条有向边（560 可通行、24 历史/停用；M3/M7 历史为 20/46）；告警、操作、事件和推演为空。
 
 M0原星形图仅用于数据结构验证，M3扩展室外环路、风险阻断和规则路径；不代表实际消防疏散方案。重复 Seed 不覆盖业务属性；`python scripts/manage.py reset` 同事务恢复。迁移升降级、FK、单位和状态约束有实际测试。
 
@@ -91,7 +91,7 @@ Overview新增energy_start/end（24小时整点窗口）与sample_revision（最
 
 emergency_events增加closed_at UTC?，同building_id最多一个status=active事件（部分唯一索引）；alerts增加trigger_event_id str64? FK emergency_events，保存首次火灾事件证据。保留0001—0003原迁移。SimulationRun仍使用原表，result保存start_node_id、exit_node_id、requested_blocked_edge_ids、风险圈快照、节点/坐标路径、距离、阻断节点/边、搜索计数、原因、建议与算法/图版本。可达completed；不可达failed且points为空、distance_m为null，不保存虚假成功。
 
-M3 Seed保留6入口、南门及原6条边ID，增加9室外路口、西门、双向环路和入口连接。原占位边穿建筑则accessible=false；新连接也做建筑外廓检查。重复初始化只补缺失导航记录及禁用不安全边，不覆盖业务属性/已有阻断。空库共20节点、46有向边（6条M0证据边保留原ID，其中穿越业务建筑者禁用）。M7按2020官方平面图的真实道路重排全部坐标，集合点增加东门共3个；图仍为示意坐标，并非消防测绘。风险圈包含边界，圈内节点或线段穿越/相切均阻断。A\*保持有向边/正权和临时阻断，不为生成路线放宽规则。
+**历史 M3/M7：** M3 Seed保留6入口、南门及原6条边ID，增加9室外路口、西门、双向环路和入口连接。原占位边穿建筑则accessible=false；新连接也做建筑外廓检查。重复初始化只补缺失导航记录及禁用不安全边，不覆盖业务属性/已有阻断。空库共20节点、46有向边（6条M0证据边保留原ID，其中穿越业务建筑者禁用）。M7按2020官方平面图的真实道路重排全部坐标，集合点增加东门共3个；图仍为示意坐标，并非消防测绘。风险圈包含边界，圈内节点或线段穿越/相切均阻断。A\*保持有向边/正权和临时阻断，不为生成路线放宽规则。
 
 创建事件、火灾统一告警、模拟时钟、推演和操作记录在同一写事务中。相同operation_id/参数重试返回相同保存结果；关闭事件只解除该火灾条件，其他业务风险保留，火灾告警仍需人工确认/关闭后才能在同建筑开启下一事件。reset按FK依赖清空事件、推演和告警，恢复初始图。
 
@@ -110,6 +110,12 @@ PostgreSQL运行池为3连接+最多2溢出、15秒等待、pre*ping与240秒回
 ## M7 校园复刻数据（无迁移）
 
 M7不新增表、不修改0001—0005。`buildings` 六行的 name、x、z、width、depth、height、floors 依官方平面图重描更新，capacity/occupancy/status/阈值规则保持不变；`navigation_nodes/edges` 保持同一schema，坐标按真实道路重排。派生几何只存在于仓库数据文件，不进入数据库：`data/campus/derived/campus.geojson`（WGS84，FeatureCollection，properties含id/name/kind/source_id/confidence/floors/height_m/business_id）、`buildings.csv`、`transform.json`（比例尺 0.187805 m/px、原点像素、控制点与两项面积校验）。原始公开图片只在忽略的 `data/campus/raw/`，不随仓库分发。
+
+## M8 精细校园数据（无迁移）
+
+M8 不新增表、不新增列、不改写 0001—0005。`data/campus/m8/buildings.json` 记录 30 栋建筑（6 业务 / 8 建筑地标 / 16 背景）的 footprint、层数、高度、立面、入口、参考 ID 与置信度；`references.json` 登记 77 条公开来源；`navigation.json` 记录路口、校门与道路中心线。`scripts/build-campus-layout.py` 是唯一生成器，输出 `data/campus/derived/campus-buildings.json`、`building-references.json`、`entrances.csv`、`roads.geojson`、`campus.geojson`、`transform.json`、`buildings.csv`、`frontend/public/campus/campus-layout.json` 与 `backend/app/data/campus-navigation.json`；`--check` 在临时目录重建并语义比对。
+
+数据库中的 `navigation_nodes/edges` 仍保持原 schema：M8 当前 280 节点（3 集合点、19 路口、30 入口、228 道路采样）与 584 条有向边（560 可通行、24 历史/停用）。6 个业务入口 ID 固定，24 个静态入口为 `ent-{building_id}` 且 `building_id=null`；不新增 Building 记录。`seed.py` 只读生成的 `backend/app/data/campus-navigation.json`，按 M3/M7 精确坐标映射升级入口，人工调整坐标保留；失效的 M7 边保留 ID 并 `accessible=false`。M8 无 Alembic 迁移。
 
 ## M6 管理员会话与模拟租约（0005）
 

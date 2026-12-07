@@ -880,6 +880,16 @@ dd {
 .blocked-select .ant-select {
   width: 100%;
 }
+.blocked-edge-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.blocked-edge-toolbar .ant-checkbox-wrapper {
+  font-size: 11px;
+}
 .emergency-advice {
   display: grid;
   grid-template-columns: 1fr;

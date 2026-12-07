@@ -40,3 +40,12 @@ D02：人数边界、告警并发去重、操作状态机、清除再解决；D0
 完整check包含全部后端、前端、浏览器、静态/格式/构建；OpenAPI另执行--test。新增delivery.spec.ts逐场景真实1920×1080截图，既有完整闭环断言继续保留。verify-runtime实际保持浏览器页面、停启API，覆盖代理静默断流、CLOSED重建、最后有效状态与错误、同页SSE恢复/时钟告警持久化、重置及启停。verify-compose实际构建两镜像、health、生产资产/代理、六场景API与DB、重放与409、重启及down/up卷持久化、重置/FK，然后用external配置执行同一整套浏览器测试；不启动第二套开发服务器。
 
 干净安装从远程M5开发分支的新目录检出，确认空venv/node_modules，按锁文件setup、启停/重启/持久化/重置并执行完整check。结果、测试提交与环境记录在TEST-REPORT，CI必须实际执行runtime和Compose门禁；无法运行的系统不得写已验证。
+
+## M8 精细校园与入口级路网
+
+- 构建：`python scripts/build-campus-layout.py --check` 必须通过；校验 30 栋/30 入口、14 重点参考覆盖、30 栋无穿模、全图连通、6 个业务入口 ID 与 D05 第一跳。
+- 后端：导航节点数等于生成文件；30 入口；24 个 `ent-` 节点 `building_id=null`；6 个业务入口从三个校门可达；任意可通行边不穿 30 栋 footprint、东湖/西湖；D05 历史边 ID 与默认起点不变；GuideService 仍为 6 站。
+- 前端：Vitest 校验 30 栋 6/8/16、14 LOD2、30 入口 2m 内、无 navigation 字段、12 个非业务标签；`blockedEdges.test.ts` 校验默认只取入口/起点/出口相邻可通行边、showAll 使用实时 accessible 计数、已选 ID 不因过滤丢失。
+- 应急 UI：Playwright 校验默认远端边不出现、showAll 后可搜索到全部通道、D05 触发/重跑传递 blocked_edge_ids、切换事件建筑清空并提示；场景统计、入口视角、D05 起点过滤与无 console error。
+- 性能：本机硬件 GPU（生产构建预览、AMD Radeon D3D11、1920×1080）记录 60.67fps/233 calls/137,756 tris；SwiftShader 14.67fps 仅软件参考（status=unverified），不给 CI 增加 fps 硬断言。
+- 门禁：`manage.py check`、`openapi --test`、`verify-runtime`（冻结 Node 22.22.0）、`verify-compose`；性能记录 draw calls/triangles/fps 并注明渲染器，不虚报。

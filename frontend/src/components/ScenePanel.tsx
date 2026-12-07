@@ -65,7 +65,15 @@ export function ScenePanel({
           value={view === "focus" || view === "tour" ? "focus" : view}
           onChange={(v) => {
             if (v === "focus") focus();
-            else setView(v as "overview" | "top" | "east" | CameraPresetView);
+            else
+              setView(
+                v as
+                  | "overview"
+                  | "top"
+                  | "east"
+                  | "entrance"
+                  | CameraPresetView,
+              );
           }}
           options={[
             { value: "overview", label: "校园全景" },
@@ -74,6 +82,7 @@ export function ScenePanel({
             { value: "south-axis", label: "南门轴线" },
             { value: "library-westlake", label: "图书馆—西湖" },
             { value: "track-east-dorm", label: "田径场—东区宿舍" },
+            { value: "entrance", label: "入口视角" },
             { value: "focus", label: "选中建筑" },
           ]}
         />
