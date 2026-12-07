@@ -101,17 +101,17 @@ GET /api/v1/live返回统一Envelope，data={status:ok,process:alive}，不读�
 
 上述契约已同步到OpenAPI快照；鉴权使用自定义Bearer依赖，因此OpenAPI不声明security scheme，调用约束以本节和错误响应为准。
 
-## M7 校园复刻（数据更新，契约不变）
+## M7 校园复刻（历史，数据更新，契约不变）
 
 路径、请求/响应结构、错误码、D01—D06 业务规则与迁移头 0005 均不变；仅 `GET /buildings`、`/snapshot`、`/guide` 中的建筑名称与几何数值更新，`GET /navigation` 的节点/边集合按真实道路重排。
 
 - 六栋建筑稳定 ID 不变，name 改为 图书馆、第一教学楼、学科实验楼、体育馆、第一食堂、学生宿舍一区；x/z/width/depth/height/floors 依 2020 官方平面图重描。capacity、occupancy、status、阈值与告警规则不变，D01 `building_count` 仍为 6。
-- 导航图 20 节点、46 条有向边、3 个集合点（南门 `nav-assembly`、东门 `nav-east-assembly`、西门 `nav-west-assembly`）。`nav-grid-1-0` 仍为 D05 默认起点，M0 六条 `edge-nav-*-assembly` ID 保留，穿越业务建筑者 `accessible=false`。A\* 规则、风险阻断、不可达语义均不变。
+- **历史 M7 值：** 导航图 20 节点、46 条有向边、3 个集合点（南门 `nav-assembly`、东门 `nav-east-assembly`、西门 `nav-west-assembly`）；当前 M8 为 280 节点 / 584 条有向边，见下节。`nav-grid-1-0` 仍为 D05 默认起点，M0 六条 `edge-nav-*-assembly` ID 保留，穿越业务建筑者 `accessible=false`。A\* 规则、风险阻断、不可达语义均不变。
 - `POST /demo/scenarios/D05` 的默认 `risk_radius` 仍为 20；演示界面表单默认值调整为 30（仍在 0<r≤40 内），使扩大后的图书馆平面入口落入风险圈。API 行为不因此改变，显式传入 20 仍按 20 计算。
 - 静态复刻层只存在于前端 `campus-layout.json` 与 `data/campus/derived/`，不新增 API、不新增数据库对象；接口无需鉴权变化。
 
 ## M8 入口级导航（结构不变，数据扩展）
 
-API 路径、请求/响应模型、错误码、D01—D06 规则与迁移头 0005 均不变；`GET /navigation` 返回的节点/边集合扩展为 280 节点 / 584 条有向边（560 可通行、24 历史/停用）。新增 30 个建筑入口：6 个业务入口保持 `nav-library`、`nav-teaching`、`nav-lab`、`nav-sports`、`nav-canteen`、`nav-dorm`；24 个静态入口为 `ent-{building_id}`，`building_id=null`，只参与图连通与前端展示。`GuideService` 仍只把 `building_id` 非空的 6 栋业务楼作为导览站点；`EmergencyCenter` 的“导航起点”过滤 `ent-` 与 `road-`，不允许静态入口作为火灾起点。
+API 路径、请求/响应模型、错误码、D01—D06 规则与迁移头 0005 均不变；`GET /navigation` 返回的节点/边集合扩展为 280 节点 / 584 条有向边（560 可通行、24 历史/停用）。新增 30 个建筑入口：6 个业务入口保持 `nav-library`、`nav-teaching`、`nav-lab`、`nav-sports`、`nav-canteen`、`nav-dorm`；24 个静态入口为 `ent-{building_id}`，`building_id=null`，只参与图连通与前端展示。`GuideService` 仍只把 `building_id` 非空的 6 栋业务楼作为导览站点；`EmergencyCenter` 的“导航起点”过滤 `ent-` 与 `road-`，不允许静态入口作为火灾起点；临时阻断通道默认只列事件建筑入口/当前起点/目标集合点直接相邻的可通行边，可切换“显示全部通道”，已选 ID 不因过滤丢失。
 
-D05 默认起点 `nav-grid-1-0`、3 个集合点（`nav-assembly`/`nav-east-assembly`/`nav-west-assembly`）、6 条 `edge-nav-*-assembly` 历史边 ID 与风险半径口径不变；历史边保留为不可通行记录。因新校验 30 栋 footprint，默认路径绕开第二教学楼、中专楼与办公楼组，示意距离与 M7 不同。导航图只由 `scripts/build-campus-layout.py` 生成，seed 只读 `backend/app/data/campus-navigation.json`。
+D05 默认起点 `nav-grid-1-0`、3 个集合点（`nav-assembly`/`nav-east-assembly`/`nav-west-assembly`）、6 条 `edge-nav-*-assembly` 历史边 ID 与风险半径口径不变；历史边保留为不可通行记录。因新校验 30 栋 footprint，默认路径绕开第二教学楼、中专楼与办公楼组，示意距离由 M7 的 664.8m 变为约 1006.4m；这是必要绕行，不是规则回归。导航图只由 `scripts/build-campus-layout.py` 生成，seed 只读 `backend/app/data/campus-navigation.json`。

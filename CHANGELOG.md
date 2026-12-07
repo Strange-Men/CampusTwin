@@ -11,6 +11,9 @@
 - 前端新增 `ProceduralBuilding`（LOD1.5/LOD2 外壳）、`ProceduralBatch`（16 栋背景合并几何与实例化层带/窗带/屋顶）、`EntranceLayer`（30 个入口门廊/台阶/入口环，14 栋重点入口标签）、`SceneProbe`（场景清单与 renderer 统计）与 `buildingGeometry` 共享工具；`BuildingModel` 改为读取 layout polygon 作为 6 栋业务楼外壳，API 继续提供状态、容量、告警与设备。
 - `CampusLabels` 改为 6 业务 + 8 建筑地标 + 4 场景地标（南门、东湖、西湖、田径场），无重复标签；`ReplicaNotes` 更新分层、入口级路网、参考来源和“示意复刻”声明。
 - 新增“入口视角”相机预设；`EmergencyCenter` 导航起点过滤 `ent-` 与 `road-`，静态建筑入口不能作为火灾起点；`campus-layout.json` 删除 `navigation` 字段，导航统一走 `/api/v1/navigation`。
+- 应急“临时阻断通道”默认只列事件建筑入口/当前起点/目标集合点直接相邻的可通行有向边，新增“显示全部通道”开关、实时“周边 N 条 / 全部通道 M 条”计数与可搜索 Select；已选 blocked ID 不因过滤丢失，切换事件建筑清空并提示；新增 blockedEdges 纯函数单测与 2 项 Playwright 覆盖。
+- 本机硬件 GPU 复测（生产构建预览、Chrome、AMD Radeon D3D11、1920×1080）为 60.67 fps、233 draw calls、137,756 triangles、0 console error；SwiftShader 14.67 fps 保留为软件参考（status=unverified），未给 CI 增加 fps 硬断言。
+- 统一当前契约与需求追溯到 280 节点 / 584 条有向边；M6/M7 的 20 节点 / 46 边记录标注为历史。D05 的 664.8m→约 1006.4m 记为 30 栋 footprint 校验后的必要绕行，不写成规则回归。
 - 版本元数据、OpenAPI、API 契约与 compose 基线统一为 0.9.0；实际 Compose 基线为 280 导航节点 / 584 边；无生产部署，未合并 `main`。
 
 ## 0.8.0 — M7 校园示意复刻（2026-12-04）

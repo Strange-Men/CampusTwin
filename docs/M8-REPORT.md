@@ -1,6 +1,6 @@
 # M8 精细校园建模与入口级路网报告
 
-状态：**开发完成，分支已推送，PR 未创建（认证不可用），未部署**（2026-12-04）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`，已推送 `origin`。本机 GitHub CLI 未登录，按约定不伪造 PR；创建链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
+状态：**开发完成，分支已推送，PR 未创建（认证不可用），未部署**（M8 收口 2026-12-07）。开发分支 `codex/m8-detailed-campus`，基于 `main` `79e5cac`，已推送 `origin`。本机 GitHub CLI 未登录，按约定不伪造 PR；创建链接 https://github.com/Strange-Men/CampusTwin/compare/main...codex/m8-detailed-campus?expand=1 ，PR 正文见 [M8-PR-BODY.md](M8-PR-BODY.md)。本阶段**未部署生产、未合并 `main`**；公网截图、Render/Cloudflare 部署与标签发布不在本阶段范围。需求见 [M8 方案](M8-PLAN.md) 与 [M8 开发实施方案](M8-DEV-PLAN.md)。
 
 ## 1. 交付范围
 
@@ -67,33 +67,45 @@
 - `ProceduralBatch`：16 栋背景建筑的外壳合并为一个 geometry，楼层带、窗带、屋顶各一个 instanced mesh，避免背景层 60+ draw calls。
 - `BuildingModel`：6 栋业务楼改用 layout polygon 作为外壳；API 继续提供名称、容量、状态、告警和设备；选中环、状态灯带、设备点位与点击查询保留。
 - `EntranceLayer`：30 个入口地面环 + 台阶；14 栋重点建筑门廊、立柱、入口标签；16 栋背景只保留轻量入口环。
+- `EmergencyCenter` 临时阻断通道：默认只列事件建筑入口/当前起点/目标集合点直接相邻的可通行有向边；新增“显示全部通道”开关与实时“周边 N 条 / 全部通道 M 条”；Select 可搜索，已选 ID 不因过滤丢失；切换事件建筑清空并提示。纯函数 `frontend/src/emergency/blockedEdges.ts` + 单测，e2e 覆盖远端边默认不出现、showAll 后可检索、D05 触发/重跑传递 blocked_edge_ids、切楼清空。
+
 - `CampusLabels`：6 业务（API）+ 8 建筑地标 + 4 场景地标，共 18 个主标签，无重复；`SceneProbe` 输出建筑/入口/LOD 计数与 renderer 统计。
 - 入口视角：相机以入口为靶点，向建筑外侧 30m、侧偏 8m、高 14m 取景；树木散布避开入口 9m 半径。
 
-实测性能（**Vite 开发服务器 + Chromium SwiftShader 软件光栅化**，1920×1080，demo seed 25）：
+### 4.1 硬件 GPU 复测（生产构建预览）
 
-| 指标                                   | 实测                   |
-| -------------------------------------- | ---------------------- |
-| draw calls                             | 233                    |
-| triangles                              | 137,756                |
-| 帧率（1.5s 相机过渡平均）              | 14.67 fps              |
-| 页面 console error                     | 0                      |
-| 建筑 / LOD2 / LOD1.5 / 入口 / 布局标签 | 30 / 14 / 16 / 30 / 12 |
+2026-12-07 使用本机硬件加速 Chrome（非无头）、生产构建 `vite preview`、FastAPI test seed 25、1920×1080：
 
-**性能结论边界：** 以上是 SwiftShader 软件渲染实测，不是硬件 GPU、生产构建或 Render 环境结论；14.67 fps 未达到 M8-DEV-PLAN 的 1080p ≥30 fps 目标，本报告不宣称硬件帧率达标。M7 同机基线未在本轮重测，因此不宣称“≤1.5 倍”已满足。已做的优化是背景合并几何/实例化、背景连续窗带和删除道路中心线额外 mesh。
+| 指标                                   | 实测                                                                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| WebGL renderer                         | `ANGLE (AMD, AMD Radeon (TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)` |
+| 硬件加速                               | 是（D3D11 / AMD Radeon）                                                             |
+| draw calls                             | 233                                                                                  |
+| triangles                              | 137,756                                                                              |
+| 帧率（1.5s 相机过渡平均）              | **60.67 fps**                                                                        |
+| 页面 console error                     | 0                                                                                    |
+| 建筑 / LOD2 / LOD1.5 / 入口 / 布局标签 | 30 / 14 / 16 / 30 / 12                                                               |
+
+结论：在本机 AMD Radeon 硬件 D3D11、生产构建预览、1920×1080 下，1.5s 相机过渡实测 60.67 fps，达到 1080p ≥30 fps 目标；draw calls/triangles 与本轮基线一致。证据见 [performance-gpu.json](screenshots/m8/performance-gpu.json)。该结果不外推到 Render Free、其他显卡或其他机器。
+
+### 4.2 软件光栅化参考（不作硬件结论）
+
+此前 Vite 开发服务器 + Chromium SwiftShader 的参考实测为 233 draw calls、137,756 triangles、14.67 fps、console error 0；该结果是软件光栅化，**status=unverified**，不能据此宣称 30fps 达标，也不能作为硬件或生产结论。证据见 [performance.json](screenshots/m8/performance.json)。
+
+**性能边界：** M7 同机基线未在本轮重测，因此不宣称“≤1.5 倍”已满足；未给 CI 增加依赖环境的 fps 硬断言。已做的优化是背景合并几何/实例化、背景连续窗带和删除道路中心线额外 mesh。
 
 ## 5. 测试与验证
 
 | 命令                                            | 结果                                                                                                                                                                         |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `python scripts/build-campus-layout.py --check` | 通过；临时目录重建后与提交产物一致（JSON 语义比对，CSV 文本比对）                                                                                                            |
-| `python scripts/manage.py check`                | 全部步骤完成：Ruff/mypy、后端 113 通过 + 2 项 PG 专属跳过、lifecycle 6、ESLint（0 error，1 个 Fast Refresh warning）、tsc、Vitest 41、生产构建、Prettier、Playwright 22 通过 |
+| `python scripts/manage.py check`                | 全部步骤完成：Ruff/mypy、后端 113 通过 + 2 项 PG 专属跳过、lifecycle 6、ESLint（0 error，1 个 Fast Refresh warning）、tsc、Vitest 46、生产构建、Prettier、Playwright 24 通过 |
 | `python scripts/manage.py openapi --test`       | 退出码 0；`docs/openapi.json` 仅版本元数据随 0.9.0 更新                                                                                                                      |
 | `python scripts/manage.py verify-runtime`       | 通过；使用冻结 Node 22.22.0；own start/stop、API restart、同页 SSE 恢复、持久化与 reset                                                                                      |
-| `python scripts/manage.py verify-compose`       | 通过；Compose 生产预览 22 项浏览器通过；基线 280 导航节点 / 584 边、revision 0005、外键 0 错误；重启/卷持久化/reset 通过                                                     |
+| `python scripts/manage.py verify-compose`       | 通过；Compose 生产预览 24 项浏览器通过；基线 280 导航节点 / 584 边、revision 0005、外键 0 错误；重启/卷持久化/reset 通过                                                     |
 | 后端 `pytest -q`                                | 113 passed, 2 skipped                                                                                                                                                        |
-| 前端 `vitest run`                               | 41 passed                                                                                                                                                                    |
-| Playwright                                      | 22 passed（新增 M8 2 项：30 栋/30 入口/入口视角；D05 起点过滤）                                                                                                              |
+| 前端 `vitest run`                               | 46 passed（新增 blockedEdges 5 项）                                                                                                                                          |
+| Playwright                                      | 24 passed（新增 M8 2 项 + 临时阻断过滤 2 项）                                                                                                                                |
 
 新增测试：
 
@@ -101,7 +113,9 @@
 - `backend/tests/test_emergencies.py`：导航节点数、30 入口、24 静态入口 null、6 业务入口 ID、三校门可达、历史边 ID、M7 入口升级与人工坐标保留、D05 第一跳。
 - `backend/tests/test_guide.py`：导览仍为 6 站，站点节点等于 6 个业务入口，静态入口不进入导览。
 - `frontend/src/campus/layout.test.ts`：30 栋 6/8/16、14 LOD2、30 入口、节点标记 2m 内、无 navigation 字段、12 个非业务标签、历史边 ID。
+- `frontend/src/emergency/blockedEdges.test.ts`：默认只取入口/起点/出口直接相邻的可通行边；showAll 使用实时 accessible 计数；已选 ID 在过滤切换后仍保留。
 - `tests/m8.spec.ts`：场景统计、入口视角、D05 起点下拉过滤静态入口。
+- `tests/emergency-blocked.spec.ts`：默认不出现远端边、显示全部通道后可检索、D05 触发/重跑传递 blocked_edge_ids、切换事件建筑清空并提示。
 
 ## 6. 截图与证据
 
@@ -110,14 +124,16 @@
 - `docs/screenshots/m8/02-guide-south-axis-1920.png`：导览页南门轴线，6 站面板。
 - `docs/screenshots/m8/03-emergency-route-1920.png`：D05 默认路径与风险快照。
 - `docs/screenshots/m8/04-replica-notes-1920.png`：M8 复刻说明与来源表。
-- `docs/screenshots/m8/performance.json`：上述 SwiftShader 实测统计与 console error。
+- `docs/screenshots/m8/05-emergency-blocked-filter-1920.png`：临时阻断通道默认“周边通道 8 条 / 全部通道 560 条”与本地通道列表。
+- `docs/screenshots/m8/performance-gpu.json`：本机 AMD Radeon D3D11、生产构建预览 60.67 fps 证据。
+- `docs/screenshots/m8/performance.json`：SwiftShader 软件参考（status=unverified）。
 - `frontend/public/campus/m8-overview.png`：复刻说明弹窗使用的 M8 总览图。
 - 说明见 [screenshots/m8/README.md](screenshots/m8/README.md)。
 
 ## 7. 未完成、未验证与风险
 
-- **未部署生产、未合并 `main`**；分支已推送，但 PR 未创建（本机 GitHub CLI 未认证）。远程 CI 中提交 `5255120`、`20d971e` 均已通过（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)）；最新文档提交 `8bf941d` 的 run 47348744924 在报告时仍 in_progress，不预先宣称其通过。
-- **未测硬件 GPU 帧率**；SwiftShader 实测 14.67 fps，低于 30 fps 目标，不能外推到真实显卡或生产环境。
+- **未部署生产、未合并 `main`**；分支已推送，但 PR 未创建（本机 GitHub CLI 未认证）。远程 CI 中提交 `5255120`、`20d971e`、`8bf941d`、`6019d1e` 均已通过（[run 47343493054](https://github.com/Strange-Men/CampusTwin/actions/runs/47343493054)、[run 47346551705](https://github.com/Strange-Men/CampusTwin/actions/runs/47346551705)、[run 47348744924](https://github.com/Strange-Men/CampusTwin/actions/runs/47348744924)、[run 47349264629](https://github.com/Strange-Men/CampusTwin/actions/runs/47349264629)）；本轮收口提交的 CI 以最新运行页为准。
+- **硬件 GPU 仅在本机复测**：AMD Radeon D3D11、生产构建预览 60.67 fps；未在 Render Free、其他显卡或其他机器验证。SwiftShader 14.67 fps 只作软件参考（status=unverified），不能外推。
 - **16 栋背景建筑**多数没有单栋正面照，轮廓/入口为航拍、平面图和道路朝向推断，置信度 C；不得把推断写成实测。
 - 参考图只登记公开 URL，不随仓库分发；公开图片版权与来源稳定性仍需在结题材料中保留声明。
 - 未做室内、BIM、照片级贴图、测绘级点云；建筑高度与 footprint 为公开资料近似。

@@ -45,5 +45,7 @@ D02：人数边界、告警并发去重、操作状态机、清除再解决；D0
 
 - 构建：`python scripts/build-campus-layout.py --check` 必须通过；校验 30 栋/30 入口、14 重点参考覆盖、30 栋无穿模、全图连通、6 个业务入口 ID 与 D05 第一跳。
 - 后端：导航节点数等于生成文件；30 入口；24 个 `ent-` 节点 `building_id=null`；6 个业务入口从三个校门可达；任意可通行边不穿 30 栋 footprint、东湖/西湖；D05 历史边 ID 与默认起点不变；GuideService 仍为 6 站。
-- 前端：Vitest 校验 30 栋 6/8/16、14 LOD2、30 入口 2m 内、无 navigation 字段、12 个非业务标签；Playwright 校验场景统计、入口视角、D05 起点过滤与无 console error。
+- 前端：Vitest 校验 30 栋 6/8/16、14 LOD2、30 入口 2m 内、无 navigation 字段、12 个非业务标签；`blockedEdges.test.ts` 校验默认只取入口/起点/出口相邻可通行边、showAll 使用实时 accessible 计数、已选 ID 不因过滤丢失。
+- 应急 UI：Playwright 校验默认远端边不出现、showAll 后可搜索到全部通道、D05 触发/重跑传递 blocked_edge_ids、切换事件建筑清空并提示；场景统计、入口视角、D05 起点过滤与无 console error。
+- 性能：本机硬件 GPU（生产构建预览、AMD Radeon D3D11、1920×1080）记录 60.67fps/233 calls/137,756 tris；SwiftShader 14.67fps 仅软件参考（status=unverified），不给 CI 增加 fps 硬断言。
 - 门禁：`manage.py check`、`openapi --test`、`verify-runtime`（冻结 Node 22.22.0）、`verify-compose`；性能记录 draw calls/triangles/fps 并注明渲染器，不虚报。
